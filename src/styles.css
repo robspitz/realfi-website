@@ -295,3 +295,4 @@ body { font-size:16px; }
 .legal { font-size:13px; }
 @media(max-width:900px) { .split,.split.reverse { grid-template-columns:1fr; gap:48px; }.media-frame { aspect-ratio:16/10; max-width:620px; }.steps-grid { grid-template-columns:1fr; } }
 @media(max-width:600px) { .hero h1 { font-size:38px; }.hero .hero-description { font-size:16px; }.yield-statement { font-size:18px; }.risk-line { font-size:17px; }.wallet-inner { gap:32px; }.step-card { padding:26px; }.started-image { aspect-ratio:16/9; } }
+#yield .media-frame img { object-position:85% center; }
