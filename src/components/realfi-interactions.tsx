@@ -51,7 +51,7 @@ export function useLiveMetrics() {
   return state;
 }
 
-export function LiveStat({ label, metric, status }: { label: string; metric?: LiveMetric; status: LiveState['status'] }) {
+export function LiveStat({ label, metric, status, risk }: { label: string; metric?: LiveMetric; status: LiveState['status']; risk?: string }) {
   const stale = metric ? isStale(metric.updatedAt) : false;
   return <div className={`live-stat${stale ? ' is-stale' : ''}`} aria-busy={status === 'loading'}>
     <div className="live-stat-top"><dt>{label}</dt><span className="sample-tag">Sample data</span></div>
@@ -60,6 +60,7 @@ export function LiveStat({ label, metric, status }: { label: string; metric?: Li
       {status === 'error' && <span className="live-error">Data unavailable</span>}
       {status === 'ready' && metric && <>{metric.value}<InfoPopover label={`How ${label} is calculated`} title={label}><p>{metric.method}</p><p>Last updated {timeFmt(metric.updatedAt)}.</p></InfoPopover></>}
     </dd>
+    {risk && <p className="rb-risk live-rate-risk">{risk}</p>}
     <p className="live-updated">{status === 'ready' && metric ? `${stale ? 'Stale · ' : ''}Updated ${timeFmt(metric.updatedAt)}` : '\u00a0'}</p>
   </div>;
 }
@@ -70,8 +71,7 @@ export function LiveDataStrip() {
   const ids = [['tvl', 'Total value locked'], ['usdrfSupply', 'USDrf in circulation'], ['susdrfStaked', 'sUSDrf staked'], ['currentRate', 'Current rate (variable)']] as const;
   return <section className="section live-section" aria-labelledby="live-title"><div className="site-width">
     <h2 id="live-title" className="rb-eyebrow">Live data</h2>
-    <dl className="live-grid">{ids.map(([id, label]) => <LiveStat key={id} label={label} status={state.status} metric={data.find(m => m.id === id)} />)}</dl>
-    <p className="rb-risk">Variable, not guaranteed. Capital at risk.</p>
+    <dl className="live-grid">{ids.map(([id, label]) => <LiveStat key={id} label={label} status={state.status} metric={data.find(m => m.id === id)} risk={id === 'currentRate' ? 'Variable, not guaranteed. Capital at risk.' : undefined} />)}</dl>
   </div></section>;
 }
 

@@ -217,6 +217,8 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .sample-tag { font-size:11px; padding:2px 8px; border:1px solid var(--border); border-radius:999px; color:var(--muted-foreground); white-space:nowrap; }
 .live-stat dd { font-family:var(--font-display); font-weight:300; font-size:28px; margin:14px 0 6px; display:flex; align-items:center; gap:4px; min-height:40px; }
 .live-updated { font-size:12px; color:var(--muted-foreground); margin:0; }
+.live-rate-risk { margin:0 0 10px; font-size:14px; line-height:1.5; }
+.rb-safety .rb-heading { background:none; color:var(--foreground); }
 .live-skeleton { display:block; width:60%; height:26px; border-radius:6px; background:oklch(1 0 0 / .08); }
 .live-error { font-size:16px; color:var(--muted-foreground); font-family:var(--font-body); }
 .is-stale { opacity:.55; filter:grayscale(1); }

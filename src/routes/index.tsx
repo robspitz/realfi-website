@@ -116,12 +116,11 @@ function Index() {
       </div></section>
 
       <section className="section" id="safety" aria-labelledby="safety-title"><div className="site-width rb-safety">
-        <h2 id="safety-title" className="rb-heading">Risk, in the open.</h2>
+        <h2 id="safety-title" className="rb-heading">Risk, in the open. <InfoPopover label="What takes losses first means" title="What “takes losses first” means"><p>If loans are not repaid and the borrower protections and stability fund are used up, sUSDrf holders bear the loss before USDrf holders. That is why sUSDrf targets a higher return.</p><p>USDrf takes losses only after sUSDrf is used up.</p></InfoPopover></h2>
         <figure className="rb-layers" aria-label="Who takes losses first">
           <div className="rb-layer first"><span>1</span><strong>sUSDrf</strong><em>Takes losses first</em></div>
           <div className="rb-layer"><span>2</span><strong>USDrf</strong><em>Takes losses next</em></div>
         </figure>
-        <p className="rb-risk left">What “takes losses first” means <InfoPopover label="What takes losses first means" title="Takes losses first"><p>If loans are not repaid and the borrower protections and stability fund are used up, sUSDrf holders bear the loss before USDrf holders. That is why sUSDrf targets a higher return.</p><p>USDrf takes losses only after sUSDrf is used up.</p></InfoPopover></p>
         {/* TODO: [RISK DOCS URL] */}
         <OutLink href={DOCS}>Read the full risk documentation</OutLink>
       </div></section>
