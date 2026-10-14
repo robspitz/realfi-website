@@ -76,7 +76,7 @@ function Index() {
     </div>{menuOpen && <nav className="mobile-menu" aria-label="Mobile navigation">{nav.map(([l, h]) => <a href={h} key={h} onClick={() => setMenuOpen(false)}>{l}</a>)}</nav>}</header>
 
     <main id="main">
-      <section className="rb-hero" aria-labelledby="hero-title">
+      <section className="rb-hero" aria-labelledby="hero-title" style={{ backgroundImage: `url(${heroImage.url})` }}>
         <div className="site-width rb-hero-inner">
           <div className="rb-hero-copy">
           <h1 id="hero-title"><span>Stable money you hold.</span><span>Real-world yield you choose.</span></h1>
@@ -89,7 +89,6 @@ function Index() {
             <div><dt>Withdrawal</dt><dd>{withdrawCooldownDays}-day wait on sUSDrf</dd></div>
           </dl>
           <p className="rb-risk">{RISK}</p>
-          <img src={heroImage.url} width={1376} height={768} alt="" className="hero-image" fetchPriority="high" />
         </div>
       </section>
 
