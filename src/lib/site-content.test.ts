@@ -1,7 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { canShowSection, gatedSections, lossOrder, yieldTarget } from './site-content';
+import { canShowSection, gatedSections, lossOrder, yieldTarget, unstakeCooldownDays, illustrativeAnnualReturn, liveRateUrl } from './site-content';
 
 describe('RealFi claim rules', () => {
+  it('uses the supplied 7-day unstake cooldown', () => { expect(unstakeCooldownDays).toBe(7); });
+  it('calculates the illustrative $10,000 at 9% as $900 annually', () => { expect(illustrativeAnnualReturn(10000, 9)).toBe(900); });
+  it('does not supply a live rate destination before confirmation', () => { expect(liveRateUrl).toBeNull(); });
   it('uses the engineering brief’s 8–10% target, not a historical live rate', () => {
     expect(yieldTarget).toEqual({ min: 8, max: 10, kind: 'target' });
   });
