@@ -157,13 +157,13 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 }
 @media (min-width:1024px) {
  .rb-hero { height:calc(100svh - 88px); min-height:0; }
- .rb-hero-inner { height:100%; min-height:0; padding-block:20px 24px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:minmax(0,1fr) auto auto; column-gap:24px; align-items:start; }
+ .rb-hero-inner { height:100%; min-height:0; padding-block:12px 20px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:minmax(0,1fr) auto auto; column-gap:24px; align-items:start; }
  .rb-hero-copy { grid-column:1; grid-row:1; align-self:center; }
  .rb-hero::after { background:none; }
  .rb-hero h1 { font-size:40px; width:100%; max-width:none; min-width:0; padding-top:0; }
  .rb-hero .rb-sub { width:100%; margin-top:18px; }
  .rb-hero-actions { margin-top:22px; }
- .rb-hero .hero-image { grid-column:2; grid-row:1; position:static; z-index:auto; display:block; width:100%; height:100%; min-height:0; object-fit:cover; object-position:right bottom; mask-image:var(--hero-image-fade); mask-composite:intersect; }
+ .rb-hero .hero-image { grid-column:2; grid-row:1; position:static; z-index:auto; display:block; width:100%; max-width:100%; height:100%; max-height:55vh; min-height:0; object-fit:contain; object-position:right center; justify-self:end; align-self:center; mask-image:var(--hero-image-fade); mask-composite:intersect; }
  .rb-hero .rb-stats { grid-column:1/-1; grid-row:2; margin-top:0; padding-top:22px; background:var(--background); }
  .rb-hero .rb-risk { grid-column:1/-1; grid-row:3; margin-top:16px; background:var(--background); }
 }
