@@ -81,13 +81,6 @@ export function LiveDataStrip() {
   </div></section>;
 }
 
-export function TvlChip() {
-  const state = useLiveMetrics();
-  const m = state.status === 'ready' ? state.data.find(x => x.id === 'tvl') : undefined;
-  const value = state.status === 'loading' ? '…' : state.status === 'error' ? 'Unavailable' : m?.value;
-  return <span className={`tvl-chip${m && isStale(m.updatedAt) ? ' is-stale' : ''}`}><span>TVL</span><strong>{value}</strong><span className="sample-tag">Sample</span>
-    <InfoPopover label="About total value locked" title="Total value locked"><p>{m?.method ?? 'Data unavailable.'}</p>{m && <p>Last updated {timeFmt(m.updatedAt)}. Sample data.</p>}</InfoPopover></span>;
-}
 
 export function ScrollReveal() {
   useEffect(() => {
