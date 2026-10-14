@@ -12,7 +12,6 @@ import laceLogo from '@/assets/lace-logo.svg.asset.json';
 import eternlLogo from '@/assets/eternl-logo.png.asset.json';
 import sundaeLogo from '@/assets/sundaeswap-logo.png.asset.json';
 import liqwidLogo from '@/assets/liqwid-logo.svg.asset.json';
-import geroLogo from '@/assets/gero-logo.svg.asset.json';
 import cardanoLogo from '@/assets/cardano-logo.svg.asset.json';
 import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
@@ -58,7 +57,6 @@ const stripLogos = [
   { name: 'SundaeSwap', logo: sundaeLogo.url, href: 'https://sundae.fi' },
   { name: 'Liqwid', logo: liqwidLogo.url, href: 'https://www.liqwid.finance' },
   { name: 'Lace', logo: laceLogo.url, mono: true, href: 'https://www.lace.io' },
-  { name: 'Gero', logo: geroLogo.url, href: 'https://gerowallet.io' },
   { name: 'Cardano', logo: cardanoLogo.url, href: 'https://cardano.org' },
   { name: 'Strike Finance', logo: strikeLogo.url, href: 'https://www.strikefinance.org' },
   { name: 'Midnight City', logo: midnightCityLogo.url, href: 'https://midnight.city' },
