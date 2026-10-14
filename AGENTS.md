@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Keep the concept as a frontend-only homepage with anchored sections and reusable disclosure controls; live rates, CMS publishing and transactions require separately connected production services.
+- Store claim settings and visibility gates in a shared configuration module and test those gates so unpublished evidence cannot render.
