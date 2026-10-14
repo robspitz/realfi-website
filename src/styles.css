@@ -157,7 +157,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 }
 @media (min-width:1024px) {
  .rb-hero { height:calc(100svh - 88px); min-height:0; }
- .rb-hero-inner { height:100%; min-height:0; padding-block:20px 24px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:minmax(0,1fr) auto auto; column-gap:24px; align-items:start; }
+ .rb-hero-inner { height:100%; min-height:0; padding-block:12px 20px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:minmax(0,1fr) auto auto; column-gap:24px; align-items:start; }
  .rb-hero-copy { grid-column:1; grid-row:1; align-self:center; }
  .rb-hero::after { background:none; }
  .rb-hero h1 { font-size:40px; width:100%; max-width:none; min-width:0; padding-top:0; }
