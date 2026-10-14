@@ -1,4 +1,5 @@
 # RealFi website concept
+- [ ] Apply the uploaded imagery and complete dark visual redesign without changing copy; verify phone, tablet and desktop.
 - [x] Redesign yield-first hero, typography, neutral palette, cards and loss-layer diagram.
 - [x] Apply supplied copy, accessible disclosures, restrained motion and sticky navigation.
 - [x] Check 375px mobile, tablet and desktop, interactions, contrast and overflow.
