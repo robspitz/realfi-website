@@ -173,6 +173,12 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
  .rb-hero .rb-stats dd { font-size:19px; }
  .rb-hero .rb-stats>div:first-child dd { font-size:26px; }
 }
+@media (min-width:768px) and (max-width:899px) {
+ .rb-hero { --hero-wash:linear-gradient(0deg,var(--background) 0%,var(--background) 20%,oklch(.145 .018 178 / .95) 30%,transparent 46%),linear-gradient(90deg,oklch(.1 .013 178 / .98),oklch(.1 .013 178 / .93) 52%,oklch(.1 .013 178 / .5) 70%,transparent 86%); }
+ .rb-hero h1 { font-size:30px; width:60%; }
+ .rb-hero .rb-sub { width:58%; font-size:14px; margin-top:14px; }
+ .rb-hero-actions { margin-top:18px; }
+}
 @media (min-width:601px) and (max-width:767px) {
  .rb-hero,.rb-hero-inner { min-height:0; }
  .rb-hero-inner { padding-block:28px 0; }
