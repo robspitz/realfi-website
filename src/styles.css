@@ -126,6 +126,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .rb-bar-track { height:12px; border-radius:99px; overflow:hidden; background:var(--surface-raised); }
 .rb-bar { height:100%; border-radius:99px; }.rb-bar.accent { background:var(--primary); }.rb-bar.placeholder { border:1px solid var(--muted-foreground); background:transparent; }
 .rb-comparison .rb-bar-row { grid-template-columns:240px minmax(0,1fr) 140px; }
+.rb-comparison .rb-bar-label { font-size:14px; white-space:nowrap; }
 .rb-comparison .rb-bar-track { display:flex; }
 .rb-comparison .rb-bar { flex-shrink:0; }
 .rb-comparison .accent { border-radius:99px 0 0 99px; }
