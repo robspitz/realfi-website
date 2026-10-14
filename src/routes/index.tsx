@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowUpRight, Menu, X, Landmark, ShieldCheck, Wallet, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, Menu, X, Network, Scale, Wallet, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import glassImage from '@/assets/realfi-glass.jpg';
 import heroImage from '@/assets/realfi-hero.jpg.asset.json';
@@ -99,21 +99,22 @@ function Index() {
         {/* TODO: [CONFIRM WITH LEGAL] — comparison figures and footnote need legal approval. */}
         <div className="rb-bars">
           <div className="rb-bar-row"><span className="rb-bar-label">sUSDrf target</span><div className="rb-bar-track"><div className="rb-bar accent" style={{ width: '90%' }} /></div><span className="rb-bar-value">{range}</span></div>
-          <div className="rb-bar-row"><span className="rb-bar-label">Treasuries</span><div className="rb-bar-track"><div className="rb-bar" style={{ width: '40%' }} /></div><span className="rb-bar-value">Rate TBC</span></div>
-          <div className="rb-bar-row"><span className="rb-bar-label">Bank savings</span><div className="rb-bar-track"><div className="rb-bar" style={{ width: '25%' }} /></div><span className="rb-bar-value">Rate TBC</span></div>
+          {/* Placeholder bars: identical, short and outlined so no rate is implied until the figures are approved. */}
+          <div className="rb-bar-row"><span className="rb-bar-label">Treasuries</span><div className="rb-bar-track"><div className="rb-bar placeholder" style={{ width: '22%' }} /></div><span className="rb-bar-value">Rate TBC</span></div>
+          <div className="rb-bar-row"><span className="rb-bar-label">Bank savings</span><div className="rb-bar-track"><div className="rb-bar placeholder" style={{ width: '22%' }} /></div><span className="rb-bar-value">Rate TBC</span></div>
         </div>
         <p className="rb-risk left">{RISK} <InfoPopover label="About this comparison">The sUSDrf figure is a target, not a live rate. Other products carry different risks and protections.</InfoPopover></p>
       </div></section>
 
       <section className="section" aria-label="Features"><div className="site-width rb-features">
-        {[{ Icon: Landmark, t: 'Real-world lending', c: 'sUSDrf targets returns from real-world lending.' }, { Icon: ShieldCheck, t: 'Clear on risk', c: 'See who takes losses first, before you choose.' }, { Icon: Wallet, t: 'Simple to start', c: 'Connect a supported wallet, get USDrf, then choose what to do next.' }].map(({ Icon, t, c }) => <article className="rb-feature" key={t}><div className="rb-feature-art"><Icon /></div><h3>{t}</h3><p>{c}</p></article>)}
+        {[{ Icon: Network, t: 'Real-world lending', c: 'sUSDrf targets returns from real-world lending.' }, { Icon: Scale, t: 'Clear on risk', c: 'See who takes losses first, before you choose.' }, { Icon: Wallet, t: 'Simple to start', c: 'Connect a supported wallet, get USDrf, then choose what to do next.' }].map(({ Icon, t, c }) => <article className="rb-feature" key={t}><div className="rb-feature-art"><Icon /></div><h3>{t}</h3><p>{c}</p></article>)}
       </div></section>
 
       <section className="section light" id="safety" aria-labelledby="safety-title"><div className="site-width rb-safety">
         <h2 id="safety-title" className="rb-heading">Risk, in the open.</h2>
         <figure className="rb-layers" aria-label="Who takes losses first">
           <div className="rb-layer first"><span>1</span><strong>sUSDrf</strong><em>Takes losses first</em></div>
-          <div className="rb-layer"><span>2</span><strong>USDrf</strong><em>Next</em></div>
+          <div className="rb-layer"><span>2</span><strong>USDrf</strong><em>Takes losses next</em></div>
         </figure>
         {/* TODO: [RISK DOCS URL] */}
         <OutLink href={DOCS}>Read the full risk documentation</OutLink>
@@ -126,7 +127,7 @@ function Index() {
 
     <footer className="site-footer" style={{ backgroundImage: `linear-gradient(var(--background),color-mix(in oklch,var(--background) 85%,transparent)),url(${lightWave.url})`, backgroundSize: 'cover' }}><div className="site-width">
       {/* TODO: [CONFIRM WITH LEGAL] — final disclaimer and territory wording. */}
-      <div className="legal" id="important-information"><h3>Important information</h3><p>USDrf and sUSDrf carry risk. Returns are variable and not guaranteed. Your capital is at risk. sUSDrf absorbs losses before USDrf. USDrf is not a bank deposit, is not covered by deposit insurance and may not maintain its target value. Nothing on this website is an offer, investment advice or a promise of future returns.</p><p>Use of the RealFi app is subject to eligibility and territory restrictions, including the United States, European Union, United Kingdom and sanctioned jurisdictions.</p></div>
+      <div className="legal" id="important-information"><h3>Important information</h3><p>USDrf and sUSDrf carry risk. Returns are variable and not guaranteed. Your capital is at risk. sUSDrf absorbs losses before USDrf. USDrf is not a bank deposit, is not covered by deposit insurance and may not maintain its target value. Nothing on this website is an offer, investment advice or a promise of future returns.</p><p>Use of the RealFi app is subject to eligibility and territory restrictions, including the United States, European Union, United Kingdom and sanctioned jurisdictions.</p><p>Access in Hong Kong is limited to professional investors.</p>{/* TODO: [CONFIRM WITH LEGAL] — counsel must confirm the exact wording of the Hong Kong professional-investor line. */}</div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} RealFi</span><div className="footer-socials"><a href="https://x.com/realfi_co" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://www.linkedin.com/company/realfi/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={DOCS} target="_blank" rel="noopener noreferrer">Docs ↗</a></div></div>
     </div></footer>
     <div className="mobile-app-bar"><span>RealFi</span><Launch /></div>

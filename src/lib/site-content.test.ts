@@ -23,4 +23,15 @@ describe('RealFi claim rules', () => {
     const copy = [yieldSentence, riskLine, ...faqs.flat()].join(' ');
     for (const term of bannedCopyTerms) expect(copy).not.toMatch(new RegExp(`\\b${term}\\b`, 'i'));
   });
+  it('shows exactly the six spec questions and never a bracketed placeholder', () => {
+    expect(faqs.map(([question]) => question)).toEqual([
+      'Is RealFi a bank?',
+      'Where do returns come from?',
+      'USDrf vs sUSDrf?',
+      'How do I withdraw?',
+      'What could go wrong?',
+      'Where is it available?',
+    ]);
+    for (const [, answer] of faqs) expect(answer).not.toMatch(/\[[A-Z]{2,}/);
+  });
 });

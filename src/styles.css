@@ -324,6 +324,7 @@ body { font-size:16px; }
 .rb-bar-track { height:14px; border-radius:99px; background:color-mix(in oklch,var(--muted-foreground) 15%,transparent); overflow:hidden; }
 .rb-bar { height:100%; border-radius:99px; background:var(--muted-foreground); }
 .rb-bar.accent { background:var(--primary); }
+.rb-bar.placeholder { background:transparent; border:1px solid color-mix(in oklch,var(--muted-foreground) 60%,transparent); box-sizing:border-box; }
 .rb-bar-value { font-size:15px; text-align:right; color:var(--muted-foreground); }
 .rb-features { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
 .rb-feature { border:1px solid var(--border); border-radius:var(--radius); padding:28px; background:var(--card); box-shadow:var(--shadow-card); transition:transform .25s, border-color .25s; }
