@@ -164,7 +164,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .faq-list { border-top:1px solid var(--border); min-width:0; }.faq-trigger { min-height:84px; font-size:17px; font-weight:400; line-height:1.6; gap:24px; }.faq-trigger:hover { text-decoration:none; color:var(--foreground); }.faq-answer { font-size:15px; line-height:1.85; color:var(--muted-foreground); padding-bottom:28px; }
 .info-trigger { width:32px; height:32px; border-radius:50%; flex-shrink:0; color:var(--muted-foreground); }.info-trigger:hover { color:var(--foreground); }
 .yield-popover { width:min(355px,calc(100vw - 40px)); background:var(--popover); color:var(--foreground); padding:28px; border:1px solid var(--border); border-radius:8px; box-shadow:var(--shadow-overlay); font-size:14px; line-height:1.8; z-index:70; max-height:calc(100dvh - 150px); overflow-y:auto; }.yield-popover h3 { margin:0 16px 16px 0; font-size:17px; font-weight:500; }.yield-popover p { margin:0 0 14px; color:var(--muted-foreground); }.close-info { position:absolute; top:8px; right:8px; width:30px; height:30px; }
-.site-footer { background:var(--surface-deep); border-top:1px solid var(--border); padding-block:60px 32px; }
+.site-footer { background:var(--surface-deep); border-top:1px solid var(--border); padding-block:48px 32px; }
 .legal { font-size:14px; line-height:1.85; color:var(--muted-foreground); max-width:1020px; }.legal h3 { font-size:16px; color:var(--foreground); font-weight:400; margin:0 0 20px; }.legal p { margin:0 0 14px; }
 .footer-bottom { border-top:1px solid var(--border); padding-top:28px; margin-top:40px; display:flex; justify-content:space-between; gap:24px; font-size:13px; color:var(--muted-foreground); }.footer-socials { display:flex; gap:24px; }
 .reveal-ready { opacity:0; transform:translateY(20px); transition:opacity .65s ease,transform .65s ease; }.is-revealed { opacity:1; transform:none; }
@@ -256,7 +256,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .logo-strip-row { list-style:none; margin:0; padding:0; display:flex; align-items:center; justify-content:space-between; gap:20px; }
 .logo-strip-row li { flex:0 1 auto; min-width:0; display:flex; align-items:center; justify-content:center; }
 .logo-strip-row li a { display:flex; align-items:center; justify-content:center; }
-.logo-strip-row img { height:28px; width:auto; max-width:100%; object-fit:contain; opacity:.6; transition:opacity .25s ease; }
+.logo-strip-row img { height:28px; width:auto; max-width:100%; object-fit:contain; opacity:.6; filter:brightness(0) invert(1); transition:opacity .25s ease; }.logo-strip-row img.is-sm { height:24px; }.logo-strip-row img.is-xs { height:18px; }
 .logo-strip-row img.is-mono { filter:brightness(0) invert(1); }
 .logo-strip-row li:hover img { opacity:1; }
 @media(max-width:600px) { .logo-strip-inner { padding:32px 0; }.logo-strip-row { display:grid; grid-template-columns:1fr 1fr; gap:24px 28px; justify-items:center; } }
@@ -264,7 +264,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 @media(max-width:900px) { .live-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .live-stat { padding:14px; }.live-stat-top { flex-direction:column; }.live-stat dd { font-size:22px; } }
 /* Density pass — sections below the hero */
-.section,.live-section,.rb-hero + .section,.live-section + .section { padding-block:64px; }
+.section,.live-section,.rb-hero + .section,.live-section + .section { padding-block:48px; }
 .rb-heading,.rb-head-row .rb-heading { font-size:40px; margin:0 0 24px; }
 .rb-token>div { padding:24px; }.rb-token h2 { font-size:28px; margin-bottom:8px; }
 .rb-feature-copy { padding:20px; }.rb-feature h3 { font-size:24px; margin-bottom:8px; }.rb-feature p { font-size:16px; line-height:1.6; }
@@ -282,7 +282,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .rb-faq { gap:64px; }
 @media(max-width:900px) { .rb-features { grid-template-columns:1fr; }.rb-layers { margin-bottom:16px; } }
 @media(max-width:600px) {
- .section,.live-section,.rb-hero + .section,.live-section + .section { padding-block:40px; }
+ .section,.live-section,.rb-hero + .section,.live-section + .section { padding-block:48px; }
  .rb-heading,.rb-head-row .rb-heading { font-size:28px; margin-bottom:24px; }
  .rb-token>div { padding:24px; }
  .live-stat { height:auto; min-height:140px; padding:16px; }.live-stat dd { font-size:22px; }
