@@ -28,12 +28,24 @@ export const lossOrder = ['Borrower protections & collateral', 'Stability fund',
 /** Words that must not appear in visitor-facing copy (chain-neutral, plain-English rules). */
 export const bannedCopyTerms = ['Cardano', 'ADA', 'USDCx', 'Ethereum', 'EVM', 'multichain', 'unstake', 'first-loss', 'protocol take'];
 
+/**
+ * The six questions and answers from the homepage spec, kept in spec order.
+ * Visitor-facing text never shows a bracketed placeholder: the spec's
+ * [ASSET LIST / SOURCE], [USDrf REDEMPTION/SWAP DETAILS] and the truncated
+ * territory list stay out of the copy until they are supplied.
+ */
+// TODO: [ONE AGREED ASSET LIST AND ONE EXPLANATION OF WHERE RETURNS COME FROM] —
+//   the spec answer is "The 8–10% target for sUSDrf comes from [ASSET LIST / SOURCE]";
+//   "real-world lending" is used until the agreed list and explanation arrive.
+// TODO: [USDrf REDEMPTION/SWAP DETAILS] — the spec answer to "How do I withdraw?" ends
+//   with this placeholder, so that sentence stays out of the copy until supplied.
+// TODO: [CONFIRM WITH LEGAL] — the spec answer to "Where is it available?" is cut off in
+//   the source at "the US, EU, UK or"; confirm the full list and the exact wording.
 export const faqs = [
-  ['Is RealFi a bank or a savings account?', 'No. USDrf and sUSDrf are digital tokens, not bank deposits, and are not covered by deposit insurance.'],
-  ['Where do the returns come from?', 'sUSDrf targets returns from real-world lending. Returns vary, are not guaranteed, and you could lose money.'],
-  ['What is the difference between USDrf and sUSDrf?', 'USDrf is a stable, reserve-backed token designed to track $1. sUSDrf is optional, aims for a return and takes losses first.'],
-  ['How do I get my money out?', `Withdrawing from sUSDrf takes ${withdrawCooldownDays} days. Market conditions can affect how quickly and at what price you can exit.`],
-  ['What could go wrong?', 'Borrowers may not repay, prices can move and software can have faults. sUSDrf takes losses before USDrf, but USDrf can also lose value.'],
-  ['Where is RealFi available?', 'The RealFi app is restricted in some places, including the US, EU, UK and sanctioned countries. Please check the latest terms before going ahead.'],
-  ['Which wallets can I use?', 'You can use supported wallets. See the app for what is currently supported.'],
+  ['Is RealFi a bank?', 'No. It is not a bank, USDrf is not a deposit, and there is no deposit insurance.'],
+  ['Where do returns come from?', `The ${yieldTarget.min}–${yieldTarget.max}% target for sUSDrf comes from real-world lending. It is a target after fees, variable, and not guaranteed.`],
+  ['USDrf vs sUSDrf?', 'USDrf is the liquid stable token designed to track $1. sUSDrf is the staked token that targets returns and absorbs losses first.'],
+  ['How do I withdraw?', `Withdrawals from sUSDrf have a ${withdrawCooldownDays}-day cooldown.`],
+  ['What could go wrong?', 'Borrower defaults, smart-contract risk, market and liquidity risk. sUSDrf absorbs losses first, USDrf may not hold its target value, and capital is at risk.'],
+  ['Where is it available?', 'Not available to persons in the US, EU, UK or sanctioned countries.'],
 ];
