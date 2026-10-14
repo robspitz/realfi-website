@@ -6,6 +6,8 @@ export const comparisonBenchmarks = [
   { label: 'Bank savings (USD, average)', rate: 0.38, sourceDate: '2026-08-17', sample: true },
 ] as const;
 export function comparisonWidth(rate: number) { return rate / comparisonAxisMax * 100; }
+/** Dollar view for the comparison toggle: $10,000 at the annual rate, no compounding. */
+export function formatAnnualDollars(rate: number) { return `$${Math.round(illustrativeAnnualReturn(10000, rate)).toLocaleString('en-US')}`; }
 export const withdrawCooldownDays = 7;
 export function illustrativeAnnualReturn(principal: number, rate: number) { return principal * rate / 100; }
 // TODO: [LIVE RATE URL] — only display the See live rate link when supplied.
