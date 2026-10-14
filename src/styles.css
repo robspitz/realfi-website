@@ -257,7 +257,6 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .logo-strip-row li { flex:0 1 auto; min-width:0; display:flex; align-items:center; justify-content:center; }
 .logo-strip-row li a { display:flex; align-items:center; justify-content:center; }
 .logo-strip-row img { height:28px; width:auto; max-width:100%; object-fit:contain; opacity:.6; filter:brightness(0) invert(1); transition:opacity .25s ease; }.logo-strip-row img.is-sm { height:24px; }.logo-strip-row img.is-xs { height:18px; }
-.logo-strip-row img.is-mono { filter:brightness(0) invert(1); }
 .logo-strip-row li:hover img { opacity:1; }
 @media(max-width:600px) { .logo-strip-inner { padding:32px 0; }.logo-strip-row { display:grid; grid-template-columns:1fr 1fr; gap:24px 28px; justify-items:center; } }
 .footer-links { display:flex; flex-wrap:wrap; gap:24px; }.footer-links button { background:none; border:0; padding:0; cursor:pointer; font:inherit; }

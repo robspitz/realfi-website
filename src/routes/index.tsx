@@ -54,18 +54,18 @@ const partners = [
 
 // TODO: [PARTNER LIST] — logo files come from each partner's own published assets (sundae.fi logo kit, Liqwid brand kit, gerowallet.io, cardano.org, strikefinance.org, midnight.city site mark, tokenterminal.xyz header mark, bitgo.com icon) and realfi.co for Lace; confirm usage rights and order with the partners.
 const stripLogos = [
-  { name: 'SundaeSwap', logo: sundaeLogo.url, href: 'https://sundae.fi' },
-  { name: 'Liqwid', logo: liqwidLogo.url, href: 'https://www.liqwid.finance' },
-  { name: 'Lace', logo: laceLogo.url, mono: true, href: 'https://www.lace.io' },
-  { name: 'Cardano', logo: cardanoLogo.url, href: 'https://cardano.org' },
-  { name: 'Strike Finance', logo: strikeLogo.url, href: 'https://www.strikefinance.org' },
-  { name: 'Midnight City', logo: midnightCityLogo.url, href: 'https://midnight.city' },
-  { name: 'Token Terminal', logo: tokenTerminalLogo.url, mono: true, href: 'https://www.tokenterminal.xyz' },
+  { name: 'SundaeSwap', logo: sundaeLogo.url, href: 'https://sundae.fi', size: 'is-sm' },
+  { name: 'Liqwid', logo: liqwidLogo.url, href: 'https://www.liqwid.finance', size: '' },
+  { name: 'Lace', logo: laceLogo.url, href: 'https://www.lace.io', size: '' },
+  { name: 'Cardano', logo: cardanoLogo.url, href: 'https://cardano.org', size: '' },
+  { name: 'Strike Finance', logo: strikeLogo.url, href: 'https://www.strikefinance.org', size: '' },
+  { name: 'Midnight City', logo: midnightCityLogo.url, href: 'https://midnight.city', size: '' },
+  { name: 'Token Terminal', logo: tokenTerminalLogo.url, href: 'https://www.tokenterminal.xyz', size: 'is-xs' },
 ];
 
 function PartnerStrip() {
   return <section className="logo-strip" aria-label="Partner logos"><div className="site-width logo-strip-inner">
-    <ul className="logo-strip-row">{stripLogos.map(l => <li key={l.name}><a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.name}><img src={l.logo} alt={l.name} loading="lazy" className={l.mono ? 'is-mono' : undefined} /></a></li>)}</ul>
+    <ul className="logo-strip-row">{stripLogos.map(l => <li key={l.name}><a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.name}><img src={l.logo} alt={l.name} loading="lazy" className={l.size || undefined} /></a></li>)}</ul>
   </div></section>;
 }
 
