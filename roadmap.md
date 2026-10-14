@@ -17,6 +17,6 @@
 - [x] Content fixes: six spec FAQ questions with spec answers, outlined "Rate TBC" placeholder bars, neutral feature icons, "Takes losses next" label, Hong Kong professional-investor line in the footer.
 - [ ] Partners section and any sections after it — blocked: the rebuild brief is cut off partway through section 7, so the agreed partner list and later sections are still unknown.
 - [x] Add minimal Cardano references: wallet descriptions, availability FAQ sentence, blockchain-network-risk sentence, "Measured on Cardano." in the three volume popovers; Cardano is the only permitted network name (tests updated, 20/20 pass).
-- [x] Add Cardano, Strike Finance, Midnight, Token Terminal and BitGo logos to the partner strip (official published files) and make the strip and "Where to get started" cards link to each partner's site; verified at 1440/768/375 with no overflow.
+- [x] Add Cardano, Strike Finance, Midnight City, Token Terminal and BitGo logos to the partner strip (official published files) and make the strip and "Where to get started" cards link to each partner's site; verified at 1440/768/375 with no overflow.
 - [ ] Live rate link, risk documentation link, agreed asset list and where returns come from, confirmed loss order, USDrf withdrawal details — blocked: awaiting supply.
 - [ ] Comparison figures and footnote, Hong Kong wording, full restricted-territory list — blocked: legal to confirm.
