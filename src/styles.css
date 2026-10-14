@@ -157,7 +157,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .rb-head-row { display:flex; align-items:start; justify-content:space-between; gap:20px; }
 .rb-carousel-controls { display:flex; gap:10px; }.rb-carousel-controls button { border-radius:50%; background:var(--glass-shade); width:44px; height:44px; }
 .rb-carousel { display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 48px)/3); gap:24px; overflow-x:auto; scroll-behavior:smooth; scroll-snap-type:x mandatory; scrollbar-width:none; padding-bottom:5px; }.rb-carousel::-webkit-scrollbar { display:none; }
-.rb-partner { padding:34px; scroll-snap-align:start; display:block; text-decoration:none; color:inherit; }.rb-partner:hover { border-color:var(--muted-foreground); }.rb-partner img { height:32px; width:auto; filter:brightness(0) invert(1); opacity:.9; }.rb-partner h3 { font-size:20px; font-weight:500; margin:30px 0 10px; }.rb-partner p { font-size:15px; color:var(--muted-foreground); line-height:1.7; margin:0; }
+.rb-partner { padding:34px; scroll-snap-align:start; display:block; text-decoration:none; color:inherit; }.rb-partner:hover { border-color:var(--muted-foreground); }.rb-partner img { height:32px; width:auto; max-width:100%; object-fit:contain; align-self:flex-start; filter:brightness(0) invert(1); opacity:.9; }.rb-partner h3 { font-size:20px; font-weight:500; margin:30px 0 10px; }.rb-partner p { font-size:15px; color:var(--muted-foreground); line-height:1.7; margin:0; }
 .rb-faq { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:80px; }
 .faq-list { border-top:1px solid var(--border); min-width:0; }.faq-trigger { min-height:84px; font-size:17px; font-weight:400; line-height:1.6; gap:24px; }.faq-trigger:hover { text-decoration:none; color:var(--foreground); }.faq-answer { font-size:15px; line-height:1.85; color:var(--muted-foreground); padding-bottom:28px; }
 .info-trigger { width:32px; height:32px; border-radius:50%; flex-shrink:0; color:var(--muted-foreground); }.info-trigger:hover { color:var(--foreground); }
@@ -254,8 +254,8 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 
 /* Partner logo strip */
 .logo-strip-inner { border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:40px 0; }
-.logo-strip-row { list-style:none; margin:0; padding:0; display:flex; align-items:center; justify-content:space-between; gap:32px; }
-.logo-strip-row li { flex:1 1 0; min-width:0; display:flex; align-items:center; justify-content:center; }
+.logo-strip-row { list-style:none; margin:0; padding:0; display:flex; align-items:center; justify-content:space-between; gap:20px; }
+.logo-strip-row li { flex:0 1 auto; min-width:0; display:flex; align-items:center; justify-content:center; }
 .logo-strip-row li a { display:flex; align-items:center; justify-content:center; }
 .logo-strip-row img { height:28px; width:auto; max-width:100%; object-fit:contain; opacity:.6; transition:opacity .25s ease; }
 .logo-strip-row img.is-mono { filter:brightness(0) invert(1); }
