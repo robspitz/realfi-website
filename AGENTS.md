@@ -10,6 +10,7 @@
 <!-- LOVABLE:END -->
 
 ## Website architecture
+- Use the shared site-width container for all section content and navigation; centralised width and gutters keep section edges consistent.
 - Keep the concept as a frontend-only homepage with anchored sections and reusable disclosure controls; live rates, CMS publishing and transactions require separately connected production services.
 - Store claim settings and visibility gates in a shared configuration module and test those gates so unpublished evidence cannot render.
 - Use the shared Radix-based disclosure and accordion controls for keyboard focus, Escape handling and collision-aware overlays; keep motion browser-only and respect reduced-motion preferences.
