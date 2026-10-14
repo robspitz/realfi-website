@@ -148,21 +148,31 @@
 
 /* RealFi premium system: neutral stone, charcoal and a single mint accent. */
 :root {
- --radius: .375rem;
- --background: oklch(.165 .004 170); --foreground: oklch(.965 .002 170);
- --card: oklch(.205 .005 170); --card-foreground: var(--foreground);
- --popover: oklch(.235 .005 170); --popover-foreground: var(--foreground);
- --primary: oklch(.89 .106 164); --primary-foreground: oklch(.18 .013 170);
- --secondary: oklch(.255 .005 170); --secondary-foreground: var(--foreground);
- --muted: oklch(.24 .005 170); --muted-foreground: oklch(.76 .006 170);
- --accent: oklch(.28 .005 170); --accent-foreground: var(--foreground);
- --border: oklch(.79 .003 170 / .19); --input: var(--border); --ring: var(--primary);
- --surface-deep: oklch(.145 .003 170); --surface-raised: oklch(.22 .005 170);
- --glass-shade: oklch(.15 .004 170 / .88); --header-shade: oklch(.165 .004 170 / .93);
- --shadow-card: 0 16px 45px oklch(.08 0 0 / .14);
- --shadow-overlay: 0 20px 80px oklch(.07 0 0 / .5);
- --hero-wash: linear-gradient(90deg,var(--background) 0%,oklch(.165 .004 170 / .95) 35%,transparent 80%),linear-gradient(0deg,var(--background),transparent 25%);
+ --radius: .75rem;
+ --background: oklch(.215 .035 205); --foreground: oklch(.975 .006 95);
+ --card: oklch(.255 .035 205); --card-foreground: var(--foreground);
+ --popover: oklch(.27 .035 205); --popover-foreground: var(--foreground);
+ --primary: oklch(.79 .15 168); --primary-foreground: oklch(.2 .035 205);
+ --secondary: oklch(.29 .035 205); --secondary-foreground: var(--foreground);
+ --muted: oklch(.28 .035 205); --muted-foreground: oklch(.86 .012 190);
+ --accent: oklch(.31 .035 205); --accent-foreground: var(--foreground);
+ --border: oklch(.9 .02 190 / .16); --input: var(--border); --ring: var(--primary);
+ --surface-deep: oklch(.19 .03 205); --surface-raised: oklch(.28 .035 205);
+ --glass-shade: oklch(.19 .03 205 / .88); --header-shade: oklch(.2 .033 205 / .9);
+ --shadow-card: 0 18px 50px -20px oklch(.1 .03 205 / .35);
+ --shadow-overlay: 0 20px 80px oklch(.07 .02 205 / .45);
+ --hero-wash: linear-gradient(90deg,var(--background) 0%,oklch(.215 .035 205 / .85) 40%,transparent 85%),linear-gradient(0deg,var(--background),transparent 30%);
  --font-sans: 'RealFi Sans', Arial, sans-serif; --font-display: 'RealFi Display', Georgia, serif;
+}
+/* Warm light sections: cream base, deep-teal ink. Tokens re-scoped so shared components adapt. */
+.light {
+ --background: oklch(.985 .008 90); --foreground: oklch(.24 .04 205);
+ --card: oklch(1 0 0); --card-foreground: var(--foreground);
+ --popover: oklch(1 0 0); --popover-foreground: var(--foreground);
+ --muted-foreground: oklch(.38 .03 205); --border: oklch(.3 .03 205 / .14);
+ --surface-raised: oklch(.955 .018 165); --surface-deep: oklch(.965 .012 90);
+ --shadow-card: 0 18px 45px -24px oklch(.25 .04 205 / .28);
+ background: var(--background); color: var(--foreground);
 }
 html { scroll-behavior:smooth; scroll-padding-top:110px; }
 body { margin:0; font-family:var(--font-sans); font-size:15px; -webkit-font-smoothing:antialiased; }
