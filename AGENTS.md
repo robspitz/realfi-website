@@ -13,3 +13,4 @@
 - Keep the concept as a frontend-only homepage with anchored sections and reusable disclosure controls; live rates, CMS publishing and transactions require separately connected production services.
 - Store claim settings and visibility gates in a shared configuration module and test those gates so unpublished evidence cannot render.
 - Use the shared Radix-based disclosure and accordion controls for keyboard focus, Escape handling and collision-aware overlays; keep motion browser-only and respect reduced-motion preferences.
+- Reference uploaded page imagery through CDN asset pointers and keep card image geometry separate from text, so assets remain lightweight and copy stays readable independent of image brightness.

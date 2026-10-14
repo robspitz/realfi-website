@@ -1,11 +1,13 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowUpRight, Menu, X, Network, Scale, Wallet, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, Menu, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import glassImage from '@/assets/realfi-glass.jpg';
-import heroImage from '@/assets/realfi-hero.jpg.asset.json';
-import lightOrb from '@/assets/realfi-img2.jpg.asset.json';
-import lightWave from '@/assets/realfi-img3.jpg.asset.json';
+import heroImage from '@/assets/realfi-new-hero.jpg.asset.json';
+import usdrfImage from '@/assets/realfi-new-usdrf.jpg.asset.json';
+import susdrfImage from '@/assets/realfi-new-susdrf.jpg.asset.json';
+import lendingImage from '@/assets/realfi-new-lending.jpg.asset.json';
+import riskImage from '@/assets/realfi-new-risk.jpg.asset.json';
+import startImage from '@/assets/realfi-new-start.jpg.asset.json';
 import laceLogo from '@/assets/lace-logo.svg.asset.json';
 import eternlLogo from '@/assets/eternl-logo.png.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
@@ -45,7 +47,7 @@ const partners = [
 
 function Partners() {
   const track = useRef<HTMLDivElement>(null);
-  const scroll = (d: number) => track.current?.scrollBy({ left: d * track.current.clientWidth * 0.8, behavior: 'smooth' });
+  const scroll = (d: number) => track.current?.scrollBy({ left: d * track.current.clientWidth * 0.8, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   return <section className="section" aria-labelledby="partners-title"><div className="site-width">
     <div className="rb-head-row"><h2 id="partners-title" className="rb-heading">Where to get started</h2>
       <div className="rb-carousel-controls"><Button variant="outline" size="icon" aria-label="Previous partners" onClick={() => scroll(-1)}><ChevronLeft /></Button><Button variant="outline" size="icon" aria-label="Next partners" onClick={() => scroll(1)}><ChevronRight /></Button></div></div>
@@ -75,7 +77,7 @@ function Index() {
 
     <main id="main">
       <section className="rb-hero" aria-labelledby="hero-title">
-        <img src={heroImage.url} width={1920} height={1122} alt="" className="hero-image" fetchPriority="high" />
+        <img src={heroImage.url} width={1376} height={768} alt="" className="hero-image" fetchPriority="high" />
         <div className="site-width rb-hero-inner">
           <h1 id="hero-title">Stable money you hold.<br />Real-world yield you choose.</h1>
           <p className="rb-sub">USDrf to hold. sUSDrf to opt in for a target return.</p>
@@ -90,11 +92,11 @@ function Index() {
       </section>
 
       <section className="section" id="how-it-works" aria-label="The two tokens"><div className="site-width rb-tokens">
-        <article className="rb-token"><img src={lightOrb.url} alt="" loading="lazy" width={1054} height={1320} /><div><h2>USDrf</h2><p>Stable money to hold.</p></div></article>
-        <article className="rb-token"><img src={glassImage} alt="" loading="lazy" width={1054} height={1320} /><div><h2>sUSDrf</h2><p>Opt in for a target return. Takes losses first.</p></div></article>
+        <article className="rb-token"><img src={usdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>USDrf</h2><p>Stable money to hold.</p></div></article>
+        <article className="rb-token"><img src={susdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>sUSDrf</h2><p>Opt in for a target return. Takes losses first.</p></div></article>
       </div></section>
 
-      <section className="section light" aria-labelledby="compare-title"><div className="site-width">
+      <section className="section" aria-labelledby="compare-title"><div className="site-width">
         <h2 id="compare-title" className="rb-heading">See how it compares.</h2>
         {/* TODO: [CONFIRM WITH LEGAL] — comparison figures and footnote need legal approval. */}
         <div className="rb-bars">
@@ -107,10 +109,10 @@ function Index() {
       </div></section>
 
       <section className="section" aria-label="Features"><div className="site-width rb-features">
-        {[{ Icon: Network, t: 'Real-world lending', c: 'sUSDrf targets returns from real-world lending.' }, { Icon: Scale, t: 'Clear on risk', c: 'See who takes losses first, before you choose.' }, { Icon: Wallet, t: 'Simple to start', c: 'Connect a supported wallet, get USDrf, then choose what to do next.' }].map(({ Icon, t, c }) => <article className="rb-feature" key={t}><div className="rb-feature-art"><Icon /></div><h3>{t}</h3><p>{c}</p></article>)}
+        {[{ image: lendingImage.url, t: 'Real-world lending', c: 'sUSDrf targets returns from real-world lending.' }, { image: riskImage.url, t: 'Clear on risk', c: 'See who takes losses first, before you choose.' }, { image: startImage.url, t: 'Simple to start', c: 'Connect a supported wallet, get USDrf, then choose what to do next.' }].map(({ image, t, c }) => <article className="rb-feature" key={t}><img src={image} alt="" width={1145} height={768} loading="lazy" /><div className="rb-feature-copy"><h3>{t}</h3><p>{c}</p></div></article>)}
       </div></section>
 
-      <section className="section light" id="safety" aria-labelledby="safety-title"><div className="site-width rb-safety">
+      <section className="section" id="safety" aria-labelledby="safety-title"><div className="site-width rb-safety">
         <h2 id="safety-title" className="rb-heading">Risk, in the open.</h2>
         <figure className="rb-layers" aria-label="Who takes losses first">
           <div className="rb-layer first"><span>1</span><strong>sUSDrf</strong><em>Takes losses first</em></div>
@@ -122,10 +124,10 @@ function Index() {
 
       <Partners />
 
-      <section className="section light" id="faq" aria-labelledby="faq-title"><div className="site-width rb-faq"><h2 id="faq-title" className="rb-heading">Questions</h2><RealFiFAQ /></div></section>
+      <section className="section" id="faq" aria-labelledby="faq-title"><div className="site-width rb-faq"><h2 id="faq-title" className="rb-heading">Questions</h2><RealFiFAQ /></div></section>
     </main>
 
-    <footer className="site-footer" style={{ backgroundImage: `linear-gradient(var(--background),color-mix(in oklch,var(--background) 85%,transparent)),url(${lightWave.url})`, backgroundSize: 'cover' }}><div className="site-width">
+    <footer className="site-footer"><div className="site-width">
       {/* TODO: [CONFIRM WITH LEGAL] — final disclaimer and territory wording. */}
       <div className="legal" id="important-information"><h3>Important information</h3><p>USDrf and sUSDrf carry risk. Returns are variable and not guaranteed. Your capital is at risk. sUSDrf absorbs losses before USDrf. USDrf is not a bank deposit, is not covered by deposit insurance and may not maintain its target value. Nothing on this website is an offer, investment advice or a promise of future returns.</p><p>Use of the RealFi app is subject to eligibility and territory restrictions, including the United States, European Union, United Kingdom and sanctioned jurisdictions.</p><p>Access in Hong Kong is limited to professional investors.</p>{/* TODO: [CONFIRM WITH LEGAL] — counsel must confirm the exact wording of the Hong Kong professional-investor line. */}</div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} RealFi</span><div className="footer-socials"><a href="https://x.com/realfi_co" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://www.linkedin.com/company/realfi/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={DOCS} target="_blank" rel="noopener noreferrer">Docs ↗</a></div></div>
