@@ -2,8 +2,8 @@ export const yieldTarget = { min: 8, max: 10, kind: 'target' as const };
 export const comparisonAxisMax = 10;
 // TODO: Engineering will connect a dated feed for these sample benchmark rates.
 export const comparisonBenchmarks = [
-  { label: 'US Treasury bills (3-month)', rate: 4.26, sourceDate: '2026-10-13', sample: true },
-  { label: 'US bank savings (average)', rate: 0.38, sourceDate: '2026-08-17', sample: true },
+  { label: 'Government bills (USD, 3-month)', rate: 4.26, sourceDate: '2026-10-13', sample: true },
+  { label: 'Bank savings (USD, average)', rate: 0.38, sourceDate: '2026-08-17', sample: true },
 ] as const;
 export function comparisonWidth(rate: number) { return rate / comparisonAxisMax * 100; }
 export const withdrawCooldownDays = 7;

@@ -38,6 +38,9 @@ describe('RealFi claim rules', () => {
     const copy = [yieldSentence, riskLine, ...faqs.flat()].join(' ');
     for (const term of bannedCopyTerms) expect(copy).not.toMatch(new RegExp(`\\b${term}\\b`, 'i'));
   });
+  it('names benchmark rows without "US" or "United States"', () => {
+    for (const { label } of comparisonBenchmarks) expect(label).not.toMatch(/\bUS\b|United States/i);
+  });
   it('shows exactly the six spec questions and never a bracketed placeholder', () => {
     expect(faqs.map(([question]) => question)).toEqual([
       'Is RealFi a bank?',

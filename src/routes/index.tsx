@@ -107,7 +107,7 @@ function Index() {
           {comparisonBenchmarks.map(benchmark => <div className="rb-bar-row" key={benchmark.label}><span className="rb-bar-label">{benchmark.label}</span><div className="rb-bar-track"><div className="rb-bar benchmark" style={{ width: `${comparisonWidth(benchmark.rate)}%` }} /></div><span className="rb-bar-value">{benchmark.rate.toFixed(2)}% <span className="sample-tag">Sample</span></span></div>)}
           <div className="rb-bar-row rb-axis" aria-label="Shared axis from 0% to 10%"><div className="rb-axis-ticks">{[0, 2, 4, 6, 8, 10].map(tick => <span key={tick}>{tick}%</span>)}</div></div>
         </div>
-        <p className="rb-risk left">{RISK} <InfoPopover label="About this comparison"><p>Sources: US Treasury, 3-month bill yield, 13 Oct 2026. FDIC national average savings rate, 17 Aug 2026.</p><p>Treasury bills and bank deposits carry different risks from sUSDrf. sUSDrf's target is variable, not guaranteed, and capital is at risk.</p></InfoPopover></p>
+        <p className="rb-risk left">{RISK} <InfoPopover label="About this comparison"><p>Benchmarks are USD reference rates. Sources: US Treasury 3-month bill yield, 13 Oct 2026; FDIC national average savings rate, 17 Aug 2026.</p><p>Government bills and bank deposits carry different risks from sUSDrf. sUSDrf's target is variable, not guaranteed, and capital is at risk.</p></InfoPopover></p>
       </div></section>
 
       <section className="section" aria-label="Features"><div className="site-width rb-features">
