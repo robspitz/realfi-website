@@ -63,7 +63,7 @@
  --headline-low: oklch(.76 .015 170);
  --headline-fill: linear-gradient(135deg,var(--foreground) 20%,var(--headline-low) 100%);
  --hero-wash: linear-gradient(0deg,var(--background) 0%,var(--background) 22%,oklch(.145 .018 178 / .94) 30%,transparent 42%),linear-gradient(90deg,oklch(.1 .013 178 / .9),oklch(.1 .013 178 / .72) 48%,transparent 76%);
- --hero-image-fade: linear-gradient(0deg,transparent,black 12%,black 88%,transparent),linear-gradient(90deg,transparent,black 12%,black 88%,transparent);
+ --hero-image-fade: linear-gradient(180deg,transparent,black 12%),linear-gradient(90deg,transparent,black 12%);
  --shadow-card: 0 16px 40px oklch(.06 .01 178 / .16);
  --shadow-overlay: 0 20px 80px oklch(.06 .01 178 / .6);
  --font-sans: 'Manrope', Arial, sans-serif; --font-display: 'DM Sans', Arial, sans-serif;
@@ -92,6 +92,8 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .hero-image { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:right center; z-index:-2; }
 .rb-hero::after { content:''; position:absolute; inset:0; z-index:-1; background:var(--hero-wash); }
 .rb-hero-inner { min-height:730px; padding-block:98px 40px; display:flex; flex-direction:column; align-items:flex-start; }
+.rb-hero-copy { width:100%; min-width:0; }
+.rb-hero + .section { padding-top:56px; }
 .rb-hero h1,.rb-heading,.rb-token h2 { font-family:var(--font-display); font-weight:300; background:var(--headline-fill); background-clip:text; -webkit-background-clip:text; color:transparent; }
 .rb-hero h1 { font-size:50px; line-height:1.16; margin:0; max-width:740px; width:65%; text-wrap:balance; }
 .rb-hero h1 span { display:block; text-wrap:balance; }
@@ -155,14 +157,15 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 }
 @media (min-width:1024px) {
  .rb-hero { height:calc(100svh - 88px); min-height:0; }
- .rb-hero-inner { height:100%; min-height:0; padding-block:32px 28px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:auto auto minmax(0,1fr) auto auto; column-gap:24px; align-items:start; }
+ .rb-hero-inner { height:100%; min-height:0; padding-block:20px 24px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); grid-template-rows:minmax(0,1fr) auto auto; column-gap:24px; align-items:start; }
+ .rb-hero-copy { grid-column:1; grid-row:1; align-self:center; }
  .rb-hero::after { background:none; }
- .rb-hero h1 { grid-column:1; grid-row:1; font-size:40px; width:100%; max-width:none; min-width:0; padding-top:16px; }
- .rb-hero .rb-sub { grid-column:1; grid-row:2; width:100%; margin-top:18px; }
- .rb-hero-actions { grid-column:1; grid-row:3; margin-top:22px; }
- .rb-hero .hero-image { grid-column:2; grid-row:1/4; position:static; z-index:auto; width:100%; height:100%; min-height:0; object-fit:cover; object-position:right center; mask-image:var(--hero-image-fade); mask-composite:intersect; }
- .rb-hero .rb-stats { grid-column:1/-1; grid-row:4; margin-top:0; padding-top:22px; background:var(--background); }
- .rb-hero .rb-risk { grid-column:1/-1; grid-row:5; margin-top:16px; background:var(--background); }
+ .rb-hero h1 { font-size:40px; width:100%; max-width:none; min-width:0; padding-top:0; }
+ .rb-hero .rb-sub { width:100%; margin-top:18px; }
+ .rb-hero-actions { margin-top:22px; }
+ .rb-hero .hero-image { grid-column:2; grid-row:1; position:static; z-index:auto; display:block; width:100%; height:100%; min-height:0; object-fit:cover; object-position:right bottom; mask-image:var(--hero-image-fade); mask-composite:intersect; }
+ .rb-hero .rb-stats { grid-column:1/-1; grid-row:2; margin-top:0; padding-top:22px; background:var(--background); }
+ .rb-hero .rb-risk { grid-column:1/-1; grid-row:3; margin-top:16px; background:var(--background); }
 }
 @media (min-width:1024px) and (max-width:1100px) {
  .rb-hero h1 { font-size:34px; }
@@ -175,18 +178,19 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
  .rb-hero-actions { margin-top:18px; }
  .rb-hero .rb-stats { margin-top:28px; padding-top:18px; }
  .rb-hero .rb-risk { margin-top:14px; }
- .rb-hero .hero-image { position:relative; inset:auto; z-index:-2; width:calc(100% + 64px); max-width:none; height:auto; aspect-ratio:1376/768; object-position:right center; margin:20px -32px 0; mask-image:linear-gradient(0deg,transparent,black 18%,black 70%,transparent); }
+ .rb-hero .hero-image { position:relative; inset:auto; z-index:auto; display:block; width:100%; max-width:none; height:auto; aspect-ratio:3/2; object-fit:cover; object-position:right bottom; margin:20px 0 0; mask-image:var(--hero-image-fade); mask-composite:intersect; }
  .rb-hero::after { background:none; }
 }
 @media (max-width:600px) {
- .rb-hero { min-height:calc(100svh - 144px); }
- .rb-hero-inner { min-height:0; padding-block:20px 20px; }
+ .rb-hero { min-height:0; }
+ .rb-hero-inner { min-height:0; padding-block:20px 0; }
+ .rb-hero + .section { padding-top:32px; }
  .rb-hero h1 { font-size:26px; line-height:1.15; width:100%; max-width:none; text-wrap:balance; }
  .rb-hero .rb-sub { width:100%; max-width:none; font-size:14px; line-height:1.5; margin-top:10px; }
  .rb-hero-actions { margin-top:14px; }
  .rb-hero-actions .main-button.large { height:44px; }
  .rb-hero-actions>.text-link { padding-block:12px; }
- .rb-hero .hero-image { position:relative; inset:auto; z-index:auto; width:calc(100% + 40px); max-width:none; flex-shrink:0; height:auto; margin:18px -20px 0; aspect-ratio:1376/768; object-fit:contain; object-position:right center; mask-image:var(--hero-image-fade); mask-composite:intersect; }
+ .rb-hero .hero-image { position:relative; inset:auto; z-index:auto; display:block; width:100%; max-width:none; flex-shrink:0; height:auto; margin:18px 0 0; aspect-ratio:3/2; object-fit:cover; object-position:right bottom; mask-image:var(--hero-image-fade); mask-composite:intersect; }
  .rb-hero::after { background:none; }
  .rb-hero .rb-stats { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:22px; padding-top:16px; }
  .rb-hero .rb-stats>div { min-width:0; }
