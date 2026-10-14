@@ -10,6 +10,9 @@ import riskImage from '@/assets/realfi-new-risk.jpg.asset.json';
 import startImage from '@/assets/realfi-new-start.jpg.asset.json';
 import laceLogo from '@/assets/lace-logo.svg.asset.json';
 import eternlLogo from '@/assets/eternl-logo.png.asset.json';
+import sundaeLogo from '@/assets/sundaeswap-logo.png.asset.json';
+import liqwidLogo from '@/assets/liqwid-logo.svg.asset.json';
+import geroLogo from '@/assets/gero-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
 import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth } from '@/lib/site-content';
 import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip, TvlChip } from '@/components/realfi-interactions';
@@ -44,6 +47,21 @@ const partners = [
   { name: 'Eternl', logo: eternlLogo.url, line: 'A supported wallet.' },
   { name: 'RealFi app', logo: logo.url, line: 'Get USDrf and choose what to do next.' },
 ];
+
+// TODO: [PARTNER LIST] — logo files come from each partner's own published assets (sundae.fi logo kit, Liqwid brand kit, gerowallet.io) and realfi.co for Lace; confirm usage rights and order with the partners.
+const stripLogos = [
+  { name: 'SundaeSwap', logo: sundaeLogo.url },
+  { name: 'Liqwid', logo: liqwidLogo.url },
+  { name: 'Lace', logo: laceLogo.url, mono: true },
+  { name: 'Gero', logo: geroLogo.url },
+];
+
+function PartnerStrip() {
+  return <section className="logo-strip" aria-label="Partner logos"><div className="site-width logo-strip-inner">
+    <ul className="logo-strip-row">{stripLogos.map(l => <li key={l.name}><img src={l.logo} alt={l.name} loading="lazy" className={l.mono ? 'is-mono' : undefined} /></li>)}</ul>
+  </div></section>;
+}
+
 
 function Partners() {
   const track = useRef<HTMLDivElement>(null);
@@ -96,6 +114,8 @@ function Index() {
         <article className="rb-token"><img src={usdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>USDrf</h2><p>Stable money to hold.</p></div></article>
         <article className="rb-token"><img src={susdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>sUSDrf</h2><p>Opt in for a target return. Takes losses first.</p></div></article>
       </div></section>
+
+      <PartnerStrip />
 
       <LiveDataStrip />
 
