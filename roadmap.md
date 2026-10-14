@@ -1,5 +1,5 @@
 # RealFi website concept
-- [ ] Fix hero image beside desktop text, preserve base with left/top-only fading, compact mobile banner and normal token-card gap; verify target viewports.
+- [x] Fix hero image beside desktop text, preserve base with left/top-only fading, compact mobile banner and normal token-card gap; verified at 1440×800, 1280×720, 768px and 375×667.
 - [x] Separate desktop hero into text/image columns above full-width stats and risk; verify one-screen desktop fit and mobile image-last order.
 - [x] Fit hero stats and risk on the first screen at 1440×800, 1280×720 and 375×667; keep smaller-screen image after stats or dimmed behind content.
 - [x] Adjust only hero headline wrapping, bottom shading, image framing and mobile content order; verify at 375px, tablet and desktop.
