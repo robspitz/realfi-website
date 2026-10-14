@@ -192,7 +192,7 @@ a { text-decoration: none; }
 .mobile-toggle { display: none; }
 .main-button { height: 44px; border-radius: 4px; padding-inline: 21px; font-size: 13px; gap: 22px; box-shadow: none; }
 .main-button.large { height: 50px; padding-inline: 24px; }
-.hero { min-height: 625px; height: min(690px, 73vh); position: relative; display: flex; align-items: center; overflow: hidden; isolation: isolate; }
+.hero { min-height: 625px; height: min(690px, 73vh); position: relative; display: flex; align-items: center; isolation: isolate; z-index: 10; }
 .hero-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; z-index: -2; }
 .hero::after { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, var(--background) 0%, transparent 65%), linear-gradient(0deg, var(--background), transparent 18%); }
 .hero-content { padding-block: 55px 65px; }
