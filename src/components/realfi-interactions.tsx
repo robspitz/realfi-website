@@ -10,17 +10,22 @@ import { fetchLiveMetrics, isStale, type LiveMetric } from '@/lib/live-data';
 export function InfoPopover({ label, title, children, trigger }: { label: string; title?: string; children: ReactNode; trigger?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const changeOpen = (next: boolean) => {
+    window.clearTimeout(timer.current);
+    setOpen(next);
+  };
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   const hover = (next: boolean) => (e: React.PointerEvent) => {
     if (e.pointerType !== 'mouse') return;
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setOpen(next), next ? 120 : 220);
   };
-  return <Popover open={open} onOpenChange={setOpen}>
+  return <Popover open={open} onOpenChange={changeOpen}>
     <PopoverTrigger asChild onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
       {trigger ?? <Button variant="ghost" size="icon" className="info-trigger" aria-label={label}><Info size={18} /></Button>}
     </PopoverTrigger>
     <PopoverContent className="yield-popover" align="start" sideOffset={10} collisionPadding={20} aria-label={label} onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
-      <Button variant="ghost" size="icon" className="close-info" aria-label="Close" onClick={() => setOpen(false)}><X size={16} /></Button>
+      <Button variant="ghost" size="icon" className="close-info" aria-label="Close" onClick={() => changeOpen(false)}><X size={16} /></Button>
       {title && <h3>{title}</h3>}
       <div className="popover-body">{children}</div>
     </PopoverContent>
@@ -51,7 +56,7 @@ export function useLiveMetrics() {
   return state;
 }
 
-export function LiveStat({ label, metric, status }: { label: string; metric?: LiveMetric; status: LiveState['status'] }) {
+export function LiveStat({ label, metric, status, risk }: { label: string; metric?: LiveMetric | undefined; status: LiveState['status']; risk?: string | undefined }) {
   const stale = metric ? isStale(metric.updatedAt) : false;
   return <div className={`live-stat${stale ? ' is-stale' : ''}`} aria-busy={status === 'loading'}>
     <div className="live-stat-top"><dt>{label}</dt><span className="sample-tag">Sample data</span></div>
@@ -60,6 +65,7 @@ export function LiveStat({ label, metric, status }: { label: string; metric?: Li
       {status === 'error' && <span className="live-error">Data unavailable</span>}
       {status === 'ready' && metric && <>{metric.value}<InfoPopover label={`How ${label} is calculated`} title={label}><p>{metric.method}</p><p>Last updated {timeFmt(metric.updatedAt)}.</p></InfoPopover></>}
     </dd>
+    {risk && <p className="rb-risk live-rate-risk">{risk}</p>}
     <p className="live-updated">{status === 'ready' && metric ? `${stale ? 'Stale · ' : ''}Updated ${timeFmt(metric.updatedAt)}` : '\u00a0'}</p>
   </div>;
 }
@@ -70,8 +76,7 @@ export function LiveDataStrip() {
   const ids = [['tvl', 'Total value locked'], ['usdrfSupply', 'USDrf in circulation'], ['susdrfStaked', 'sUSDrf staked'], ['currentRate', 'Current rate (variable)']] as const;
   return <section className="section live-section" aria-labelledby="live-title"><div className="site-width">
     <h2 id="live-title" className="rb-eyebrow">Live data</h2>
-    <dl className="live-grid">{ids.map(([id, label]) => <LiveStat key={id} label={label} status={state.status} metric={data.find(m => m.id === id)} />)}</dl>
-    <p className="rb-risk">Variable, not guaranteed. Capital at risk.</p>
+    <dl className="live-grid">{ids.map(([id, label]) => <LiveStat key={id} label={label} status={state.status} metric={data.find(m => m.id === id)} risk={id === 'currentRate' ? 'Variable, not guaranteed. Capital at risk.' : undefined} />)}</dl>
   </div></section>;
 }
 
