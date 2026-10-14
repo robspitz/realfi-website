@@ -10,17 +10,22 @@ import { fetchLiveMetrics, isStale, type LiveMetric } from '@/lib/live-data';
 export function InfoPopover({ label, title, children, trigger }: { label: string; title?: string; children: ReactNode; trigger?: ReactNode }) {
   const [open, setOpen] = useState(false);
   const timer = useRef<number | undefined>(undefined);
+  const changeOpen = (next: boolean) => {
+    window.clearTimeout(timer.current);
+    setOpen(next);
+  };
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   const hover = (next: boolean) => (e: React.PointerEvent) => {
     if (e.pointerType !== 'mouse') return;
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setOpen(next), next ? 120 : 220);
   };
-  return <Popover open={open} onOpenChange={setOpen}>
+  return <Popover open={open} onOpenChange={changeOpen}>
     <PopoverTrigger asChild onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
       {trigger ?? <Button variant="ghost" size="icon" className="info-trigger" aria-label={label}><Info size={18} /></Button>}
     </PopoverTrigger>
     <PopoverContent className="yield-popover" align="start" sideOffset={10} collisionPadding={20} aria-label={label} onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
-      <Button variant="ghost" size="icon" className="close-info" aria-label="Close" onClick={() => setOpen(false)}><X size={16} /></Button>
+      <Button variant="ghost" size="icon" className="close-info" aria-label="Close" onClick={() => changeOpen(false)}><X size={16} /></Button>
       {title && <h3>{title}</h3>}
       <div className="popover-body">{children}</div>
     </PopoverContent>
@@ -51,7 +56,7 @@ export function useLiveMetrics() {
   return state;
 }
 
-export function LiveStat({ label, metric, status, risk }: { label: string; metric?: LiveMetric; status: LiveState['status']; risk?: string }) {
+export function LiveStat({ label, metric, status, risk }: { label: string; metric?: LiveMetric | undefined; status: LiveState['status']; risk?: string | undefined }) {
   const stale = metric ? isStale(metric.updatedAt) : false;
   return <div className={`live-stat${stale ? ' is-stale' : ''}`} aria-busy={status === 'loading'}>
     <div className="live-stat-top"><dt>{label}</dt><span className="sample-tag">Sample data</span></div>
