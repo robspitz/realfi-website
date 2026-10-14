@@ -1,7 +1,22 @@
 import { describe, expect, it } from 'vitest';
+import { comparisonBenchmarks, comparisonAxisMax, comparisonWidth } from './site-content';
 import { canShowSection, gatedSections, lossOrder, yieldTarget, withdrawCooldownDays, illustrativeAnnualReturn, liveRateUrl, faqs, bannedCopyTerms, yieldSentence, riskLine } from './site-content';
 
 describe('RealFi claim rules', () => {
+  it('uses 4.26% sample Treasury bills dated 13 October 2026', () => {
+    expect(comparisonBenchmarks[0]).toMatchObject({ rate: 4.26, sourceDate: '2026-10-13', sample: true });
+  });
+  it('uses 0.38% sample bank savings dated 17 August 2026', () => {
+    expect(comparisonBenchmarks[1]).toMatchObject({ rate: 0.38, sourceDate: '2026-08-17', sample: true });
+  });
+  it('scales all comparison rates on a shared 0–10% axis', () => {
+    expect(comparisonAxisMax).toBe(10);
+    expect(comparisonWidth(0)).toBe(0);
+    expect(comparisonWidth(4.26)).toBeCloseTo(42.6);
+    expect(comparisonWidth(0.38)).toBeCloseTo(3.8);
+    expect(comparisonWidth(yieldTarget.min)).toBe(80);
+    expect(comparisonWidth(yieldTarget.max) - comparisonWidth(yieldTarget.min)).toBe(20);
+  });
   it('uses the supplied 7-day withdrawal cooldown', () => { expect(withdrawCooldownDays).toBe(7); });
   it('calculates the illustrative $10,000 at 9% as $900 annually', () => { expect(illustrativeAnnualReturn(10000, 9)).toBe(900); });
   it('does not supply a live rate destination before confirmation', () => { expect(liveRateUrl).toBeNull(); });

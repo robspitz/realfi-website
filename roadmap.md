@@ -1,4 +1,5 @@
 # RealFi website concept
+- [x] Update only comparison sample benchmarks, shared axis and target range, source popover; numeric tests passed and desktop/tablet/mobile layout and disclosures verified.
 - [x] Align all sections to the shared container, expand comparison rows and reduce the Live data/comparison gap; verified matching edges and 80px gap at 1440, 1280, 768, 751 and 375px without overflow or content changes.
 - [x] Audit long text, legal/eligibility placement, network names and paragraph-led imagery; preserve hero layout and verify disclosures.
 - [x] Fix hero image beside desktop text, preserve base with left/top-only fading, compact mobile banner and normal token-card gap; verified at 1440×800, 1280×720, 768px and 375×667.

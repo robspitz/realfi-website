@@ -11,7 +11,7 @@ import startImage from '@/assets/realfi-new-start.jpg.asset.json';
 import laceLogo from '@/assets/lace-logo.svg.asset.json';
 import eternlLogo from '@/assets/eternl-logo.png.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
-import { withdrawCooldownDays, yieldTarget } from '@/lib/site-content';
+import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth } from '@/lib/site-content';
 import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip, TvlChip } from '@/components/realfi-interactions';
 
 export const Route = createFileRoute('/')({
@@ -102,13 +102,12 @@ function Index() {
       <section className="section" aria-labelledby="compare-title"><div className="site-width">
         <h2 id="compare-title" className="rb-heading">See how it compares.</h2>
         {/* TODO: [CONFIRM WITH LEGAL] — comparison figures and footnote need legal approval. */}
-        <div className="rb-bars">
-          <div className="rb-bar-row"><span className="rb-bar-label">sUSDrf target</span><div className="rb-bar-track"><div className="rb-bar accent" style={{ width: '90%' }} /></div><span className="rb-bar-value">{range}</span></div>
-          {/* Placeholder bars: identical, short and outlined so no rate is implied until the figures are approved. */}
-          <div className="rb-bar-row"><span className="rb-bar-label">Treasuries</span><div className="rb-bar-track"><div className="rb-bar placeholder" style={{ width: '22%' }} /></div><span className="rb-bar-value">Rate TBC</span></div>
-          <div className="rb-bar-row"><span className="rb-bar-label">Bank savings</span><div className="rb-bar-track"><div className="rb-bar placeholder" style={{ width: '22%' }} /></div><span className="rb-bar-value">Rate TBC</span></div>
+        <div className="rb-bars rb-comparison">
+          <div className="rb-bar-row"><span className="rb-bar-label">sUSDrf target</span><div className="rb-bar-track"><div className="rb-bar accent" style={{ width: `${comparisonWidth(yieldTarget.min)}%` }} /><div className="rb-bar range-extension" style={{ width: `${comparisonWidth(yieldTarget.max - yieldTarget.min)}%` }} /></div><span className="rb-bar-value">{range}</span></div>
+          {comparisonBenchmarks.map(benchmark => <div className="rb-bar-row" key={benchmark.label}><span className="rb-bar-label">{benchmark.label}</span><div className="rb-bar-track"><div className="rb-bar benchmark" style={{ width: `${comparisonWidth(benchmark.rate)}%` }} /></div><span className="rb-bar-value">{benchmark.rate.toFixed(2)}% <span className="sample-tag">Sample</span></span></div>)}
+          <div className="rb-bar-row rb-axis" aria-label="Shared axis from 0% to 10%"><div className="rb-axis-ticks">{[0, 2, 4, 6, 8, 10].map(tick => <span key={tick}>{tick}%</span>)}</div></div>
         </div>
-        <p className="rb-risk left">{RISK} <InfoPopover label="About this comparison"><p>The sUSDrf figure is a target, not a live rate. Other products carry different risks and protections.</p><p>Sources and date: Treasuries and Bank savings rates are to be confirmed. Each will show its source and the date it was taken once approved.</p></InfoPopover></p>
+        <p className="rb-risk left">{RISK} <InfoPopover label="About this comparison"><p>Sources: US Treasury, 3-month bill yield, 13 Oct 2026. FDIC national average savings rate, 17 Aug 2026.</p><p>Treasury bills and bank deposits carry different risks from sUSDrf. sUSDrf's target is variable, not guaranteed, and capital is at risk.</p></InfoPopover></p>
       </div></section>
 
       <section className="section" aria-label="Features"><div className="site-width rb-features">
