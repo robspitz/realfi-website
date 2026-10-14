@@ -130,13 +130,20 @@ function Index() {
 
       <section className="section" aria-labelledby="compare-title"><div className="site-width">
         <h2 id="compare-title" className="rb-heading">See how it compares.</h2>
+        <p className="rb-compare-sub">Idle money earns little. Know what yours is worth.</p>
         {/* TODO: [CONFIRM WITH LEGAL] — comparison figures and footnote need legal approval. */}
-        <div className="rb-bars rb-comparison">
-          <div className="rb-bar-row"><span className="rb-bar-label">sUSDrf target</span><div className="rb-bar-track"><div className="rb-bar accent" style={{ width: `${comparisonWidth(yieldTarget.min)}%` }} /><div className="rb-bar range-extension" style={{ width: `${comparisonWidth(yieldTarget.max - yieldTarget.min)}%` }} /></div><span className="rb-bar-value">{range}</span></div>
-          {comparisonBenchmarks.map(benchmark => <div className="rb-bar-row" key={benchmark.label}><span className="rb-bar-label">{benchmark.label}</span><div className="rb-bar-track"><div className="rb-bar benchmark" style={{ width: `${comparisonWidth(benchmark.rate)}%` }} /></div><span className="rb-bar-value">{benchmark.rate.toFixed(2)}% <span className="sample-tag">Sample</span></span></div>)}
+        <div className="rb-compare-controls" role="group" aria-label="Comparison unit">
+          <div className="mode-toggle">
+            <button type="button" aria-pressed={compareMode === 'rate'} onClick={() => setCompareMode('rate')}>% a year</button>
+            <button type="button" aria-pressed={compareMode === 'dollar'} onClick={() => setCompareMode('dollar')}>$10,000 a year</button>
+          </div>
+        </div>
+        <div className={`rb-bars rb-comparison${compareMode === 'dollar' ? ' is-dollar' : ''}`}>
+          <div className="rb-bar-row"><span className="rb-bar-label">sUSDrf target</span><div className="rb-bar-track"><div className="rb-bar accent" style={{ width: `${comparisonWidth(yieldTarget.min)}%` }} /><div className="rb-bar range-extension" style={{ width: `${comparisonWidth(yieldTarget.max - yieldTarget.min)}%` }} /></div><span className="rb-bar-value">{compareMode === 'rate' ? range : `${formatAnnualDollars(yieldTarget.min)}–${formatAnnualDollars(yieldTarget.max)}`}{compareMode === 'dollar' && <span className="sample-tag">Illustrative</span>}</span></div>
+          {comparisonBenchmarks.map(benchmark => <div className="rb-bar-row" key={benchmark.label}><span className="rb-bar-label">{benchmark.label}</span><div className="rb-bar-track"><div className="rb-bar benchmark" style={{ width: `${comparisonWidth(benchmark.rate)}%` }} /></div><span className="rb-bar-value">{compareMode === 'rate' ? `${benchmark.rate.toFixed(2)}%` : formatAnnualDollars(benchmark.rate)} <span className="sample-tag">Sample</span>{compareMode === 'dollar' && <span className="sample-tag">Illustrative</span>}</span></div>)}
           <div className="rb-bar-row rb-axis" aria-label="Shared axis from 0% to 10%"><div className="rb-axis-ticks">{[0, 2, 4, 6, 8, 10].map(tick => <span key={tick}>{tick}%</span>)}</div></div>
         </div>
-        <p className="rb-risk left">{RISK} <InfoPopover label="About this comparison"><p>Benchmarks are USD reference rates. Sources: US Treasury 3-month bill yield, 13 Oct 2026; FDIC national average savings rate, 17 Aug 2026.</p><p>Government bills and bank deposits carry different risks from sUSDrf. sUSDrf's target is variable, not guaranteed, and capital is at risk.</p></InfoPopover></p>
+        <p className="rb-risk left">{RISK} <InfoPopover label="About this comparison"><p>Benchmarks are USD reference rates. Sources: US Treasury 3-month bill yield, 13 Oct 2026; FDIC national average savings rate, 17 Aug 2026.</p><p>Government bills and bank deposits carry different risks from sUSDrf. sUSDrf's target is variable, not guaranteed, and capital is at risk.</p>{compareMode === 'dollar' && <p>Illustrative only: $10,000 x annual rate, no compounding, before fees and tax. sUSDrf's target is variable, not guaranteed, and capital is at risk.</p>}</InfoPopover></p>
       </div></section>
 
       <section className="section" aria-label="Features"><div className="site-width rb-features">
