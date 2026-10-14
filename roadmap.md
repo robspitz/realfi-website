@@ -24,4 +24,4 @@
 - [ ] Live rate link, risk documentation link, agreed asset list and where returns come from, confirmed loss order, USDrf withdrawal details — blocked: awaiting supply.
 - [ ] Comparison figures and footnote, Hong Kong wording, full restricted-territory list — blocked: legal to confirm.
 - [x] Nav rebuild: logo left, text links centred, one mint Launch App far right, TVL chip removed from the nav, sticky one-line 68px header; phone keeps Launch plus hamburger.
-- [ ] Spacing and logo polish: about 48px section padding with no content gap over about 96px (Live data to comparison, comparison to features, features to risk, partners to Questions); partner strip logos at one 28px visual height with Token Terminal and Sundae Labs smaller and the antler glyph removed.
+- [x] Spacing and logo polish: every section at 48px vertical padding with every content-to-content gap measured at 96px or less (Live data to comparison, comparison to features, features to risk, partners to Questions); partner strip down to seven logos at one muted white tone, Sundae Labs at 24px and Token Terminal at 18px, antler glyph removed.
