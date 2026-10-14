@@ -155,7 +155,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
  .site-footer { padding-block:48px 110px; }.footer-bottom { flex-direction:column; }.footer-socials { flex-wrap:wrap; gap:20px; }
  .mobile-app-bar { display:flex; justify-content:space-between; align-items:center; position:fixed; inset:auto 0 0; padding:12px 20px max(12px,env(safe-area-inset-bottom)); background:var(--header-shade); backdrop-filter:blur(20px); border-top:1px solid var(--border); z-index:50; }.mobile-app-bar>span { font-family:var(--font-display); font-size:22px; font-weight:300; }.mobile-app-bar .main-button { height:43px; }
 }
-@media (min-width:1024px) {
+@media (min-width:768px) {
  .rb-hero { height:calc(100svh - 88px); min-height:0; }
  .rb-hero-inner { height:100%; min-height:0; padding-block:32px 28px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
  .rb-hero::after { background:var(--hero-wash); }
@@ -166,10 +166,14 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
  .rb-hero .rb-stats { margin-top:auto; padding-top:22px; background:none; }
  .rb-hero .rb-risk { margin-top:14px; background:none; }
 }
-@media (min-width:1024px) and (max-width:1100px) {
- .rb-hero h1 { font-size:34px; }
+@media (min-width:768px) and (max-width:1100px) {
+ .rb-hero h1 { font-size:34px; max-width:none; }
+ .rb-hero .rb-sub { width:62%; font-size:15px; }
+ .rb-hero .rb-stats dt { font-size:12px; }
+ .rb-hero .rb-stats dd { font-size:19px; }
+ .rb-hero .rb-stats>div:first-child dd { font-size:26px; }
 }
-@media (min-width:601px) and (max-width:1023px) {
+@media (min-width:601px) and (max-width:767px) {
  .rb-hero,.rb-hero-inner { min-height:0; }
  .rb-hero-inner { padding-block:28px 0; }
  .rb-hero h1 { font-size:34px; width:100%; max-width:none; }
