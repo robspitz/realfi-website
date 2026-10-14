@@ -243,6 +243,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .is-stale { opacity:.55; filter:grayscale(1); }
 .tvl-chip { display:inline-flex; align-items:center; gap:6px; padding:2px 4px 2px 12px; border:1px solid var(--border); border-radius:999px; font-size:13px; color:var(--muted-foreground); white-space:nowrap; }
 .tvl-chip strong { color:var(--foreground); font-weight:500; }.tvl-chip .info-trigger { width:26px; height:26px; }
+.tvl-chip .sample-tag { font-size:10px; padding:1px 7px; margin-left:2px; }
 .footer-links { display:flex; flex-wrap:wrap; gap:24px; }.footer-links button { background:none; border:0; padding:0; cursor:pointer; font:inherit; }
 @media(max-width:900px) { .live-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .live-stat { padding:14px; }.live-stat-top { flex-direction:column; }.live-stat dd { font-size:22px; }.tvl-chip { font-size:12px; padding-left:10px; }.tvl-chip>span:first-child { display:none; } }
