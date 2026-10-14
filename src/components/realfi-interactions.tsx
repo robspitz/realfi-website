@@ -14,6 +14,10 @@ export function YieldDisclosure() {
   </PopoverContent></Popover>;
 }
 
+export function InfoPopover({ label, children }: { label: string; children: React.ReactNode }) {
+  return <Popover><PopoverTrigger asChild><Button variant="ghost" size="icon" className="info-trigger" aria-label={label}><Info size={18} /></Button></PopoverTrigger><PopoverContent className="yield-popover" align="start" sideOffset={12} collisionPadding={20}><p>{children}</p></PopoverContent></Popover>;
+}
+
 export function ScrollReveal() {
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
