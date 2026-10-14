@@ -80,7 +80,7 @@ function Partners() {
     <div className="rb-head-row"><h2 id="partners-title" className="rb-heading">Where to get started</h2>
       <div className="rb-carousel-controls"><Button variant="outline" size="icon" aria-label="Previous partners" onClick={() => scroll(-1)}><ChevronLeft /></Button><Button variant="outline" size="icon" aria-label="Next partners" onClick={() => scroll(1)}><ChevronRight /></Button></div></div>
     <div className="rb-carousel" ref={track} role="region" aria-label="Partners" tabIndex={0}>
-      {partners.map(p => <article className="rb-partner" key={p.name}><img src={p.logo} alt={p.name} height={32} loading="lazy" /><h3>{p.name}</h3><p>{p.line}</p></article>)}
+      {partners.map(p => <a className="rb-partner" href={p.href} target="_blank" rel="noopener noreferrer" key={p.name}><img src={p.logo} alt={p.name} height={32} loading="lazy" /><h3>{p.name}</h3><p>{p.line}</p></a>)}
     </div>
   </div></section>;
 }
