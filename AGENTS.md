@@ -14,4 +14,4 @@
 - Store claim settings and visibility gates in a shared configuration module and test those gates so unpublished evidence cannot render.
 - Use the shared Radix-based disclosure and accordion controls for keyboard focus, Escape handling and collision-aware overlays; keep motion browser-only and respect reduced-motion preferences.
 - Reference uploaded page imagery through CDN asset pointers and keep card image geometry separate from text, so assets remain lightweight and copy stays readable independent of image brightness.
-- Keep hero imagery after stats and disclosures in content order; use a shaded absolute background on desktop and compact phones so first-screen visibility takes priority over a separate image block.
+- Keep hero imagery after stats and disclosures in content order; place it in a separate desktop grid column above the full-width disclosures, and render it last in smaller-screen flow.
