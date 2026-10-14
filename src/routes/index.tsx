@@ -15,7 +15,7 @@ import liqwidLogo from '@/assets/liqwid-logo.svg.asset.json';
 import geroLogo from '@/assets/gero-logo.svg.asset.json';
 import cardanoLogo from '@/assets/cardano-logo.svg.asset.json';
 import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
-import midnightLogo from '@/assets/midnight-logo.png.asset.json';
+import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import bitgoLogo from '@/assets/bitgo-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
@@ -53,7 +53,7 @@ const partners = [
   { name: 'RealFi app', logo: logo.url, line: 'Get USDrf and choose what to do next.', href: APP },
 ];
 
-// TODO: [PARTNER LIST] — logo files come from each partner's own published assets (sundae.fi logo kit, Liqwid brand kit, gerowallet.io, cardano.org, strikefinance.org, midnight.network forum uploads, tokenterminal.xyz header mark, bitgo.com icon) and realfi.co for Lace; confirm usage rights and order with the partners.
+// TODO: [PARTNER LIST] — logo files come from each partner's own published assets (sundae.fi logo kit, Liqwid brand kit, gerowallet.io, cardano.org, strikefinance.org, midnight.city site mark, tokenterminal.xyz header mark, bitgo.com icon) and realfi.co for Lace; confirm usage rights and order with the partners.
 const stripLogos = [
   { name: 'SundaeSwap', logo: sundaeLogo.url, href: 'https://sundae.fi' },
   { name: 'Liqwid', logo: liqwidLogo.url, href: 'https://www.liqwid.finance' },
@@ -61,7 +61,7 @@ const stripLogos = [
   { name: 'Gero', logo: geroLogo.url, href: 'https://gerowallet.io' },
   { name: 'Cardano', logo: cardanoLogo.url, href: 'https://cardano.org' },
   { name: 'Strike Finance', logo: strikeLogo.url, href: 'https://www.strikefinance.org' },
-  { name: 'Midnight', logo: midnightLogo.url, href: 'https://midnight.network' },
+  { name: 'Midnight City', logo: midnightCityLogo.url, href: 'https://midnight.city' },
   { name: 'Token Terminal', logo: tokenTerminalLogo.url, mono: true, href: 'https://www.tokenterminal.xyz' },
   { name: 'BitGo', logo: bitgoLogo.url, mono: true, href: 'https://www.bitgo.com' },
 ];
