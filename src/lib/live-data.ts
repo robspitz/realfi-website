@@ -8,9 +8,9 @@ export const isStale = (updatedAt: string, now = Date.now()) => now - new Date(u
 const minutesAgo = (m: number) => new Date(Date.now() - m * 60_000).toISOString();
 
 export const sampleLiveMetrics = (): LiveMetric[] => [
-  { id: 'tvl', label: 'Total value locked', value: '$48.2M', updatedAt: minutesAgo(4), method: 'Sum of USDrf and sUSDrf held in RealFi contracts, valued at $1 per USDrf.' },
-  { id: 'usdrfSupply', label: 'USDrf in circulation', value: '31.6M', updatedAt: minutesAgo(4), method: 'Total USDrf issued minus USDrf withdrawn.' },
-  { id: 'susdrfStaked', label: 'sUSDrf staked', value: '16.6M', updatedAt: minutesAgo(4), method: 'USDrf currently converted into sUSDrf, including amounts in the withdrawal wait.' },
+  { id: 'tvl', label: 'Total value locked', value: '$48.2M', updatedAt: minutesAgo(4), method: 'Sum of USDrf and sUSDrf held in RealFi contracts, valued at $1 per USDrf. Measured on Cardano.' },
+  { id: 'usdrfSupply', label: 'USDrf in circulation', value: '31.6M', updatedAt: minutesAgo(4), method: 'Total USDrf issued minus USDrf withdrawn. Measured on Cardano.' },
+  { id: 'susdrfStaked', label: 'sUSDrf staked', value: '16.6M', updatedAt: minutesAgo(4), method: 'USDrf currently converted into sUSDrf, including amounts in the withdrawal wait. Measured on Cardano.' },
   { id: 'currentRate', label: 'Current rate (variable)', value: '8.7%', updatedAt: minutesAgo(60), method: 'Annualised sUSDrf return over the last 7 days, after fees. Past rates do not predict future returns.', isRate: true },
 ];
 
