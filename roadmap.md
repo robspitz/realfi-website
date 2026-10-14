@@ -1,4 +1,5 @@
 # RealFi website concept
+- [ ] Adjust only hero headline wrapping, bottom shading, image framing and mobile content order; verify at 375px, tablet and desktop.
 - [x] Apply the uploaded imagery and complete dark visual redesign without changing copy; verify phone, tablet and desktop.
 - [x] Recheck all six assets by image content and confirm exact placements, dark sections and centred 3:2 card cropping.
 - [x] Redesign yield-first hero, typography, neutral palette, cards and loss-layer diagram.
