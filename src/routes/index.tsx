@@ -13,6 +13,11 @@ import eternlLogo from '@/assets/eternl-logo.png.asset.json';
 import sundaeLogo from '@/assets/sundaeswap-logo.png.asset.json';
 import liqwidLogo from '@/assets/liqwid-logo.svg.asset.json';
 import geroLogo from '@/assets/gero-logo.svg.asset.json';
+import cardanoLogo from '@/assets/cardano-logo.svg.asset.json';
+import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
+import midnightLogo from '@/assets/midnight-logo.png.asset.json';
+import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
+import bitgoLogo from '@/assets/bitgo-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
 import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth } from '@/lib/site-content';
 import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip, TvlChip } from '@/components/realfi-interactions';
@@ -43,22 +48,27 @@ function Launch({ className = '' }: { className?: string }) {
 
 // TODO: [PARTNER LIST] — confirm partners and links; brief text was cut off at section 7.
 const partners = [
-  { name: 'Lace', logo: laceLogo.url, line: 'A supported wallet.' },
-  { name: 'Eternl', logo: eternlLogo.url, line: 'A supported wallet.' },
-  { name: 'RealFi app', logo: logo.url, line: 'Get USDrf and choose what to do next.' },
+  { name: 'Lace', logo: laceLogo.url, line: 'A Cardano wallet.', href: 'https://www.lace.io' },
+  { name: 'Eternl', logo: eternlLogo.url, line: 'A Cardano wallet.', href: 'https://eternl.io' },
+  { name: 'RealFi app', logo: logo.url, line: 'Get USDrf and choose what to do next.', href: APP },
 ];
 
-// TODO: [PARTNER LIST] — logo files come from each partner's own published assets (sundae.fi logo kit, Liqwid brand kit, gerowallet.io) and realfi.co for Lace; confirm usage rights and order with the partners.
+// TODO: [PARTNER LIST] — logo files come from each partner's own published assets (sundae.fi logo kit, Liqwid brand kit, gerowallet.io, cardano.org, strikefinance.org, midnight.network forum uploads, tokenterminal.xyz header mark, bitgo.com icon) and realfi.co for Lace; confirm usage rights and order with the partners.
 const stripLogos = [
-  { name: 'SundaeSwap', logo: sundaeLogo.url },
-  { name: 'Liqwid', logo: liqwidLogo.url },
-  { name: 'Lace', logo: laceLogo.url, mono: true },
-  { name: 'Gero', logo: geroLogo.url },
+  { name: 'SundaeSwap', logo: sundaeLogo.url, href: 'https://sundae.fi' },
+  { name: 'Liqwid', logo: liqwidLogo.url, href: 'https://www.liqwid.finance' },
+  { name: 'Lace', logo: laceLogo.url, mono: true, href: 'https://www.lace.io' },
+  { name: 'Gero', logo: geroLogo.url, href: 'https://gerowallet.io' },
+  { name: 'Cardano', logo: cardanoLogo.url, href: 'https://cardano.org' },
+  { name: 'Strike Finance', logo: strikeLogo.url, href: 'https://www.strikefinance.org' },
+  { name: 'Midnight', logo: midnightLogo.url, href: 'https://midnight.network' },
+  { name: 'Token Terminal', logo: tokenTerminalLogo.url, mono: true, href: 'https://www.tokenterminal.xyz' },
+  { name: 'BitGo', logo: bitgoLogo.url, mono: true, href: 'https://www.bitgo.com' },
 ];
 
 function PartnerStrip() {
   return <section className="logo-strip" aria-label="Partner logos"><div className="site-width logo-strip-inner">
-    <ul className="logo-strip-row">{stripLogos.map(l => <li key={l.name}><img src={l.logo} alt={l.name} loading="lazy" className={l.mono ? 'is-mono' : undefined} /></li>)}</ul>
+    <ul className="logo-strip-row">{stripLogos.map(l => <li key={l.name}><a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.name}><img src={l.logo} alt={l.name} loading="lazy" className={l.mono ? 'is-mono' : undefined} /></a></li>)}</ul>
   </div></section>;
 }
 
@@ -70,7 +80,7 @@ function Partners() {
     <div className="rb-head-row"><h2 id="partners-title" className="rb-heading">Where to get started</h2>
       <div className="rb-carousel-controls"><Button variant="outline" size="icon" aria-label="Previous partners" onClick={() => scroll(-1)}><ChevronLeft /></Button><Button variant="outline" size="icon" aria-label="Next partners" onClick={() => scroll(1)}><ChevronRight /></Button></div></div>
     <div className="rb-carousel" ref={track} role="region" aria-label="Partners" tabIndex={0}>
-      {partners.map(p => <article className="rb-partner" key={p.name}><img src={p.logo} alt={p.name} height={32} loading="lazy" /><h3>{p.name}</h3><p>{p.line}</p></article>)}
+      {partners.map(p => <a className="rb-partner" href={p.href} target="_blank" rel="noopener noreferrer" key={p.name}><img src={p.logo} alt={p.name} height={32} loading="lazy" /><h3>{p.name}</h3><p>{p.line}</p></a>)}
     </div>
   </div></section>;
 }

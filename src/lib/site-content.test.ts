@@ -34,9 +34,20 @@ describe('RealFi claim rules', () => {
   it('places sUSDrf before USDrf in the loss order', () => {
     expect(lossOrder.indexOf('sUSDrf')).toBeLessThan(lossOrder.indexOf('USDrf'));
   });
-  it('keeps FAQ and yield copy chain-neutral and jargon-free', () => {
+  it('keeps banned chain words out of FAQ and yield copy while allowing Cardano', () => {
     const copy = [yieldSentence, riskLine, ...faqs.flat()].join(' ');
     for (const term of bannedCopyTerms) expect(copy).not.toMatch(new RegExp(`\\b${term}\\b`, 'i'));
+    expect(bannedCopyTerms).not.toContain('Cardano');
+    expect(bannedCopyTerms).toEqual(expect.arrayContaining(['Ethereum', 'EVM', 'multichain']));
+  });
+  it('states the Cardano availability sentence at the end of the availability answer', () => {
+    const availability = faqs.find(([question]) => question === 'Where is it available?')?.[1] ?? '';
+    expect(availability.endsWith('USDrf and sUSDrf are available on Cardano.')).toBe(true);
+  });
+  it('mentions blockchain network risk alongside smart-contract risk', () => {
+    const wrong = faqs.find(([question]) => question === 'What could go wrong?')?.[1] ?? '';
+    expect(wrong).toMatch(/smart-contract risk/i);
+    expect(wrong).toMatch(/blockchain network risk/i);
   });
   it('names benchmark rows without "US" or "United States"', () => {
     for (const { label } of comparisonBenchmarks) expect(label).not.toMatch(/\bUS\b|United States/i);

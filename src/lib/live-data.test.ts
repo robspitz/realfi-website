@@ -13,4 +13,11 @@ describe('live data', () => {
   it('has exactly the four concept metrics', () => {
     expect(sampleLiveMetrics().map(m => m.id)).toEqual(['tvl', 'usdrfSupply', 'susdrfStaked', 'currentRate']);
   });
+  it('says the three volume metrics are measured on Cardano, and the rate box is not', () => {
+    const metrics = sampleLiveMetrics();
+    for (const id of ['tvl', 'usdrfSupply', 'susdrfStaked']) {
+      expect(metrics.find(m => m.id === id)?.method).toMatch(/Measured on Cardano\.$/);
+    }
+    expect(metrics.find(m => m.id === 'currentRate')?.method).not.toMatch(/Cardano/);
+  });
 });
