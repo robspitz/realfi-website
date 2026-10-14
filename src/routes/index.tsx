@@ -78,7 +78,7 @@ function Index() {
     <main id="main">
       <section className="rb-hero" aria-labelledby="hero-title">
         <div className="site-width rb-hero-inner">
-          <h1 id="hero-title">Stable money you hold.<br />Real-world yield you choose.</h1>
+          <h1 id="hero-title"><span>Stable money you hold.</span><span>Real-world yield you choose.</span></h1>
           <p className="rb-sub">USDrf to hold. sUSDrf to opt in for a target return.</p>
           <div className="rb-hero-actions"><Launch className="large" /><a className="text-link" href="#how-it-works">How it works</a></div>
           <img src={heroImage.url} width={1376} height={768} alt="" className="hero-image" fetchPriority="high" />
