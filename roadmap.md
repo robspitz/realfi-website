@@ -5,3 +5,7 @@
 - [x] Create a polished homepage concept based primarily on the engineering brief.
 - [x] Add working navigation, yield disclosures, token explainer, safety, access routes and FAQ.
 - [x] Verify desktop and mobile presentation and interactions.
+- [x] Content fixes: six spec FAQ questions with spec answers, outlined "Rate TBC" placeholder bars, neutral feature icons, "Takes losses next" label, Hong Kong professional-investor line in the footer.
+- [ ] Partners section and any sections after it — blocked: the rebuild brief is cut off partway through section 7, so the agreed partner list and later sections are still unknown.
+- [ ] Live rate link, risk documentation link, agreed asset list and where returns come from, confirmed loss order, USDrf withdrawal details — blocked: awaiting supply.
+- [ ] Comparison figures and footnote, Hong Kong wording, full restricted-territory list — blocked: legal to confirm.
