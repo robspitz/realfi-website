@@ -81,14 +81,13 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .site-width { width:100%; max-width:1200px; margin:0 auto; padding-inline:24px; }
 @media(min-width:768px) { .site-width { padding-inline:48px; } }
 .skip-link { position:fixed; z-index:100; top:-80px; left:20px; background:var(--primary); color:var(--primary-foreground); padding:12px 20px; }.skip-link:focus { top:10px; }
-.site-header { height:88px; position:sticky; top:0; z-index:40; background:var(--header-shade); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); }
+.site-header { height:68px; position:sticky; top:0; z-index:40; background:var(--header-shade); backdrop-filter:blur(20px); border-bottom:1px solid var(--border); }
 .header-inner { height:100%; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:40px; }
 .brand-logo { width:111px; height:38px; filter:brightness(0) invert(1); }
 .desktop-nav { display:flex; align-items:center; gap:36px; font-size:13px; color:var(--muted-foreground); }
 .desktop-nav a { transition:color .2s; }.desktop-nav a:hover { color:var(--foreground); }
-.header-actions { display:flex; gap:8px; justify-content:flex-end; align-items:center; }
+.header-actions { display:flex; gap:12px; justify-content:flex-end; align-items:center; }
 /* The desktop menu carries its own Launch App button, so the right-hand copy is for narrower screens only. */
-@media(min-width:901px) { .header-actions .header-launch { display:none; } }
 @media(min-width:901px) and (max-width:1200px) { .desktop-nav { gap:22px; } }
 .mobile-toggle,.mobile-menu,.mobile-app-bar { display:none; }
 .fintech-button { background:var(--primary); color:var(--primary-foreground); border:1px solid color-mix(in oklch,var(--primary),var(--foreground) 25%); box-shadow:inset 0 1px 0 color-mix(in oklch,var(--foreground) 35%,transparent); transition:transform .25s,background .25s; }
@@ -183,7 +182,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
  .mobile-app-bar { display:flex; justify-content:space-between; align-items:center; position:fixed; inset:auto 0 0; padding:12px 20px max(12px,env(safe-area-inset-bottom)); background:var(--header-shade); backdrop-filter:blur(20px); border-top:1px solid var(--border); z-index:50; }.mobile-app-bar>span { font-family:var(--font-display); font-size:22px; font-weight:300; }.mobile-app-bar .main-button { height:43px; }
 }
 @media (min-width:768px) {
- .rb-hero { height:calc(100svh - 88px); min-height:0; }
+ .rb-hero { height:calc(100svh - 68px); min-height:0; }
  .rb-hero-inner { height:100%; min-height:0; padding-block:32px 28px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
  .rb-hero::after { background:var(--hero-wash); }
  .rb-hero h1 { font-size:44px; width:60%; max-width:640px; }
@@ -251,9 +250,6 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .live-skeleton { display:block; width:60%; height:26px; border-radius:6px; background:oklch(1 0 0 / .08); }
 .live-error { font-size:16px; color:var(--muted-foreground); font-family:var(--font-body); }
 .is-stale { opacity:.55; filter:grayscale(1); }
-.tvl-chip { display:inline-flex; align-items:center; gap:6px; padding:2px 4px 2px 12px; border:1px solid var(--border); border-radius:999px; font-size:13px; color:var(--muted-foreground); white-space:nowrap; }
-.tvl-chip strong { color:var(--foreground); font-weight:500; }.tvl-chip .info-trigger { width:26px; height:26px; }
-.tvl-chip .sample-tag { font-size:10px; padding:1px 7px; margin-left:2px; }
 
 /* Partner logo strip */
 .logo-strip-inner { border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:40px 0; }
@@ -267,7 +263,6 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .footer-links { display:flex; flex-wrap:wrap; gap:24px; }.footer-links button { background:none; border:0; padding:0; cursor:pointer; font:inherit; }
 @media(max-width:900px) { .live-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .live-stat { padding:14px; }.live-stat-top { flex-direction:column; }.live-stat dd { font-size:22px; }.tvl-chip { font-size:12px; padding-left:10px; }.tvl-chip>span:first-child { display:none; } }
-@media(max-width:380px) { .tvl-chip>span:first-child { display:none; } }
 /* Density pass — sections below the hero */
 .section,.live-section,.rb-hero + .section,.live-section + .section { padding-block:64px; }
 .rb-heading,.rb-head-row .rb-heading { font-size:40px; margin:0 0 24px; }

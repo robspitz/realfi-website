@@ -19,7 +19,7 @@ import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
 import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars } from '@/lib/site-content';
-import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip, TvlChip } from '@/components/realfi-interactions';
+import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -99,8 +99,8 @@ function Index() {
     <a className="skip-link" href="#main">Skip to content</a>
     <header className="site-header"><div className="site-width header-inner">
       <a href="#" aria-label="RealFi home"><img src={logo.url} alt="RealFi" className="brand-logo" width={111} height={38} /></a>
-      <nav className="desktop-nav" aria-label="Main navigation"><a href="#how-it-works">How it works</a><Launch className="nav-launch" /><a href={DOCS} target="_blank" rel="noopener noreferrer">Read Docs</a><a href="#faq">FAQ</a><a href={DISCORD} target="_blank" rel="noopener noreferrer">Get Support</a></nav>
-      <div className="header-actions"><TvlChip /><Launch className="header-launch" /><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
+      <nav className="desktop-nav" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href={DOCS} target="_blank" rel="noopener noreferrer">Read Docs</a><a href="#faq">FAQ</a><a href={DISCORD} target="_blank" rel="noopener noreferrer">Get Support</a></nav>
+      <div className="header-actions"><Launch className="header-launch" /><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
     </div>{menuOpen && <nav className="mobile-menu" aria-label="Mobile navigation">{nav.map(([l, h]) => <a href={h} key={h} onClick={() => setMenuOpen(false)}>{l}</a>)}<a href={DOCS} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Docs</a></nav>}</header>
 
     <main id="main">
