@@ -78,9 +78,11 @@ function Index() {
     <main id="main">
       <section className="rb-hero" aria-labelledby="hero-title">
         <div className="site-width rb-hero-inner">
+          <div className="rb-hero-copy">
           <h1 id="hero-title"><span>Stable money you hold.</span><span>Real-world yield you choose.</span></h1>
           <p className="rb-sub">USDrf to hold. sUSDrf to opt in for a target return.</p>
           <div className="rb-hero-actions"><Launch className="large" /><a className="text-link" href="#how-it-works">How it works</a></div>
+          </div>
           <dl className="rb-stats">
             <div><dt>Target yield (sUSDrf)</dt><dd>{range} <YieldDisclosure /></dd></div>
             <div><dt>USDrf</dt><dd>Designed to track $1</dd></div>
