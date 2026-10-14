@@ -17,7 +17,6 @@ import cardanoLogo from '@/assets/cardano-logo.svg.asset.json';
 import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
-import bitgoLogo from '@/assets/bitgo-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
 import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth } from '@/lib/site-content';
 import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip, TvlChip } from '@/components/realfi-interactions';
@@ -63,7 +62,6 @@ const stripLogos = [
   { name: 'Strike Finance', logo: strikeLogo.url, href: 'https://www.strikefinance.org' },
   { name: 'Midnight City', logo: midnightCityLogo.url, href: 'https://midnight.city' },
   { name: 'Token Terminal', logo: tokenTerminalLogo.url, mono: true, href: 'https://www.tokenterminal.xyz' },
-  { name: 'BitGo', logo: bitgoLogo.url, mono: true, href: 'https://www.bitgo.com' },
 ];
 
 function PartnerStrip() {

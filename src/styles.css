@@ -258,3 +258,29 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 @media(max-width:900px) { .live-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:600px) { .live-stat { padding:14px; }.live-stat-top { flex-direction:column; }.live-stat dd { font-size:22px; }.tvl-chip { font-size:12px; padding-left:10px; }.tvl-chip>span:first-child { display:none; } }
 @media(max-width:380px) { .tvl-chip>span:first-child { display:none; } }
+/* Density pass — sections below the hero */
+.section,.live-section,.rb-hero + .section,.live-section + .section { padding-block:64px; }
+.rb-heading,.rb-head-row .rb-heading { font-size:40px; margin:0 0 24px; }
+.rb-token>div { padding:24px; }.rb-token h2 { font-size:28px; margin-bottom:8px; }
+.rb-feature-copy { padding:20px; }.rb-feature h3 { font-size:24px; margin-bottom:8px; }.rb-feature p { font-size:16px; line-height:1.6; }
+.live-stat { height:140px; display:flex; flex-direction:column; justify-content:space-between; padding:18px 20px; }
+.live-stat dd { margin:8px 0 4px; font-size:26px; min-height:0; }
+.live-strip-risk { margin:16px 0 0; }
+.rb-eyebrow { margin-bottom:16px; }
+.rb-bars { gap:20px; }.rb-bar-track { height:12px; }.rb-axis-ticks { font-size:11px; padding-top:6px; }
+.rb-safety { max-height:none; gap:0 64px; align-items:center; }
+.rb-safety .rb-heading { align-self:end; }.rb-safety>.text-link { align-self:start; margin-top:0; }
+.rb-layers { gap:12px; }.rb-layer { padding:20px 24px; }
+.logo-strip-inner { height:96px; padding:0; display:flex; align-items:center; }.logo-strip-row { width:100%; }
+.rb-partner { height:220px; padding:28px; display:flex; flex-direction:column; justify-content:flex-end; }.rb-partner img { margin-bottom:auto; }.rb-partner h3 { margin:0 0 8px; }
+.faq-trigger { min-height:64px; font-size:18px; line-height:1.4; }
+.rb-faq { gap:64px; }
+@media(max-width:900px) { .rb-features { grid-template-columns:1fr; }.rb-layers { margin-bottom:16px; } }
+@media(max-width:600px) {
+ .section,.live-section,.rb-hero + .section,.live-section + .section { padding-block:40px; }
+ .rb-heading,.rb-head-row .rb-heading { font-size:28px; margin-bottom:24px; }
+ .rb-token>div { padding:24px; }
+ .live-stat { height:auto; min-height:140px; padding:16px; }.live-stat dd { font-size:22px; }
+ .logo-strip-inner { height:auto; padding:24px 0; }
+ .faq-trigger { font-size:16px; min-height:64px; }
+}

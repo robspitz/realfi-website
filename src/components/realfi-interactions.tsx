@@ -76,7 +76,8 @@ export function LiveDataStrip() {
   const ids = [['tvl', 'Total value locked'], ['usdrfSupply', 'USDrf in circulation'], ['susdrfStaked', 'sUSDrf staked'], ['currentRate', 'Current rate (variable)']] as const;
   return <section className="section live-section" aria-labelledby="live-title"><div className="site-width">
     <h2 id="live-title" className="rb-eyebrow">Live data</h2>
-    <dl className="live-grid">{ids.map(([id, label]) => <LiveStat key={id} label={label} status={state.status} metric={data.find(m => m.id === id)} risk={id === 'currentRate' ? 'Variable, not guaranteed. Capital at risk.' : undefined} />)}</dl>
+    <dl className="live-grid">{ids.map(([id, label]) => <LiveStat key={id} label={label} status={state.status} metric={data.find(m => m.id === id)} />)}</dl>
+    <p className="rb-risk live-strip-risk">Variable, not guaranteed. Capital at risk.</p>
   </div></section>;
 }
 
