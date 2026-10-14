@@ -64,7 +64,7 @@
  --headline-fill: linear-gradient(135deg,var(--foreground) 20%,var(--headline-low) 100%);
  --hero-scrim: oklch(.09 .012 178);
  --hero-wash: linear-gradient(0deg,var(--hero-scrim) 0%,var(--hero-scrim) 18%,oklch(.09 .012 178 / .9) 26%,oklch(.09 .012 178 / .35) 40%,transparent 52%),linear-gradient(90deg,var(--hero-scrim) 0%,oklch(.09 .012 178 / .94) 38%,oklch(.09 .012 178 / .55) 58%,transparent 80%);
- --hero-wash-mobile: linear-gradient(0deg,var(--hero-scrim) 0%,var(--hero-scrim) 26%,oklch(.09 .012 178 / .88) 42%,oklch(.09 .012 178 / .62) 72%,oklch(.09 .012 178 / .78) 100%),linear-gradient(90deg,var(--hero-scrim) 0%,oklch(.09 .012 178 / .86) 55%,oklch(.09 .012 178 / .6) 100%);
+ --hero-wash-mobile: linear-gradient(0deg,var(--hero-scrim) 0%,var(--hero-scrim) 34%,oklch(.09 .012 178 / .6) 50%,oklch(.09 .012 178 / .3) 72%,oklch(.09 .012 178 / .45) 100%),linear-gradient(90deg,var(--hero-scrim) 0%,oklch(.09 .012 178 / .65) 40%,oklch(.09 .012 178 / .3) 68%,transparent 95%);
  --shadow-card: 0 16px 40px oklch(.06 .01 178 / .16);
  --shadow-overlay: 0 20px 80px oklch(.06 .01 178 / .6);
  --font-sans: 'Manrope', Arial, sans-serif; --font-display: 'DM Sans', Arial, sans-serif;
