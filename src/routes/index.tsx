@@ -66,7 +66,7 @@ const stripLogos = [
 function PartnerStrip() {
   return <section className="logo-strip" aria-label="Partner logos"><div className="site-width"><div className="logo-strip-inner">
     <ul className="logo-strip-row">{stripLogos.map(l => <li key={l.name}><a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.name}><img src={l.logo} alt={l.name} loading="lazy" className={l.size || undefined} /></a></li>)}</ul>
-  </div></section>;
+  </div></div></section>;
 }
 
 
