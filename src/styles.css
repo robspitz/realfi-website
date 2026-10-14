@@ -253,8 +253,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .is-stale { opacity:.55; filter:grayscale(1); }
 
 /* Partner logo strip */
-.logo-strip-inner { padding:40px 0; }
-.logo-strip-row { border-top:1px solid var(--border); border-bottom:1px solid var(--border); }
+.logo-strip-inner { border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:40px 0; }
 .logo-strip-row { list-style:none; margin:0; padding:0; display:flex; align-items:center; justify-content:space-between; gap:20px; }
 .logo-strip-row li { flex:0 1 auto; min-width:0; display:flex; align-items:center; justify-content:center; }
 .logo-strip-row li a { display:flex; align-items:center; justify-content:center; }
