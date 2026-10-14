@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { comparisonBenchmarks, comparisonAxisMax, comparisonWidth } from './site-content';
+import { comparisonBenchmarks, comparisonAxisMax, comparisonWidth, formatAnnualDollars } from './site-content';
 import { canShowSection, gatedSections, lossOrder, yieldTarget, withdrawCooldownDays, illustrativeAnnualReturn, liveRateUrl, faqs, bannedCopyTerms, yieldSentence, riskLine } from './site-content';
 
 describe('RealFi claim rules', () => {
@@ -16,6 +16,16 @@ describe('RealFi claim rules', () => {
     expect(comparisonWidth(0.38)).toBeCloseTo(3.8);
     expect(comparisonWidth(yieldTarget.min)).toBe(80);
     expect(comparisonWidth(yieldTarget.max) - comparisonWidth(yieldTarget.min)).toBe(20);
+  });
+  it('computes the $10,000 toggle values from the same rates, no compounding', () => {
+    expect(formatAnnualDollars(yieldTarget.min)).toBe('$800');
+    expect(formatAnnualDollars(yieldTarget.max)).toBe('$1,000');
+    expect(formatAnnualDollars(comparisonBenchmarks[0].rate)).toBe('$426');
+    expect(formatAnnualDollars(comparisonBenchmarks[1].rate)).toBe('$38');
+  });
+  it('keeps the banned comparison phrases out of the comparison copy', () => {
+    const copy = ['Idle money earns little. Know what yours is worth.', ...comparisonBenchmarks.map(b => b.label)].join(' ');
+    for (const phrase of ['earn more', 'better than', 'safer']) expect(copy.toLowerCase()).not.toContain(phrase);
   });
   it('uses the supplied 7-day withdrawal cooldown', () => { expect(withdrawCooldownDays).toBe(7); });
   it('calculates the illustrative $10,000 at 9% as $900 annually', () => { expect(illustrativeAnnualReturn(10000, 9)).toBe(900); });
