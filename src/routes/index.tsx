@@ -12,7 +12,7 @@ import laceLogo from '@/assets/lace-logo.svg.asset.json';
 import eternlLogo from '@/assets/eternl-logo.png.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
 import { withdrawCooldownDays, yieldTarget } from '@/lib/site-content';
-import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover } from '@/components/realfi-interactions';
+import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip, TvlChip } from '@/components/realfi-interactions';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -72,7 +72,7 @@ function Index() {
     <header className="site-header"><div className="site-width header-inner">
       <a href="#" aria-label="RealFi home"><img src={logo.url} alt="RealFi" className="brand-logo" width={111} height={38} /></a>
       <nav className="desktop-nav" aria-label="Main navigation">{nav.map(([l, h]) => <a href={h} key={h}>{l}</a>)}</nav>
-      <div className="header-actions"><Launch /><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
+      <div className="header-actions"><TvlChip /><Launch /><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
     </div>{menuOpen && <nav className="mobile-menu" aria-label="Mobile navigation">{nav.map(([l, h]) => <a href={h} key={h} onClick={() => setMenuOpen(false)}>{l}</a>)}</nav>}</header>
 
     <main id="main">
@@ -97,6 +97,8 @@ function Index() {
         <article className="rb-token"><img src={susdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>sUSDrf</h2><p>Opt in for a target return. Takes losses first.</p></div></article>
       </div></section>
 
+      <LiveDataStrip />
+
       <section className="section" aria-labelledby="compare-title"><div className="site-width">
         <h2 id="compare-title" className="rb-heading">See how it compares.</h2>
         {/* TODO: [CONFIRM WITH LEGAL] — comparison figures and footnote need legal approval. */}
@@ -106,7 +108,7 @@ function Index() {
           <div className="rb-bar-row"><span className="rb-bar-label">Treasuries</span><div className="rb-bar-track"><div className="rb-bar placeholder" style={{ width: '22%' }} /></div><span className="rb-bar-value">Rate TBC</span></div>
           <div className="rb-bar-row"><span className="rb-bar-label">Bank savings</span><div className="rb-bar-track"><div className="rb-bar placeholder" style={{ width: '22%' }} /></div><span className="rb-bar-value">Rate TBC</span></div>
         </div>
-        <p className="rb-risk left">{RISK} <InfoPopover label="About this comparison">The sUSDrf figure is a target, not a live rate. Other products carry different risks and protections.</InfoPopover></p>
+        <p className="rb-risk left">{RISK} <InfoPopover label="About this comparison"><p>The sUSDrf figure is a target, not a live rate. Other products carry different risks and protections.</p><p>Sources and date: Treasuries and Bank savings rates are to be confirmed. Each will show its source and the date it was taken once approved.</p></InfoPopover></p>
       </div></section>
 
       <section className="section" aria-label="Features"><div className="site-width rb-features">
@@ -119,6 +121,7 @@ function Index() {
           <div className="rb-layer first"><span>1</span><strong>sUSDrf</strong><em>Takes losses first</em></div>
           <div className="rb-layer"><span>2</span><strong>USDrf</strong><em>Takes losses next</em></div>
         </figure>
+        <p className="rb-risk left">What “takes losses first” means <InfoPopover label="What takes losses first means" title="Takes losses first"><p>If loans are not repaid and the borrower protections and stability fund are used up, sUSDrf holders bear the loss before USDrf holders. That is why sUSDrf targets a higher return.</p><p>USDrf takes losses only after sUSDrf is used up.</p></InfoPopover></p>
         {/* TODO: [RISK DOCS URL] */}
         <OutLink href={DOCS}>Read the full risk documentation</OutLink>
       </div></section>
@@ -130,7 +133,10 @@ function Index() {
 
     <footer className="site-footer"><div className="site-width">
       {/* TODO: [CONFIRM WITH LEGAL] — final disclaimer and territory wording. */}
-      <div className="legal" id="important-information"><h3>Important information</h3><p>USDrf and sUSDrf carry risk. Returns are variable and not guaranteed. Your capital is at risk. sUSDrf absorbs losses before USDrf. USDrf is not a bank deposit, is not covered by deposit insurance and may not maintain its target value. Nothing on this website is an offer, investment advice or a promise of future returns.</p><p>Use of the RealFi app is subject to eligibility and territory restrictions, including the United States, European Union, United Kingdom and sanctioned jurisdictions.</p><p>Access in Hong Kong is limited to professional investors.</p>{/* TODO: [CONFIRM WITH LEGAL] — counsel must confirm the exact wording of the Hong Kong professional-investor line. */}</div>
+      <div className="legal footer-links">
+        <InfoPopover label="Important information" title="Important information" trigger={<button type="button" className="text-link" id="important-information">Important information</button>}><p>USDrf and sUSDrf carry risk. Returns are variable and not guaranteed. Your capital is at risk. sUSDrf absorbs losses before USDrf. USDrf is not a bank deposit, is not covered by deposit insurance and may not maintain its target value. Nothing on this website is an offer, investment advice or a promise of future returns.</p></InfoPopover>
+        <InfoPopover label="Eligibility and restricted regions" title="Eligibility and restricted regions" trigger={<button type="button" className="text-link">Eligibility and restricted regions</button>}><p>Use of the RealFi app is subject to eligibility and territory restrictions, including the United States, European Union, United Kingdom and sanctioned jurisdictions.</p><p>Access in Hong Kong is limited to professional investors.</p>{/* TODO: [CONFIRM WITH LEGAL] — counsel must confirm the exact wording of the Hong Kong professional-investor line. */}</InfoPopover>
+      </div>
       <div className="footer-bottom"><span>© {new Date().getFullYear()} RealFi</span><div className="footer-socials"><a href="https://x.com/realfi_co" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://www.linkedin.com/company/realfi/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={DOCS} target="_blank" rel="noopener noreferrer">Docs ↗</a></div></div>
     </div></footer>
     <div className="mobile-app-bar"><span>RealFi</span><Launch /></div>
