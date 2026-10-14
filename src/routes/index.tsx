@@ -100,7 +100,7 @@ function Index() {
       <a href="#" aria-label="RealFi home"><img src={logo.url} alt="RealFi" className="brand-logo" width={111} height={38} /></a>
       <nav className="desktop-nav" aria-label="Main navigation">{nav.map(([l, h]) => <a href={h} key={h}>{l}</a>)}</nav>
       <div className="header-actions"><TvlChip /><Launch /><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
-    </div>{menuOpen && <nav className="mobile-menu" aria-label="Mobile navigation">{nav.map(([l, h]) => <a href={h} key={h} onClick={() => setMenuOpen(false)}>{l}</a>)}</nav>}</header>
+    </div>{menuOpen && <nav className="mobile-menu" aria-label="Mobile navigation">{nav.map(([l, h]) => <a href={h} key={h} onClick={() => setMenuOpen(false)}>{l}</a>)}<a href={DOCS} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Docs</a></nav>}</header>
 
     <main id="main">
       <section className="rb-hero" aria-labelledby="hero-title" style={{ backgroundImage: `url(${heroImage.url})` }}>
@@ -171,7 +171,8 @@ function Index() {
         <InfoPopover label="Important information" title="Important information" trigger={<button type="button" className="text-link" id="important-information">Important information</button>}><p>USDrf and sUSDrf carry risk. Returns are variable and not guaranteed. Your capital is at risk. sUSDrf absorbs losses before USDrf. USDrf is not a bank deposit, is not covered by deposit insurance and may not maintain its target value. Nothing on this website is an offer, investment advice or a promise of future returns.</p></InfoPopover>
         <InfoPopover label="Eligibility and restricted regions" title="Eligibility and restricted regions" trigger={<button type="button" className="text-link">Eligibility and restricted regions</button>}><p>Use of the RealFi app is subject to eligibility and territory restrictions, including the United States, European Union, United Kingdom and sanctioned jurisdictions.</p><p>Access in Hong Kong is limited to professional investors.</p>{/* TODO: [CONFIRM WITH LEGAL] — counsel must confirm the exact wording of the Hong Kong professional-investor line. */}</InfoPopover>
       </div>
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} RealFi</span><div className="footer-socials"><a href="https://x.com/realfi_co" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://www.linkedin.com/company/realfi/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={DOCS} target="_blank" rel="noopener noreferrer">Docs ↗</a></div></div>
+      {/* Social links and their addresses are taken from realfi.co's own footer. */}
+      <div className="footer-bottom"><span>© {new Date().getFullYear()} RealFi</span><div className="footer-socials"><a href="https://x.com/realfi_co" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://discord.gg/realfi" target="_blank" rel="noopener noreferrer">Discord ↗</a><a href="https://t.me/RealFi_Official" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://youtube.com/@Real_Fi" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://linkedin.com/company/real-fi" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={DOCS} target="_blank" rel="noopener noreferrer">Docs ↗</a></div></div>
     </div></footer>
     <div className="mobile-app-bar"><span>RealFi</span><Launch /></div>
   </>;
