@@ -93,7 +93,7 @@ function Index() {
     document.addEventListener('keydown', close);
     return () => document.removeEventListener('keydown', close);
   }, [menuOpen]);
-  const nav = [['How it works', '#how-it-works'], ['Safety', '#safety'], ['FAQ', '#faq']];
+  const nav = [['How it works', '#how-it-works'], ['FAQ', '#faq']];
   return <>
     <ScrollReveal />
     <a className="skip-link" href="#main">Skip to content</a>
