@@ -35,8 +35,9 @@ describe('RealFi claim rules', () => {
     expect(heroRateCaption).not.toMatch(/8–10%/);
     expect(currentRateMethod).toMatch(/after fees/i);
   });
-
+  it('keeps the banned comparison phrases out of the comparison copy', () => {
     const copy = ['Idle money earns little. Know what yours is worth.', ...comparisonBenchmarks.map(b => b.label)].join(' ');
+
     for (const phrase of ['earn more', 'better than', 'safer']) expect(copy.toLowerCase()).not.toContain(phrase);
   });
   it('uses the supplied 7-day withdrawal cooldown', () => { expect(withdrawCooldownDays).toBe(7); });
