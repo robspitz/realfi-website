@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { comparisonBenchmarks, comparisonAxisMax, comparisonWidth, formatAnnualDollars } from './site-content';
+import { comparisonBenchmarks, comparisonAxisMax, comparisonAxisTicks, currentSampleRate, comparisonWidth, formatAnnualDollars } from './site-content';
 import { canShowSection, gatedSections, lossOrder, yieldTarget, withdrawCooldownDays, illustrativeAnnualReturn, liveRateUrl, faqs, bannedCopyTerms, yieldSentence, riskLine } from './site-content';
 
 describe('RealFi claim rules', () => {
@@ -9,17 +9,24 @@ describe('RealFi claim rules', () => {
   it('uses 0.38% sample bank savings dated 17 August 2026', () => {
     expect(comparisonBenchmarks[1]).toMatchObject({ rate: 0.38, sourceDate: '2026-08-17', sample: true });
   });
-  it('scales all comparison rates on a shared 0–10% axis', () => {
-    expect(comparisonAxisMax).toBe(10);
+  it('scales all comparison rates on a shared 0–20% axis', () => {
+    expect(comparisonAxisMax).toBe(20);
+    expect(comparisonAxisTicks).toEqual([0, 4, 8, 12, 16, 20]);
     expect(comparisonWidth(0)).toBe(0);
-    expect(comparisonWidth(4.26)).toBeCloseTo(42.6);
-    expect(comparisonWidth(0.38)).toBeCloseTo(3.8);
-    expect(comparisonWidth(yieldTarget.min)).toBe(80);
-    expect(comparisonWidth(yieldTarget.max) - comparisonWidth(yieldTarget.min)).toBe(20);
+    expect(comparisonWidth(4.26)).toBeCloseTo(21.3);
+    expect(comparisonWidth(0.38)).toBeCloseTo(1.9);
+    expect(comparisonWidth(yieldTarget.min)).toBe(50);
+    expect(comparisonWidth(yieldTarget.max) - comparisonWidth(yieldTarget.min)).toBe(25);
+  });
+  it('places the Current 12.1% sample marker inside the 10–15% target range', () => {
+    expect(currentSampleRate).toBe(12.1);
+    expect(comparisonWidth(currentSampleRate)).toBeCloseTo(60.5);
+    expect(currentSampleRate).toBeGreaterThan(yieldTarget.min);
+    expect(currentSampleRate).toBeLessThan(yieldTarget.max);
   });
   it('computes the $10,000 toggle values from the same rates, no compounding', () => {
-    expect(formatAnnualDollars(yieldTarget.min)).toBe('$800');
-    expect(formatAnnualDollars(yieldTarget.max)).toBe('$1,000');
+    expect(formatAnnualDollars(yieldTarget.min)).toBe('$1,000');
+    expect(formatAnnualDollars(yieldTarget.max)).toBe('$1,500');
     expect(formatAnnualDollars(comparisonBenchmarks[0].rate)).toBe('$426');
     expect(formatAnnualDollars(comparisonBenchmarks[1].rate)).toBe('$38');
   });
@@ -30,8 +37,8 @@ describe('RealFi claim rules', () => {
   it('uses the supplied 7-day withdrawal cooldown', () => { expect(withdrawCooldownDays).toBe(7); });
   it('calculates the illustrative $10,000 at 9% as $900 annually', () => { expect(illustrativeAnnualReturn(10000, 9)).toBe(900); });
   it('does not supply a live rate destination before confirmation', () => { expect(liveRateUrl).toBeNull(); });
-  it('uses the engineering brief’s 8–10% target, not a historical live rate', () => {
-    expect(yieldTarget).toEqual({ min: 8, max: 10, kind: 'target' });
+  it('uses the updated 10–15% target, not a historical live rate', () => {
+    expect(yieldTarget).toEqual({ min: 10, max: 15, kind: 'target' });
   });
   it('keeps proof, audits and the plan unpublished', () => {
     expect(gatedSections.map(s => [s.id, canShowSection(s)])).toEqual([['proof', false], ['audits', false], ['plan', false]]);

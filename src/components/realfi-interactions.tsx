@@ -3,7 +3,7 @@ import { Info, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Popover, PopoverTrigger, PopoverContent } from '@/components/ui/popover';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { faqs } from '@/lib/site-content';
+import { faqs, yieldTarget } from '@/lib/site-content';
 import { fetchLiveMetrics, isStale, type LiveMetric } from '@/lib/live-data';
 
 /** The one (i) popover: opens on tap/click, hover (mouse only), keyboard; closes on Esc or outside tap. */
@@ -35,7 +35,7 @@ export function InfoPopover({ label, title, children, trigger }: { label: string
 export function YieldDisclosure() {
   return <InfoPopover label="About the target yield" title="About the target yield">
     {/* TODO: [CONFIRM WITH LEGAL] — exact fee wording below. */}
-    <p>The 8–10% target applies to sUSDrf only, after fees. It is not a live rate, a forecast or a promise.</p>
+    <p>The {yieldTarget.min}–{yieldTarget.max}% target applies to sUSDrf only, after fees. It is not a live rate, a forecast or a promise.</p>
     <p>Why it is variable: returns come from real-world lending, so they move with borrower repayments, demand and market rates. Actual returns go up and down and may be lower. Capital is at risk.</p>
     <p>sUSDrf is optional and takes losses first. USDrf is designed to stay at $1, but may not always hold that value.</p>
   </InfoPopover>;
