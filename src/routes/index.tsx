@@ -17,7 +17,7 @@ import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
-import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate } from '@/lib/site-content';
+import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateCaption } from '@/lib/site-content';
 import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
 
 export const Route = createFileRoute('/')({
@@ -109,11 +109,18 @@ function Index() {
           <div className="rb-hero-copy">
           <h1 id="hero-title"><span>Stable money you hold.</span><span>Real-world yield you choose.</span></h1>
           <p className="rb-sub">USDrf to hold. sUSDrf to opt in for a target return.</p>
+          <div className="rb-hero-rate">
+            <dl>
+              <dt><span>sUSDrf current rate (variable)</span><span className="sample-tag">Sample</span><InfoPopover label="How the sUSDrf current rate is measured" title="How the sUSDrf current rate is measured"><p>{currentRateMethod}</p></InfoPopover></dt>
+              <dd>{currentSampleRate}%</dd>
+            </dl>
+            <p className="rb-hero-rate-caption">{heroRateCaption}</p>
+          </div>
           <div className="rb-hero-actions"><Launch className="large" /><a className="text-link" href="#how-it-works">How it works</a></div>
           </div>
           <dl className="rb-stats">
-            <div><dt>Target yield (sUSDrf)</dt><dd>{range} <YieldDisclosure /></dd></div>
             <div><dt>USDrf</dt><dd>Designed to track $1</dd></div>
+
             <div><dt>Withdrawal</dt><dd>{withdrawCooldownDays}-day wait on sUSDrf</dd></div>
           </dl>
           <p className="rb-risk">{RISK}</p>
