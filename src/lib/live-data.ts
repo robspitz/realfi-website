@@ -1,4 +1,4 @@
-import { currentSampleRate } from './site-content';
+import { currentRateMethod, currentSampleRate } from './site-content';
 
 // TODO: [ENGINEERING] — replace these SAMPLE values with real feeds. Engineering will confirm which metrics have a live source.
 export type LiveMetricId = 'tvl' | 'usdrfSupply' | 'susdrfStaked' | 'currentRate';
@@ -13,7 +13,7 @@ export const sampleLiveMetrics = (): LiveMetric[] => [
   { id: 'tvl', label: 'Total value locked', value: '$48.2M', updatedAt: minutesAgo(4), method: 'Sum of USDrf and sUSDrf held in RealFi contracts, valued at $1 per USDrf. Measured on Cardano.' },
   { id: 'usdrfSupply', label: 'USDrf in circulation', value: '31.6M', updatedAt: minutesAgo(4), method: 'Total USDrf issued minus USDrf withdrawn. Measured on Cardano.' },
   { id: 'susdrfStaked', label: 'sUSDrf staked', value: '16.6M', updatedAt: minutesAgo(4), method: 'USDrf currently converted into sUSDrf, including amounts in the withdrawal wait. Measured on Cardano.' },
-  { id: 'currentRate', label: 'Current rate (variable)', value: `${currentSampleRate}%`, updatedAt: minutesAgo(60), method: 'Annualised sUSDrf return over the last 7 days, after fees. Past rates do not predict future returns.', isRate: true },
+  { id: 'currentRate', label: 'Current rate (variable)', value: `${currentSampleRate}%`, updatedAt: minutesAgo(60), method: currentRateMethod, isRate: true },
 ];
 
 /** Concept-only loader. `mode` lets reviewers preview loading, error and stale states (?live=loading|error|stale). */

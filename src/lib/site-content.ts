@@ -3,6 +3,11 @@ export const comparisonAxisMax = 20;
 export const comparisonAxisTicks = [0, 4, 8, 12, 16, 20] as const;
 /** Concept sample, not a connected live rate. Shared with the live-data box. */
 export const currentSampleRate = 12.1;
+/** Definition shared by the hero's current-rate popover and the live-data box. */
+export const currentRateMethod = 'Annualised sUSDrf return over the last 7 days, after fees. Past rates do not predict future returns.';
+/** Caption under the hero's current-rate figure; derives from the shared target range. */
+export const heroRateCaption = `Target ${yieldTarget.min}–${yieldTarget.max}% after fees. Not guaranteed.`;
+
 // TODO: Engineering will connect a dated feed for these sample benchmark rates.
 export const comparisonBenchmarks = [
   { label: 'Government bills (USD, 3-month)', rate: 4.26, sourceDate: '2026-10-13', sample: true },
