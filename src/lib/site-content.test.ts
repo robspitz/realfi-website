@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { comparisonBenchmarks, comparisonAxisMax, comparisonAxisTicks, currentSampleRate, currentRateMethod, heroRateCaption, comparisonWidth, formatAnnualDollars } from './site-content';
+import { comparisonBenchmarks, comparisonAxisMax, comparisonAxisTicks, currentSampleRate, currentRateMethod, heroRateCaption, comparisonWidth, formatAnnualDollars, returnSources, seniorityLine, seniorityPopoverText, allocationRows, allocationFootnote } from './site-content';
 import { canShowSection, gatedSections, lossOrder, yieldTarget, withdrawCooldownDays, illustrativeAnnualReturn, liveRateUrl, faqs, bannedCopyTerms, yieldSentence, riskLine } from './site-content';
 
 describe('RealFi claim rules', () => {
