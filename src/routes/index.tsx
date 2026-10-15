@@ -142,7 +142,7 @@ function Index() {
         <div className="rb-returns">
           <h3 className="rb-returns-title">Where returns come from</h3>
           <div className="rb-returns-grid">
-            {returnSources.map((source, index) => { const Icon = [HandCoins, Landmark, TrendingUp][index]; return <div className="rb-return-card" key={source.name}><Icon className="rb-return-icon" aria-hidden /><h4>{source.name}</h4><p>{source.line}</p></div>; })}
+            {returnSources.map((source, index) => { const Icon = [HandCoins, Landmark, TrendingUp][index]!; return <div className="rb-return-card" key={source.name}><Icon className="rb-return-icon" aria-hidden /><h4>{source.name}</h4><p>{source.line}</p></div>; })}
           </div>
           <p className="rb-risk left">{seniorityLine} <InfoPopover label="About equity buffers" title="About equity buffers"><p>{seniorityPopoverText}</p></InfoPopover></p>
         </div>
