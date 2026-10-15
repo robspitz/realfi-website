@@ -3,11 +3,26 @@ import { comparisonBenchmarks, comparisonAxisMax, comparisonAxisTicks, currentSa
 import { canShowSection, gatedSections, lossOrder, yieldTarget, withdrawCooldownDays, illustrativeAnnualReturn, liveRateUrl, faqs, bannedCopyTerms, yieldSentence, riskLine } from './site-content';
 
 describe('RealFi claim rules', () => {
+  const benchmark = (label: string) => {
+    const found = comparisonBenchmarks.find(b => b.label === label);
+    expect(found, `benchmark "${label}"`).toBeDefined();
+    return found!;
+  };
   it('uses 4.26% sample Treasury bills dated 13 October 2026', () => {
-    expect(comparisonBenchmarks[0]).toMatchObject({ rate: 4.26, sourceDate: '2026-10-13', sample: true });
+    expect(benchmark('Government bills (USD, 3-month)')).toMatchObject({ rate: 4.26, sourceDate: '2026-10-13', sample: true });
   });
   it('uses 0.38% sample bank savings dated 17 August 2026', () => {
-    expect(comparisonBenchmarks[1]).toMatchObject({ rate: 0.38, sourceDate: '2026-08-17', sample: true });
+    expect(benchmark('Bank savings (USD, average)')).toMatchObject({ rate: 0.38, sourceDate: '2026-08-17', sample: true });
+  });
+  it('lists the named stablecoin benchmarks in order, each tagged sample', () => {
+    expect(comparisonBenchmarks.map(b => b.label)).toEqual([
+      'sUSDe (Ethena)', 'sUSDS (Sky)', 'USDC / USDT (holding only)',
+      'Government bills (USD, 3-month)', 'Bank savings (USD, average)',
+    ]);
+    expect(benchmark('sUSDe (Ethena)').rate).toBe(5.8);
+    expect(benchmark('sUSDS (Sky)').rate).toBe(4.5);
+    expect(benchmark('USDC / USDT (holding only)').rate).toBe(0);
+    for (const b of comparisonBenchmarks) expect(b.sample).toBe(true);
   });
   it('scales all comparison rates on a shared 0–20% axis', () => {
     expect(comparisonAxisMax).toBe(20);
@@ -27,8 +42,11 @@ describe('RealFi claim rules', () => {
   it('computes the $10,000 toggle values from the same rates, no compounding', () => {
     expect(formatAnnualDollars(yieldTarget.min)).toBe('$1,000');
     expect(formatAnnualDollars(yieldTarget.max)).toBe('$1,500');
-    expect(formatAnnualDollars(comparisonBenchmarks[0].rate)).toBe('$426');
-    expect(formatAnnualDollars(comparisonBenchmarks[1].rate)).toBe('$38');
+    expect(formatAnnualDollars(benchmark('Government bills (USD, 3-month)').rate)).toBe('$426');
+    expect(formatAnnualDollars(benchmark('Bank savings (USD, average)').rate)).toBe('$38');
+    expect(formatAnnualDollars(benchmark('sUSDe (Ethena)').rate)).toBe('$580');
+    expect(formatAnnualDollars(benchmark('sUSDS (Sky)').rate)).toBe('$450');
+    expect(formatAnnualDollars(benchmark('USDC / USDT (holding only)').rate)).toBe('$0');
   });
   it('derives the hero rate caption from the shared target range', () => {
     expect(heroRateCaption).toBe(`Target ${yieldTarget.min}–${yieldTarget.max}% after fees. Not guaranteed.`);
