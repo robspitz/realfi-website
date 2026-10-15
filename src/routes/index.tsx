@@ -115,6 +115,7 @@ function Index() {
               <dd>{currentSampleRate}%</dd>
             </dl>
             <p className="rb-hero-rate-caption">{heroRateCaption}</p>
+            <p className="rb-risk">{RISK}</p>
           </div>
           <div className="rb-hero-actions"><Launch className="large" /><a className="text-link" href="#how-it-works">How it works</a></div>
           </div>
@@ -123,7 +124,6 @@ function Index() {
 
             <div><dt>Withdrawal</dt><dd>{withdrawCooldownDays}-day wait on sUSDrf</dd></div>
           </dl>
-          <p className="rb-risk">{RISK}</p>
         </div>
       </section>
 
