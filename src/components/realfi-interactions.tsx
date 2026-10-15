@@ -59,7 +59,7 @@ export function useLiveMetrics() {
 export function LiveStat({ label, metric, status, risk }: { label: string; metric?: LiveMetric | undefined; status: LiveState['status']; risk?: string | undefined }) {
   const stale = metric ? isStale(metric.updatedAt) : false;
   return <div className={`live-stat${stale ? ' is-stale' : ''}`} aria-busy={status === 'loading'}>
-    <div className="live-stat-top"><dt>{label}</dt><span className="sample-tag">Sample data</span></div>
+    <div className="live-stat-top"><dt>{label}</dt></div>
     <dd>
       {status === 'loading' && <span className="live-skeleton" aria-label="Loading" />}
       {status === 'error' && <span className="live-error">Data unavailable</span>}
@@ -73,9 +73,9 @@ export function LiveStat({ label, metric, status, risk }: { label: string; metri
 export function LiveDataStrip() {
   const state = useLiveMetrics();
   const data = state.status === 'ready' ? state.data : [];
-  const ids = [['tvl', 'Total value locked'], ['usdrfSupply', 'USDrf in circulation'], ['susdrfStaked', 'sUSDrf staked'], ['currentRate', 'Current rate']] as const;
+  const ids = [['tvl', 'Total value locked'], ['usdrfSupply', 'USDrf in circulation'], ['susdrfStaked', 'sUSDrf staked']] as const;
   return <section className="section live-section" aria-labelledby="live-title"><div className="site-width">
-    <h2 id="live-title" className="rb-eyebrow">Live data</h2>
+    <div className="section-label-row live-label-row"><h2 id="live-title" className="rb-eyebrow">Live data</h2><span className="sample-tag">Sample data</span></div>
     <dl className="live-grid">{ids.map(([id, label]) => <LiveStat key={id} label={label} status={state.status} metric={data.find(m => m.id === id)} />)}</dl>
     <p className="rb-risk live-strip-risk">Variable, not guaranteed. Capital at risk.</p>
   </div></section>;

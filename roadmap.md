@@ -1,4 +1,5 @@
 # RealFi website concept
+- [x] Remove duplicated return cards, move seniority disclosure into allocation card, add asset descriptions, and consolidate comparison/live sample labels and legal lines without changing the hero or figures; verified desktop/mobile, popovers, dollar toggle, no overflow, and all 27 tests.
 - [x] Apply supplied seniority copy, compact hero, shared 1440px container, exact rate-marker position, aligned live numbers with one timestamp, and remove only the three feature image cards; verified page and 26 tests.
 - [x] Update target everywhere to 10–15%, $1,000–$1,500 illustration, shared 0–20% comparison scale and Current 12.1% sample marker; shared numeric tests pass and both toggle modes verified.
 - [x] Update only comparison sample benchmarks, shared axis and target range, source popover; numeric tests passed and desktop/tablet/mobile layout and disclosures verified.
