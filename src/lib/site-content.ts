@@ -10,6 +10,9 @@ export const heroRateCaption = `Target ${yieldTarget.min}–${yieldTarget.max}% 
 
 // TODO: Engineering will connect a dated feed for these sample benchmark rates.
 export const comparisonBenchmarks = [
+  { label: 'sUSDe (Ethena)', rate: 5.8, sourceDate: '2026-10-13', sample: true },
+  { label: 'sUSDS (Sky)', rate: 4.5, sourceDate: '2026-10-13', sample: true },
+  { label: 'USDC / USDT (holding only)', rate: 0, sourceDate: '2026-10-13', sample: true },
   { label: 'Government bills (USD, 3-month)', rate: 4.26, sourceDate: '2026-10-13', sample: true },
   { label: 'Bank savings (USD, average)', rate: 0.38, sourceDate: '2026-08-17', sample: true },
 ] as const;
