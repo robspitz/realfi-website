@@ -103,13 +103,13 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .rb-hero h1 { font-size:50px; line-height:1.16; margin:0; max-width:740px; width:65%; text-wrap:balance; }
 .rb-hero h1 span { display:block; text-wrap:balance; }
 .rb-sub { font-size:17px; line-height:1.7; color:var(--muted-foreground); margin:24px 0 0; max-width:510px; width:49%; }
-.rb-hero-rate { margin-top:26px; }
+.rb-hero-rate { margin-top:22px; }
 .rb-hero-rate dl { margin:0; }
 .rb-hero-rate dt { display:flex; align-items:center; gap:8px; color:var(--muted-foreground); font-size:13px; }
 .rb-hero-rate dt .info-trigger { width:26px; height:26px; }
-.rb-hero-rate dd { font-family:var(--font-display); font-weight:300; font-size:44px; line-height:1; color:var(--primary); margin:12px 0 0; }
-.rb-hero-rate-caption { font-size:13px; line-height:1.6; color:var(--muted-foreground); margin:10px 0 0; }
-.rb-hero-actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:28px; }
+.rb-hero-rate dd { font-family:var(--font-display); font-weight:300; font-size:44px; line-height:1; color:var(--primary); margin:8px 0 0; }
+.rb-hero-rate-caption { font-size:13px; line-height:1.6; color:var(--muted-foreground); margin:8px 0 0; }
+.rb-hero-actions { display:flex; align-items:center; gap:14px; flex-wrap:wrap; margin-top:22px; }
 .rb-hero-actions>.text-link { border:1px solid var(--border); background:var(--glass-shade); backdrop-filter:blur(16px); border-radius:99px; padding:16px 24px; font-size:13px; transition:background .25s; }.rb-hero-actions>.text-link:hover { background:var(--secondary); text-decoration:none; }
 .rb-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); width:100%; gap:36px; margin:24px 0 0; padding-top:20px; border-top:1px solid var(--border); }
 .rb-stats dt { color:var(--muted-foreground); font-size:13px; margin-bottom:12px; }

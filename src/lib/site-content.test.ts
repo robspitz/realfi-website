@@ -49,7 +49,7 @@ describe('RealFi claim rules', () => {
     expect(formatAnnualDollars(benchmark('USDC / USDT (holding only)').rate)).toBe('$0');
   });
   it('derives the hero rate caption from the shared target range', () => {
-    expect(heroRateCaption).toBe(`Target ${yieldTarget.min}–${yieldTarget.max}% after fees. Not guaranteed.`);
+    expect(heroRateCaption).toBe(`Target ${yieldTarget.min}–${yieldTarget.max}% after fees. Variable, not guaranteed. Capital at risk. sUSDrf absorbs losses first.`);
     expect(heroRateCaption).not.toMatch(/8–10%/);
     expect(currentRateMethod).toMatch(/after fees/i);
   });
