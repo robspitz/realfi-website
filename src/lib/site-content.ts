@@ -25,8 +25,8 @@ export const returnSources = [
   { name: 'Government bills', line: 'Short-term government debt.' },
   { name: 'Floating-rate bonds', line: 'Bonds whose interest moves with market rates.' },
 ] as const;
-export const seniorityLine = 'Our loans sit in senior positions, backed by equity buffers that take losses first.';
-export const seniorityPopoverText = 'Equity buffers reduce the risk of loss but do not remove it. Returns are variable and not guaranteed.';
+export const seniorityLine = "Our loans are senior. The borrower's own equity sits beneath them as a buffer.";
+export const seniorityPopoverText = 'Equity buffers reduce the risk of loss on a loan but do not remove it. Returns are variable and not guaranteed. Capital is at risk.';
 
 // ===== See where it goes: sample allocation (concept data, not connected) =====
 // TODO: [ENGINEERING] replace with the real allocation feed before launch.

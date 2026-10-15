@@ -63,7 +63,7 @@ export function LiveStat({ label, metric, status, risk }: { label: string; metri
     <dd>
       {status === 'loading' && <span className="live-skeleton" aria-label="Loading" />}
       {status === 'error' && <span className="live-error">Data unavailable</span>}
-      {status === 'ready' && metric && <>{metric.value}<InfoPopover label={`How ${label} is calculated`} title={label}><p>{metric.method}</p><p>Last updated {timeFmt(metric.updatedAt)}.</p></InfoPopover></>}
+      {status === 'ready' && metric && <><span>{metric.value}</span>{metric.isRate && <small className="live-variable">(variable)</small>}<InfoPopover label={`How ${label} is calculated`} title={label}><p>{metric.method}</p><p>Last updated {timeFmt(metric.updatedAt)}.</p></InfoPopover></>}
     </dd>
     {risk && <p className="rb-risk live-rate-risk">{risk}</p>}
     <p className="live-updated">{status === 'ready' && metric ? `${stale ? 'Stale · ' : ''}Updated ${timeFmt(metric.updatedAt)}` : '\u00a0'}</p>
@@ -73,7 +73,7 @@ export function LiveStat({ label, metric, status, risk }: { label: string; metri
 export function LiveDataStrip() {
   const state = useLiveMetrics();
   const data = state.status === 'ready' ? state.data : [];
-  const ids = [['tvl', 'Total value locked'], ['usdrfSupply', 'USDrf in circulation'], ['susdrfStaked', 'sUSDrf staked'], ['currentRate', 'Current rate (variable)']] as const;
+  const ids = [['tvl', 'Total value locked'], ['usdrfSupply', 'USDrf in circulation'], ['susdrfStaked', 'sUSDrf staked'], ['currentRate', 'Current rate']] as const;
   return <section className="section live-section" aria-labelledby="live-title"><div className="site-width">
     <h2 id="live-title" className="rb-eyebrow">Live data</h2>
     <dl className="live-grid">{ids.map(([id, label]) => <LiveStat key={id} label={label} status={state.status} metric={data.find(m => m.id === id)} />)}</dl>

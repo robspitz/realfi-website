@@ -5,9 +5,6 @@ import { Button } from '@/components/ui/button';
 import heroImage from '@/assets/realfi-new-hero.jpg.asset.json';
 import usdrfImage from '@/assets/realfi-new-usdrf.jpg.asset.json';
 import susdrfImage from '@/assets/realfi-new-susdrf.jpg.asset.json';
-import lendingImage from '@/assets/realfi-new-lending.jpg.asset.json';
-import riskImage from '@/assets/realfi-new-risk.jpg.asset.json';
-import startImage from '@/assets/realfi-new-start.jpg.asset.json';
 import laceLogo from '@/assets/lace-logo.svg.asset.json';
 import eternlLogo from '@/assets/eternl-logo.png.asset.json';
 import sundaeLogo from '@/assets/sundaeswap-logo.png.asset.json';
@@ -187,10 +184,6 @@ function Index() {
         </div>
         <p className="rb-compare-note">Rates are variable. Different products carry different risks.</p>
         <p className="rb-risk left">{RISK} <InfoPopover label="About this comparison"><p>Sample figures. Final figures will show the source and the date for each rate.</p>{compareMode === 'dollar' && <p>Illustrative only: $10,000 x annual rate, no compounding, before fees and tax. sUSDrf's target is variable, not guaranteed, and capital is at risk.</p>}</InfoPopover></p>
-      </div></section>
-
-      <section className="section" aria-label="Features"><div className="site-width rb-features">
-        {[{ image: lendingImage.url, t: 'Real-world lending', c: 'sUSDrf targets returns from real-world lending.' }, { image: riskImage.url, t: 'Clear on risk', c: 'See who takes losses first, before you choose.' }, { image: startImage.url, t: 'Simple to start', c: 'Connect a supported wallet, get USDrf, then choose what to do next.' }].map(({ image, t, c }) => <article className="rb-feature" key={t}><img src={image} alt="" width={1145} height={768} loading="lazy" /><div className="rb-feature-copy"><h3>{t}</h3><p>{c}</p></div></article>)}
       </div></section>
 
       <section className="section" id="safety" aria-labelledby="safety-title"><div className="site-width rb-safety">

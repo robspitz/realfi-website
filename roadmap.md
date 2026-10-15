@@ -1,4 +1,5 @@
 # RealFi website concept
+- [ ] Apply supplied seniority copy, compact hero, shared 1440px container, exact rate-marker position, aligned live numbers with one timestamp, and remove only the three feature image cards; verify page and tests.
 - [x] Update target everywhere to 10–15%, $1,000–$1,500 illustration, shared 0–20% comparison scale and Current 12.1% sample marker; shared numeric tests pass and both toggle modes verified.
 - [x] Update only comparison sample benchmarks, shared axis and target range, source popover; numeric tests passed and desktop/tablet/mobile layout and disclosures verified.
 - [x] Align all sections to the shared container, expand comparison rows and reduce the Live data/comparison gap; verified matching edges and 80px gap at 1440, 1280, 768, 751 and 375px without overflow or content changes.

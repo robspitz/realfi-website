@@ -9,12 +9,15 @@ export const isStale = (updatedAt: string, now = Date.now()) => now - new Date(u
 
 const minutesAgo = (m: number) => new Date(Date.now() - m * 60_000).toISOString();
 
-export const sampleLiveMetrics = (): LiveMetric[] => [
-  { id: 'tvl', label: 'Total value locked', value: '$48.2M', updatedAt: minutesAgo(4), method: 'Sum of USDrf and sUSDrf held in RealFi contracts, valued at $1 per USDrf. Measured on Cardano.' },
-  { id: 'usdrfSupply', label: 'USDrf in circulation', value: '31.6M', updatedAt: minutesAgo(4), method: 'Total USDrf issued minus USDrf withdrawn. Measured on Cardano.' },
-  { id: 'susdrfStaked', label: 'sUSDrf staked', value: '16.6M', updatedAt: minutesAgo(4), method: 'USDrf currently converted into sUSDrf, including amounts in the withdrawal wait. Measured on Cardano.' },
-  { id: 'currentRate', label: 'Current rate (variable)', value: `${currentSampleRate}%`, updatedAt: minutesAgo(60), method: currentRateMethod, isRate: true },
-];
+export const sampleLiveMetrics = (): LiveMetric[] => {
+  const updatedAt = minutesAgo(4);
+  return [
+    { id: 'tvl', label: 'Total value locked', value: '$48.2M', updatedAt, method: 'Sum of USDrf and sUSDrf held in RealFi contracts, valued at $1 per USDrf. Measured on Cardano.' },
+    { id: 'usdrfSupply', label: 'USDrf in circulation', value: '31.6M', updatedAt, method: 'Total USDrf issued minus USDrf withdrawn. Measured on Cardano.' },
+    { id: 'susdrfStaked', label: 'sUSDrf staked', value: '16.6M', updatedAt, method: 'USDrf currently converted into sUSDrf, including amounts in the withdrawal wait. Measured on Cardano.' },
+    { id: 'currentRate', label: 'Current rate', value: `${currentSampleRate}%`, updatedAt, method: currentRateMethod, isRate: true },
+  ];
+};
 
 /** Concept-only loader. `mode` lets reviewers preview loading, error and stale states (?live=loading|error|stale). */
 export async function fetchLiveMetrics(mode: string | null = null): Promise<LiveMetric[]> {
@@ -22,5 +25,6 @@ export async function fetchLiveMetrics(mode: string | null = null): Promise<Live
   if (mode === 'loading') return new Promise(() => {});
   if (mode === 'error') throw new Error('Data unavailable');
   const data = sampleLiveMetrics();
-  return mode === 'stale' ? data.map(m => ({ ...m, updatedAt: new Date(Date.now() - 30 * 3600_000).toISOString() })) : data;
+  const staleUpdatedAt = new Date(Date.now() - 30 * 3600_000).toISOString();
+  return mode === 'stale' ? data.map(m => ({ ...m, updatedAt: staleUpdatedAt })) : data;
 }
