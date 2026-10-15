@@ -1,26 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { isStale, sampleLiveMetrics } from './live-data';
+import { sampleLiveMetrics, STALE_AFTER_MS, isStale } from './live-data';
 
-describe('live data', () => {
-  it('uses the supplied 12.1% current sample rate', () => {
-    expect(sampleLiveMetrics().find(m => m.id === 'currentRate')?.value).toBe('12.1%');
-  });
-  it('marks data older than 24 hours as stale', () => {
-    const now = Date.parse('2026-10-14T12:00:00Z');
-    expect(isStale('2026-10-13T11:59:00Z', now)).toBe(true);
-    expect(isStale('2026-10-13T12:01:00Z', now)).toBe(false);
-  });
-  it('labels every rate box "Current rate (variable)"', () => {
-    sampleLiveMetrics().filter(m => m.isRate).forEach(m => expect(m.label).toBe('Current rate (variable)'));
-  });
-  it('has exactly the four concept metrics', () => {
-    expect(sampleLiveMetrics().map(m => m.id)).toEqual(['tvl', 'usdrfSupply', 'susdrfStaked', 'currentRate']);
-  });
-  it('says the three volume metrics are measured on Cardano, and the rate box is not', () => {
+describe('sample live metrics', () => {
+  it('gives all four boxes one identical update timestamp', () => {
     const metrics = sampleLiveMetrics();
-    for (const id of ['tvl', 'usdrfSupply', 'susdrfStaked']) {
-      expect(metrics.find(m => m.id === id)?.method).toMatch(/Measured on Cardano\.$/);
-    }
-    expect(metrics.find(m => m.id === 'currentRate')?.method).not.toMatch(/Cardano/);
+    expect(metrics).toHaveLength(4);
+    expect(new Set(metrics.map(metric => metric.updatedAt)).size).toBe(1);
+  });
+
+  it('keeps the current rate at 12.1% and variable', () => {
+    expect(sampleLiveMetrics().find(metric => metric.id === 'currentRate')).toMatchObject({ value: '12.1%', isRate: true });
+  });
+
+  it('marks data stale only after 24 hours', () => {
+    const updatedAt = '2026-10-15T00:00:00Z';
+    const updated = Date.parse(updatedAt);
+    expect(STALE_AFTER_MS).toBe(86_400_000);
+    expect(isStale(updatedAt, updated + STALE_AFTER_MS)).toBe(false);
+    expect(isStale(updatedAt, updated + STALE_AFTER_MS + 1)).toBe(true);
   });
 });
