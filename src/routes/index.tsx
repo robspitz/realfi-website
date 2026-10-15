@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowUpRight, Menu, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, Menu, X, ChevronLeft, ChevronRight, Wallet, Repeat, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import heroImage from '@/assets/realfi-new-hero.jpg.asset.json';
 import usdrfImage from '@/assets/realfi-new-usdrf.jpg.asset.json';
@@ -118,9 +118,19 @@ function Index() {
         </div>
       </section>
 
-      <section className="section" id="how-it-works" aria-label="The two tokens"><div className="site-width rb-tokens">
+      <section className="section" aria-label="The two tokens"><div className="site-width rb-tokens">
         <article className="rb-token"><img src={usdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>USDrf</h2><p>Stable money to hold.</p></div></article>
         <article className="rb-token"><img src={susdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>sUSDrf</h2><p>Opt in for a target return. Takes losses first.</p></div></article>
+      </div></section>
+
+      <section className="section" id="how-it-works" aria-labelledby="how-title"><div className="site-width">
+        <h2 id="how-title" className="rb-heading">How it works</h2>
+        <ol className="rb-steps">
+          <li className="rb-step"><Wallet className="rb-step-icon" aria-hidden /><span className="rb-step-num" aria-hidden>01</span><h3>Get USDrf</h3><p>Connect a supported wallet and get USDrf, designed to track $1.</p></li>
+          <li className="rb-step"><Repeat className="rb-step-icon" aria-hidden /><span className="rb-step-num" aria-hidden>02</span><h3>Choose</h3><p>Hold USDrf, or opt in to sUSDrf for a target return.</p></li>
+          <li className="rb-step"><Clock className="rb-step-icon" aria-hidden /><span className="rb-step-num" aria-hidden>03</span><h3>Withdraw</h3><p>sUSDrf has a 7-day wait to withdraw.</p></li>
+        </ol>
+        <p className="rb-risk left">Target return is variable and not guaranteed. Capital at risk. sUSDrf absorbs losses first. <YieldDisclosure /></p>
       </div></section>
 
       <PartnerStrip />
