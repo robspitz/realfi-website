@@ -1,6 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowUpRight, Menu, X, ChevronLeft, ChevronRight, Wallet, Repeat, Clock } from 'lucide-react';
+import { ArrowUpRight, Menu, X, ChevronLeft, ChevronRight, Wallet, Repeat, Clock, HandCoins, Landmark, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import heroImage from '@/assets/realfi-new-hero.jpg.asset.json';
 import usdrfImage from '@/assets/realfi-new-usdrf.jpg.asset.json';
@@ -17,7 +17,7 @@ import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
-import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateCaption } from '@/lib/site-content';
+import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateCaption, returnSources, seniorityLine, seniorityPopoverText, allocationRows } from '@/lib/site-content';
 import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
 
 export const Route = createFileRoute('/')({
@@ -139,7 +139,31 @@ function Index() {
           <li className="rb-step"><Repeat className="rb-step-icon" aria-hidden /><span className="rb-step-num" aria-hidden>02</span><h3>Choose</h3><p>Hold USDrf, or opt in to sUSDrf for a target return.</p></li>
           <li className="rb-step"><Clock className="rb-step-icon" aria-hidden /><span className="rb-step-num" aria-hidden>03</span><h3>Withdraw</h3><p>sUSDrf has a 7-day wait to withdraw.</p></li>
         </ol>
+        <div className="rb-returns">
+          <h3 className="rb-returns-title">Where returns come from</h3>
+          <div className="rb-returns-grid">
+            {returnSources.map((source, index) => { const Icon = [HandCoins, Landmark, TrendingUp][index]!; return <div className="rb-return-card" key={source.name}><Icon className="rb-return-icon" aria-hidden /><h4>{source.name}</h4><p>{source.line}</p></div>; })}
+          </div>
+          <p className="rb-risk left">{seniorityLine} <InfoPopover label="About equity buffers" title="About equity buffers"><p>{seniorityPopoverText}</p></InfoPopover></p>
+        </div>
         <p className="rb-risk left">Target return is variable and not guaranteed. Capital at risk. sUSDrf absorbs losses first. <YieldDisclosure /></p>
+      </div></section>
+
+      <section className="section" id="where-it-goes" aria-labelledby="alloc-title"><div className="site-width rb-alloc">
+        <div>
+          <h2 id="alloc-title" className="rb-heading">See where it goes</h2>
+          <p className="rb-alloc-sub">Every asset and its status, in one place.</p>
+        </div>
+        <div className="rb-alloc-card">
+          <div className="rb-alloc-head"><span className="sample-tag">Sample</span></div>
+          <ul className="rb-alloc-rows">
+            {allocationRows.map(row => <li key={row.name}><span className="rb-alloc-name">{row.name}</span><span className="rb-alloc-bar" aria-hidden><span style={{ width: `${row.share}%` }} /></span><span className="rb-alloc-share">{row.share}%</span><span className="rb-alloc-status">{row.status}</span></li>)}
+          </ul>
+          <div className="rb-alloc-foot">
+            <p>More asset types can be added over time.</p>
+            <Button asChild variant="outline" size="sm"><a href={APP} target="_blank" rel="noopener noreferrer">Open portal</a></Button>
+          </div>
+        </div>
       </div></section>
 
       <PartnerStrip />

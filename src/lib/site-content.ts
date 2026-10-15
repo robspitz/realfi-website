@@ -19,6 +19,24 @@ export const comparisonBenchmarks = [
 export function comparisonWidth(rate: number) { return rate / comparisonAxisMax * 100; }
 /** Dollar view for the comparison toggle: $10,000 at the annual rate, no compounding. */
 export function formatAnnualDollars(rate: number) { return `$${Math.round(illustrativeAnnualReturn(10000, rate)).toLocaleString('en-US')}`; }
+// ===== How it works: where returns come from (supplied copy; no figures) =====
+export const returnSources = [
+  { name: 'Direct lending', line: 'Loans to real businesses, repaid with interest.' },
+  { name: 'Government bills', line: 'Short-term government debt.' },
+  { name: 'Floating-rate bonds', line: 'Bonds whose interest moves with market rates.' },
+] as const;
+export const seniorityLine = 'Our loans sit in senior positions, backed by equity buffers that take losses first.';
+export const seniorityPopoverText = 'Equity buffers reduce the risk of loss but do not remove it. Returns are variable and not guaranteed.';
+
+// ===== See where it goes: sample allocation (concept data, not connected) =====
+// TODO: [ENGINEERING] replace with the real allocation feed before launch.
+export const allocationRows = [
+  { name: 'Direct lending', share: 62, status: 'Active' },
+  { name: 'Government bills', share: 24, status: 'Active' },
+  { name: 'Floating-rate bonds', share: 14, status: 'Active' },
+] as const;
+export const allocationFootnote = 'More asset types can be added over time.';
+
 export const withdrawCooldownDays = 7;
 export function illustrativeAnnualReturn(principal: number, rate: number) { return principal * rate / 100; }
 // TODO: [LIVE RATE URL] — only display the See live rate link when supplied.
