@@ -31,9 +31,9 @@ export const seniorityPopoverText = 'Equity buffers reduce the risk of loss on a
 // ===== See where it goes: sample allocation (concept data, not connected) =====
 // TODO: [ENGINEERING] replace with the real allocation feed before launch.
 export const allocationRows = [
-  { name: 'Direct lending', share: 62, status: 'Active' },
-  { name: 'Government bills', share: 24, status: 'Active' },
-  { name: 'Floating-rate bonds', share: 14, status: 'Active' },
+  { name: 'Direct lending', description: 'Loans to real businesses', share: 62, status: 'Active' },
+  { name: 'Government bills', description: 'Short-term government debt', share: 24, status: 'Active' },
+  { name: 'Floating-rate bonds', description: 'Bonds whose interest moves with market rates', share: 14, status: 'Active' },
 ] as const;
 export const allocationFootnote = 'More asset types can be added over time.';
 
