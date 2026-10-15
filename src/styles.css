@@ -289,3 +289,13 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
  .logo-strip-inner { height:auto; padding:24px 0; }
  .faq-trigger { font-size:16px; min-height:64px; }
 }
+
+/* News section */
+.rb-news { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.rb-news-card { border:1px solid var(--border); border-radius:8px; background:var(--card); overflow:hidden; box-shadow:var(--shadow-card); transition:transform .3s,border-color .3s; display:flex; flex-direction:column; }
+.rb-news-card:hover { transform:translateY(-4px); border-color:color-mix(in oklch,var(--foreground) 40%,transparent); }
+.rb-news-card>img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; object-position:center; }
+.rb-news-copy { padding:20px; border-top:1px solid var(--border); }
+.rb-news-copy time { display:block; color:var(--muted-foreground); font-size:13px; margin-bottom:8px; }
+.rb-news-copy h3 { font-family:var(--font-display); font-size:20px; font-weight:300; line-height:1.35; margin:0; }
+@media(max-width:900px) { .rb-news { grid-template-columns:1fr; } }

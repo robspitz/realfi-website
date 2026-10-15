@@ -161,6 +161,17 @@ function Index() {
 
       <Partners />
 
+      <section className="section" id="news" aria-labelledby="news-title"><div className="site-width">
+        <div className="rb-head-row"><h2 id="news-title" className="rb-heading">Latest from RealFi</h2><OutLink href="https://realfi.co/blog">View all news</OutLink></div>
+        <div className="rb-news">
+          {[
+            { title: 'RealFi is Live on Cardano Mainnet', date: 'October 1, 2026', href: 'https://realfi.co/blog/realfi-is-live-on-cardano', image: 'https://cdn.sanity.io/images/yyy4usl2/production/15bd3dda0be8260047913c871b418cf049e7ee50-8192x5461.jpg?q=85&auto=format&w=1200' },
+            { title: 'RealFi Pioneer Season Closes Today: What This Means for You and Your R-Points', date: 'September 29, 2026', href: 'https://realfi.co/blog/realfi-pioneer-season-closes', image: 'https://cdn.sanity.io/images/yyy4usl2/production/30d3e071eac4f3e821b8f7a27843aae0dc399a95-1920x1280.jpg?q=85&auto=format&w=1200' },
+            { title: 'RealFi Office Hours Recap: August 2026', date: 'September 4, 2026', href: 'https://realfi.co/blog/realfi-office-hours-recap-august-2026', image: 'https://cdn.sanity.io/images/yyy4usl2/production/15bd3dda0be8260047913c871b418cf049e7ee50-8192x5461.jpg?q=85&auto=format&w=1200' },
+          ].map(post => <a className="rb-news-card" href={post.href} target="_blank" rel="noopener noreferrer" key={post.href}><img src={post.image} alt="" loading="lazy" /><div className="rb-news-copy"><time>{post.date}</time><h3>{post.title}</h3></div></a>)}
+        </div>
+      </div></section>
+
       <section className="section" id="faq" aria-labelledby="faq-title"><div className="site-width rb-faq"><h2 id="faq-title" className="rb-heading">Questions</h2><RealFiFAQ /></div></section>
     </main>
 
