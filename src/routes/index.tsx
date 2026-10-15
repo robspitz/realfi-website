@@ -108,11 +108,10 @@ function Index() {
           <p className="rb-sub">USDrf to hold. sUSDrf to opt in for a target return.</p>
           <div className="rb-hero-rate">
             <dl>
-              <dt><span>sUSDrf current rate (variable)</span><span className="sample-tag">Sample</span><InfoPopover label="How the sUSDrf current rate is measured" title="How the sUSDrf current rate is measured"><p>{currentRateMethod}</p></InfoPopover></dt>
+              <dt><span>sUSDrf current rate</span><span className="sample-tag">Sample</span><InfoPopover label="How the sUSDrf current rate is measured" title="How the sUSDrf current rate is measured"><p>{currentRateMethod}</p></InfoPopover></dt>
               <dd>{currentSampleRate}%</dd>
             </dl>
             <p className="rb-hero-rate-caption">{heroRateCaption}</p>
-            <p className="rb-risk">{RISK}</p>
           </div>
           <div className="rb-hero-actions"><Launch className="large" /><a className="text-link" href="#how-it-works">How it works</a></div>
           </div>

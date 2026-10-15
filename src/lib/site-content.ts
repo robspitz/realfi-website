@@ -6,7 +6,7 @@ export const currentSampleRate = 12.1;
 /** Definition shared by the hero's current-rate popover and the live-data box. */
 export const currentRateMethod = 'Annualised sUSDrf return over the last 7 days, after fees. Past rates do not predict future returns.';
 /** Caption under the hero's current-rate figure; derives from the shared target range. */
-export const heroRateCaption = `Target ${yieldTarget.min}–${yieldTarget.max}% after fees. Not guaranteed.`;
+export const heroRateCaption = `Target ${yieldTarget.min}–${yieldTarget.max}% after fees. Variable, not guaranteed. Capital at risk. sUSDrf absorbs losses first.`;
 
 // TODO: Engineering will connect a dated feed for these sample benchmark rates.
 export const comparisonBenchmarks = [
