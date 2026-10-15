@@ -105,3 +105,22 @@ describe('RealFi claim rules', () => {
     for (const [, answer] of faqs) expect(answer).not.toMatch(/\[[A-Z]{2,}/);
   });
 });
+
+describe('returns and allocation content', () => {
+  it('keeps every figure out of the "Where returns come from" copy', () => {
+    const copy = [...returnSources.map(s => `${s.name} ${s.line}`), seniorityLine, seniorityPopoverText].join(' ');
+    expect(copy).not.toMatch(/\d/);
+  });
+  it('shows the three sample allocation rows in order, summing to 100', () => {
+    expect(allocationRows.map(r => [r.name, r.share, r.status])).toEqual([
+      ['Direct lending', 62, 'Active'],
+      ['Government bills', 24, 'Active'],
+      ['Floating-rate bonds', 14, 'Active'],
+    ]);
+    expect(allocationRows.reduce((sum, r) => sum + r.share, 0)).toBe(100);
+  });
+  it('keeps banned chain words out of the new returns and allocation copy', () => {
+    const copy = [...returnSources.map(s => `${s.name} ${s.line}`), seniorityLine, seniorityPopoverText, allocationFootnote, ...allocationRows.map(r => r.name)].join(' ');
+    for (const term of bannedCopyTerms) expect(copy).not.toMatch(new RegExp(`\\b${term}\\b`, 'i'));
+  });
+});
