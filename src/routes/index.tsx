@@ -17,7 +17,7 @@ import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
-import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars } from '@/lib/site-content';
+import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate } from '@/lib/site-content';
 import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
 
 export const Route = createFileRoute('/')({
@@ -27,7 +27,9 @@ export const Route = createFileRoute('/')({
     { property: 'og:title', content: 'RealFi — Stable money you hold. Real-world yield you choose.' },
     { property: 'og:description', content: 'USDrf to hold. sUSDrf to opt in for a target return. Variable, not guaranteed. Capital at risk.' },
     { property: 'og:type', content: 'website' },
+     { property: 'og:image', content: heroImage.url },
     { name: 'twitter:card', content: 'summary_large_image' },
+     { name: 'twitter:image', content: heroImage.url },
   ] }),
   component: Index,
 });
@@ -148,9 +150,9 @@ function Index() {
           </div>
         </div>
         <div className={`rb-bars rb-comparison${compareMode === 'dollar' ? ' is-dollar' : ''}`}>
-          <div className="rb-bar-row"><span className="rb-bar-label">sUSDrf target</span><div className="rb-bar-track"><div className="rb-bar accent" style={{ width: `${comparisonWidth(yieldTarget.min)}%` }} /><div className="rb-bar range-extension" style={{ width: `${comparisonWidth(yieldTarget.max - yieldTarget.min)}%` }} /></div><span className="rb-bar-value">{compareMode === 'rate' ? range : `${formatAnnualDollars(yieldTarget.min)}–${formatAnnualDollars(yieldTarget.max)}`}{compareMode === 'dollar' && <span className="sample-tag">Illustrative</span>}</span></div>
+          <div className="rb-bar-row"><span className="rb-bar-label">sUSDrf target</span><div className="rb-bar-track"><div className="rb-bar accent" style={{ width: `${comparisonWidth(yieldTarget.min)}%` }} /><div className="rb-bar range-extension" style={{ width: `${comparisonWidth(yieldTarget.max - yieldTarget.min)}%` }} /><span className="rb-current-marker" style={{ left: `${comparisonWidth(currentSampleRate)}%` }} title="Sample data">Current {currentSampleRate}%</span></div><span className="rb-bar-value">{compareMode === 'rate' ? range : `${formatAnnualDollars(yieldTarget.min)}–${formatAnnualDollars(yieldTarget.max)}`}{compareMode === 'dollar' && <span className="sample-tag">Illustrative</span>}</span></div>
           {comparisonBenchmarks.map(benchmark => <div className="rb-bar-row" key={benchmark.label}><span className="rb-bar-label">{benchmark.label}</span><div className="rb-bar-track"><div className="rb-bar benchmark" style={{ width: `${comparisonWidth(benchmark.rate)}%` }} /></div><span className="rb-bar-value">{compareMode === 'rate' ? `${benchmark.rate.toFixed(2)}%` : formatAnnualDollars(benchmark.rate)} <span className="sample-tag">Sample</span>{compareMode === 'dollar' && <span className="sample-tag">Illustrative</span>}</span></div>)}
-          <div className="rb-bar-row rb-axis" aria-label="Shared axis from 0% to 10%"><div className="rb-axis-ticks">{[0, 2, 4, 6, 8, 10].map(tick => <span key={tick}>{compareMode === 'rate' ? `${tick}%` : `$${(tick * 100).toLocaleString('en-US')}`}</span>)}</div></div>
+          <div className="rb-bar-row rb-axis" aria-label={`Shared axis from ${compareMode === 'rate' ? `0% to ${comparisonAxisMax}%` : `$0 to ${formatAnnualDollars(comparisonAxisMax)}`}`}><div className="rb-axis-ticks">{comparisonAxisTicks.map(tick => <span key={tick}>{compareMode === 'rate' ? `${tick}%` : formatAnnualDollars(tick)}</span>)}</div></div>
         </div>
         <p className="rb-risk left">{RISK} <InfoPopover label="About this comparison"><p>Benchmarks are USD reference rates. Sources: US Treasury 3-month bill yield, 13 Oct 2026; FDIC national average savings rate, 17 Aug 2026.</p><p>Government bills and bank deposits carry different risks from sUSDrf. sUSDrf's target is variable, not guaranteed, and capital is at risk.</p>{compareMode === 'dollar' && <p>Illustrative only: $10,000 x annual rate, no compounding, before fees and tax. sUSDrf's target is variable, not guaranteed, and capital is at risk.</p>}</InfoPopover></p>
       </div></section>

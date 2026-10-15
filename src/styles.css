@@ -127,7 +127,8 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .rb-bar { height:100%; border-radius:99px; }.rb-bar.accent { background:var(--primary); }.rb-bar.placeholder { border:1px solid var(--muted-foreground); background:transparent; }
 .rb-comparison .rb-bar-row { grid-template-columns:240px minmax(0,1fr) 140px; }
 .rb-comparison .rb-bar-label { font-size:14px; white-space:nowrap; }
-.rb-comparison .rb-bar-track { display:flex; }
+.rb-comparison .rb-bar-track { display:flex; position:relative; }
+.rb-current-marker { position:absolute; top:0; height:12px; transform:translateX(-50%); padding-inline:3px; border-left:1px solid var(--primary-foreground); color:var(--primary-foreground); background:var(--comparison-range); font-size:10px; font-weight:600; line-height:12px; white-space:nowrap; }
 .rb-comparison .rb-bar { flex-shrink:0; }
 .rb-comparison .accent { border-radius:99px 0 0 99px; }
 .rb-comparison .range-extension { background:var(--comparison-range); border-radius:0 99px 99px 0; }

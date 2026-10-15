@@ -1,5 +1,8 @@
-export const yieldTarget = { min: 8, max: 10, kind: 'target' as const };
-export const comparisonAxisMax = 10;
+export const yieldTarget = { min: 10, max: 15, kind: 'target' as const };
+export const comparisonAxisMax = 20;
+export const comparisonAxisTicks = [0, 4, 8, 12, 16, 20] as const;
+/** Concept sample, not a connected live rate. Shared with the live-data box. */
+export const currentSampleRate = 12.1;
 // TODO: Engineering will connect a dated feed for these sample benchmark rates.
 export const comparisonBenchmarks = [
   { label: 'Government bills (USD, 3-month)', rate: 4.26, sourceDate: '2026-10-13', sample: true },
@@ -44,7 +47,7 @@ export const bannedCopyTerms = ['ADA', 'USDCx', 'Ethereum', 'EVM', 'multichain',
  * territory list stay out of the copy until they are supplied.
  */
 // TODO: [ONE AGREED ASSET LIST AND ONE EXPLANATION OF WHERE RETURNS COME FROM] —
-//   the spec answer is "The 8–10% target for sUSDrf comes from [ASSET LIST / SOURCE]";
+//   the updated answer is "The 10–15% target for sUSDrf comes from [ASSET LIST / SOURCE]";
 //   "real-world lending" is used until the agreed list and explanation arrive.
 // TODO: [USDrf REDEMPTION/SWAP DETAILS] — the spec answer to "How do I withdraw?" ends
 //   with this placeholder, so that sentence stays out of the copy until supplied.
