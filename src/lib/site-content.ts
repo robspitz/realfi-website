@@ -8,11 +8,12 @@ export const currentRateMethod = 'Annualised sUSDrf return over the last 7 days,
 /** Caption under the hero's current-rate figure; derives from the shared target range. */
 export const heroRateCaption = `Target ${yieldTarget.min}–${yieldTarget.max}% after fees. Variable, not guaranteed. Capital at risk. sUSDrf absorbs losses first.`;
 
-// TODO: Engineering will connect a dated feed for these sample benchmark rates.
+// TODO: [COMPETITOR AVERAGE] — the competitor row must become an average of published rates
+//   for a defined set of yield-bearing stablecoins, with the date and method shown. No named
+//   product or company may appear in this section.
 export const comparisonBenchmarks = [
-  { label: 'sUSDe (Ethena)', rate: 5.8, sourceDate: '2026-10-13', sample: true },
-  { label: 'sUSDS (Sky)', rate: 4.5, sourceDate: '2026-10-13', sample: true },
-  { label: 'USDC / USDT (holding only)', rate: 0, sourceDate: '2026-10-13', sample: true },
+  { label: 'Competitor yield / returns (average)', rate: 5.2, sourceDate: '2026-10-13', sample: true },
+  { label: 'Stablecoins, holding only', rate: 0, sourceDate: '2026-10-13', sample: true },
   { label: 'Government bills (USD, 3-month)', rate: 4.26, sourceDate: '2026-10-13', sample: true },
   { label: 'Bank savings (USD, average)', rate: 0.38, sourceDate: '2026-08-17', sample: true },
 ] as const;

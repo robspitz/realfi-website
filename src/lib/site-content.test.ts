@@ -14,15 +14,17 @@ describe('RealFi claim rules', () => {
   it('uses 0.38% sample bank savings dated 17 August 2026', () => {
     expect(benchmark('Bank savings (USD, average)')).toMatchObject({ rate: 0.38, sourceDate: '2026-08-17', sample: true });
   });
-  it('lists the named stablecoin benchmarks in order, each tagged sample', () => {
+  it('lists the benchmark rows in order, each tagged sample', () => {
     expect(comparisonBenchmarks.map(b => b.label)).toEqual([
-      'sUSDe (Ethena)', 'sUSDS (Sky)', 'USDC / USDT (holding only)',
+      'Competitor yield / returns (average)', 'Stablecoins, holding only',
       'Government bills (USD, 3-month)', 'Bank savings (USD, average)',
     ]);
-    expect(benchmark('sUSDe (Ethena)').rate).toBe(5.8);
-    expect(benchmark('sUSDS (Sky)').rate).toBe(4.5);
-    expect(benchmark('USDC / USDT (holding only)').rate).toBe(0);
+    expect(benchmark('Competitor yield / returns (average)').rate).toBe(5.2);
+    expect(benchmark('Stablecoins, holding only').rate).toBe(0);
     for (const b of comparisonBenchmarks) expect(b.sample).toBe(true);
+  });
+  it('keeps every named product and company out of the benchmark labels', () => {
+    for (const { label } of comparisonBenchmarks) expect(label).not.toMatch(/Ethena|Sky|USDC|USDT|sUSD[ef]|Tether|Circle/i);
   });
   it('scales all comparison rates on a shared 0–20% axis', () => {
     expect(comparisonAxisMax).toBe(20);
@@ -44,9 +46,8 @@ describe('RealFi claim rules', () => {
     expect(formatAnnualDollars(yieldTarget.max)).toBe('$1,500');
     expect(formatAnnualDollars(benchmark('Government bills (USD, 3-month)').rate)).toBe('$426');
     expect(formatAnnualDollars(benchmark('Bank savings (USD, average)').rate)).toBe('$38');
-    expect(formatAnnualDollars(benchmark('sUSDe (Ethena)').rate)).toBe('$580');
-    expect(formatAnnualDollars(benchmark('sUSDS (Sky)').rate)).toBe('$450');
-    expect(formatAnnualDollars(benchmark('USDC / USDT (holding only)').rate)).toBe('$0');
+    expect(formatAnnualDollars(benchmark('Competitor yield / returns (average)').rate)).toBe('$520');
+    expect(formatAnnualDollars(benchmark('Stablecoins, holding only').rate)).toBe('$0');
   });
   it('derives the hero rate caption from the shared target range', () => {
     expect(heroRateCaption).toBe(`Target ${yieldTarget.min}–${yieldTarget.max}% after fees. Variable, not guaranteed. Capital at risk. sUSDrf absorbs losses first.`);
