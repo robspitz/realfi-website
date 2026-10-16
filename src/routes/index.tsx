@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Link } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
-import { ChevronLeft, ChevronRight, Wallet, Repeat, Clock, HandCoins, Landmark, TrendingUp } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Wallet, Repeat, Clock, HandCoins, Landmark, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import heroImage from '@/assets/realfi-new-hero.jpg.asset.json';
 import usdrfImage from '@/assets/realfi-new-usdrf.jpg.asset.json';
@@ -57,7 +57,8 @@ const stripLogos = [
 
 function PartnerStrip() {
   return <section className="logo-strip" aria-label="Partner logos"><div className="site-width"><div className="logo-strip-inner">
-    <ul className="logo-strip-row">{stripLogos.map(l => <li key={l.name}><a href={l.href} target="_blank" rel="noopener noreferrer" aria-label={l.name}><img src={l.logo} alt={l.name} loading="lazy" className={l.size || undefined} /></a></li>)}</ul>
+    <ul className="logo-strip-row">{stripLogos.map(l => <li key={l.name}><Link to="/partners" aria-label={l.name}><img src={l.logo} alt={l.name} loading="lazy" className={l.size || undefined} /></Link></li>)}</ul>
+    <div className="logo-strip-actions"><Link to="/partners" className="text-link">See all partners <ArrowRight size={15} aria-hidden /></Link><Button asChild variant="outline" size="sm"><Link to="/partners" hash="become-a-partner">Become a partner</Link></Button></div>
   </div></div></section>;
 }
 
