@@ -64,8 +64,8 @@ export function canShowSection(section: { visible: boolean; evidenceUrl: string 
 
 export const lossOrder = ['Borrower protections & collateral', 'Stability fund', 'sUSDrf', 'USDrf'];
 
-/** Words that must not appear in visitor-facing copy. "Cardano" is the one permitted network name (added 14 Oct 2026); Ethereum/EVM/multichain stay banned. */
-export const bannedCopyTerms = ['ADA', 'USDCx', 'Ethereum', 'EVM', 'multichain', 'unstake', 'first-loss', 'protocol take'];
+/** Words that must not appear in visitor-facing copy. "Cardano" is the one permitted network name (added 14 Oct 2026); Ethereum/EVM/multichain stay banned. "unstake" was unbanned 16 Oct 2026 when the copy moved to unstaking wording. */
+export const bannedCopyTerms = ['ADA', 'USDCx', 'Ethereum', 'EVM', 'multichain', 'first-loss', 'protocol take'];
 
 /**
  * The six questions and answers from the homepage spec, kept in spec order.
