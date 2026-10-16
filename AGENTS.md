@@ -11,7 +11,9 @@
 
 ## Website architecture
 - Use the shared site-width container for all section content and navigation; centralised width and gutters keep section edges consistent.
-- Keep the concept as a frontend-only homepage with anchored sections and reusable disclosure controls; live rates, CMS publishing and transactions require separately connected production services.
+- Keep homepage rates and claims as frontend concept samples; only partner enquiries use Cloud persistence, so the marketing pages do not introduce wallet connections or transactions.
+- Reuse the shared site shell across public pages and keep partner logo groups in a client-safe data module; this preserves consistent navigation, footer and asset proportions.
+- Partner enquiries use one client/server Zod schema and a public insert-only server function with a server-side privileged client; submissions remain inaccessible to visitors and success appears only after storage succeeds.
 - Store claim settings and visibility gates in a shared configuration module and test those gates so unpublished evidence cannot render.
 - Keep the target range, comparison axis and current sample rate in shared claim configuration; disclosures and live sample metrics derive from it to prevent inconsistent figures.
 - Use the shared Radix-based disclosure and accordion controls for keyboard focus, Escape handling and collision-aware overlays; keep motion browser-only and respect reduced-motion preferences.
