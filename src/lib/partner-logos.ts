@@ -5,6 +5,8 @@ import sundae from '@/assets/sundaeswap-logo.png.asset.json';
 import strike from '@/assets/strike-finance-logo.svg.asset.json';
 import terminal from '@/assets/tokenterminal-logo.svg.asset.json';
 import midnight from '@/assets/midnight-city-logo.svg.asset.json';
+import bitgo from '@/assets/bitgo-logo.svg.asset.json';
+import cardano from '@/assets/cardano-logo.svg.asset.json';
 
 export const partnerGroups = [
   { heading: 'Supported wallets', logos: [{ name: 'Lace', url: lace.url, href: 'https://www.lace.io' }, { name: 'Eternl', url: eternl.url, href: 'https://eternl.io' }] },
