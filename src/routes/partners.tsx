@@ -21,7 +21,7 @@ function PartnersPage() {
       <h1 id="partners-page-title" className="rb-heading">Ecosystem</h1>
       <p className="partners-subline">Wallets, markets and data providers that work with RealFi.</p>
       {partnerGroups.map(group => <section className="partner-group" key={group.heading} aria-label={group.heading}>
-        <h2>{group.heading}</h2><div className="partner-logo-grid">{group.logos.map(logo => <div className="partner-logo-card" key={logo.name}><img src={logo.url} alt={logo.name} height={32} /></div>)}</div>
+        <h2>{group.heading}</h2><div className="partner-logo-grid">{group.logos.map(logo => <div className="partner-logo-card" key={logo.name}><a href={logo.href} target="_blank" rel="noopener noreferrer" aria-label={`${logo.name} — opens in a new tab`}><img src={logo.url} alt={logo.name} height={32} /></a></div>)}</div>
       </section>)}
     </div></section>
     <section className="section partner-enquiry-section" id="become-a-partner" aria-labelledby="become-partner-title"><div className="site-width partner-enquiry-layout">
