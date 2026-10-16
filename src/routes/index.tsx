@@ -119,17 +119,12 @@ function Index() {
           </div>
           <div className="rb-hero-actions"><Launch className="large" /><a className="text-link" href="#how-it-works">How it works</a></div>
           </div>
-          <dl className="rb-stats">
-            <div><dt>USDrf</dt><dd>Designed to track $1</dd></div>
-
-            <div><dt>Unstaking</dt><dd>{withdrawCooldownDays}-day wait on sUSDrf</dd></div>
-          </dl>
         </div>
       </section>
 
       <section className="section" aria-label="The two tokens"><div className="site-width rb-tokens">
-        <article className="rb-token"><img src={usdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>USDrf</h2><p>Stable money to hold.</p></div></article>
-        <article className="rb-token"><img src={susdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>sUSDrf</h2><p>Opt in for a target return. Takes losses first.</p></div></article>
+        <article className="rb-token"><img src={usdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>USDrf</h2><p>Stable money to hold. Designed to track $1.</p></div></article>
+        <article className="rb-token"><img src={susdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>sUSDrf</h2><p>Opt in for a target return. Takes losses first. {withdrawCooldownDays}-day wait to unstake.</p></div></article>
       </div></section>
 
       <section className="section" id="how-it-works" aria-labelledby="how-title"><div className="site-width">
