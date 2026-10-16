@@ -1,5 +1,5 @@
 # RealFi website concept
-- [ ] Link only the homepage partner strip to /partners and its Become a partner block; show the seven supplied partners in three groups and store validated enquiries with a thank-you state.
+- [x] Link only the homepage partner strip to /partners and its Become a partner block; show the seven supplied partners in three groups and store validated enquiries with a thank-you state; verified desktop/phone, all 36 tests, successful stored submission and removal of that test row. Owner email is not enabled: no verified sender domain configured.
 - [x] Where to get started: the four card descriptions rewritten (Lace and Eternl connect-and-stake wording, RealFi app hold-or-opt-in, Liqwid lend-or-borrow); the small eligibility line tried under the cards was removed again on request, so logos, card layout and every other section are untouched.
 - [x] Add a "News" header link and a /news page reusing the shared header, footer and the three homepage article cards.
 - [x] Where to get started: fourth Liqwid card ("A lending platform.") added, carousel moves one card at a time with smooth scrolling and the arrows disabled at each end; verified desktop and phone.
