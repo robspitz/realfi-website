@@ -17,7 +17,7 @@ import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
 import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateCaption, seniorityLine, seniorityPopoverText, allocationRows, returnSources, newsPosts } from '@/lib/site-content';
 import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
-import { APP, DOCS, Launch, MobileAppBar, OutLink, SiteFooter, SiteHeader } from '@/components/realfi-shell';
+import { APP, DOCS, EligibilityNote, Launch, MobileAppBar, OutLink, SiteFooter, SiteHeader } from '@/components/realfi-shell';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
