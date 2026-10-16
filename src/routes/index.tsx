@@ -93,6 +93,7 @@ function Partners() {
     <div className="rb-carousel" ref={track} role="region" aria-label="Partners" tabIndex={0} onScroll={sync}>
       {partners.map(p => <a className="rb-partner" href={p.href} target="_blank" rel="noopener noreferrer" key={p.name}><img src={p.logo} alt={p.name} height={32} loading="lazy" /><h3>{p.name}</h3><p>{p.line}</p></a>)}
     </div>
+    <EligibilityNote />
   </div></section>;
 }
 

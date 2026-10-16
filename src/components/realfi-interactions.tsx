@@ -6,8 +6,14 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { faqs, yieldTarget } from '@/lib/site-content';
 import { fetchLiveMetrics, isStale, type LiveMetric } from '@/lib/live-data';
 
+/** Opens the disclosure whose id matches, so a link elsewhere on the page can reveal a footer popover. */
+export const OPEN_DISCLOSURE = 'realfi:open-disclosure';
+export function openDisclosure(id: string) {
+  window.dispatchEvent(new CustomEvent(OPEN_DISCLOSURE, { detail: id }));
+}
+
 /** The one (i) popover: opens on tap/click, hover (mouse only), keyboard; closes on Esc or outside tap. */
-export function InfoPopover({ label, title, children, trigger }: { label: string; title?: string; children: ReactNode; trigger?: ReactNode }) {
+export function InfoPopover({ label, title, children, trigger, openOnId }: { label: string; title?: string; children: ReactNode; trigger?: ReactNode; openOnId?: string }) {
   const [open, setOpen] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const changeOpen = (next: boolean) => {
@@ -15,6 +21,16 @@ export function InfoPopover({ label, title, children, trigger }: { label: string
     setOpen(next);
   };
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  // A link on the page, or a deep link carrying this id as the hash, opens this disclosure.
+  useEffect(() => {
+    if (!openOnId) return;
+    const fromEvent = (e: Event) => { if ((e as CustomEvent).detail === openOnId) setOpen(true); };
+    const fromHash = () => { if (window.location.hash === `#${openOnId}`) setOpen(true); };
+    fromHash();
+    window.addEventListener(OPEN_DISCLOSURE, fromEvent);
+    window.addEventListener('hashchange', fromHash);
+    return () => { window.removeEventListener(OPEN_DISCLOSURE, fromEvent); window.removeEventListener('hashchange', fromHash); };
+  }, [openOnId]);
   const hover = (next: boolean) => (e: React.PointerEvent) => {
     if (e.pointerType !== 'mouse') return;
     window.clearTimeout(timer.current);
