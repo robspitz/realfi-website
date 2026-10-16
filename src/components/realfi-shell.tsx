@@ -3,7 +3,8 @@ import { Link, useLocation } from '@tanstack/react-router';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import logo from '@/assets/realfi-logo.asset.json';
-import { InfoPopover } from '@/components/realfi-interactions';
+import { InfoPopover, openDisclosure } from '@/components/realfi-interactions';
+import { eligibilityAnchorId } from '@/lib/site-content';
 
 export const APP = 'https://app.realfi.co';
 export const DOCS = 'https://docs.realfi.co';
@@ -64,7 +65,7 @@ export function SiteFooter() {
     {/* TODO: [CONFIRM WITH LEGAL] — final disclaimer and territory wording. */}
     <div className="legal footer-links">
       <InfoPopover label="Important information" title="Important information" trigger={<button type="button" className="text-link" id="important-information">Important information</button>}><p>USDrf and sUSDrf carry risk. Returns are variable and not guaranteed. Your capital is at risk. sUSDrf absorbs losses before USDrf. USDrf is not a bank deposit, is not covered by deposit insurance and may not maintain its target value. Nothing on this website is an offer, investment advice or a promise of future returns.</p></InfoPopover>
-      <InfoPopover label="Eligibility and restricted regions" title="Eligibility and restricted regions" trigger={<button type="button" className="text-link">Eligibility and restricted regions</button>}><p>Use of the RealFi app is subject to eligibility and territory restrictions, including the United States, European Union, United Kingdom and sanctioned jurisdictions.</p><p>Access in Hong Kong is limited to professional investors.</p>{/* TODO: [CONFIRM WITH LEGAL] — counsel must confirm the exact wording of the Hong Kong professional-investor line. */}</InfoPopover>
+      <InfoPopover label="Eligibility and restricted regions" title="Eligibility and restricted regions" openOnId={eligibilityAnchorId} trigger={<button type="button" className="text-link" id={eligibilityAnchorId}>Eligibility and restricted regions</button>}><p>Use of the RealFi app is subject to eligibility and territory restrictions, including the United States, European Union, United Kingdom and sanctioned jurisdictions.</p><p>Access in Hong Kong is limited to professional investors.</p>{/* TODO: [CONFIRM WITH LEGAL] — counsel must confirm the exact wording of the Hong Kong professional-investor line. */}</InfoPopover>
     </div>
     {/* Social links and their addresses are taken from realfi.co's own footer. */}
     <div className="footer-bottom"><span>© {new Date().getFullYear()} RealFi</span><div className="footer-socials"><a href="https://x.com/realfi_co" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://discord.gg/realfi" target="_blank" rel="noopener noreferrer">Discord ↗</a><a href="https://t.me/RealFi_Official" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://youtube.com/@Real_Fi" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://linkedin.com/company/real-fi" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={DOCS} target="_blank" rel="noopener noreferrer">Docs ↗</a></div></div>
@@ -73,4 +74,9 @@ export function SiteFooter() {
 
 export function MobileAppBar() {
   return <div className="mobile-app-bar"><span>RealFi</span><Launch /></div>;
+}
+
+/** The one-line eligibility pointer under "Where to get started"; opens the footer disclosure of the same name. */
+export function EligibilityNote() {
+  return <p className="rb-partner-note">Available only where permitted. See <a href={`#${eligibilityAnchorId}`} className="note-link" onClick={() => openDisclosure(eligibilityAnchorId)}>eligibility and restricted regions</a>.</p>;
 }

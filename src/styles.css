@@ -359,3 +359,8 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 
 /* The news page is one section long, so it carries less empty space above the footer. */
 .section.news-page { padding-block:88px 72px; }
+
+/* The eligibility pointer under "Where to get started" stays small and grey. */
+.rb-partner-note { font-size:13px; line-height:1.6; color:var(--muted-foreground); margin:16px 0 0; }
+.rb-partner-note .note-link { color:inherit; text-decoration:underline; text-underline-offset:4px; }
+.rb-partner-note .note-link:hover { color:var(--foreground); }

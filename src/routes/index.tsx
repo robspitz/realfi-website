@@ -17,7 +17,7 @@ import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
 import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateCaption, seniorityLine, seniorityPopoverText, allocationRows, returnSources, newsPosts } from '@/lib/site-content';
 import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
-import { APP, DOCS, Launch, MobileAppBar, OutLink, SiteFooter, SiteHeader } from '@/components/realfi-shell';
+import { APP, DOCS, EligibilityNote, Launch, MobileAppBar, OutLink, SiteFooter, SiteHeader } from '@/components/realfi-shell';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -38,10 +38,10 @@ const range = `${yieldTarget.min}–${yieldTarget.max}%`;
 
 // TODO: [PARTNER LIST] — confirm partners and links; brief text was cut off at section 7.
 const partners = [
-  { name: 'Lace', logo: laceLogo.url, line: 'A Cardano wallet.', href: 'https://www.lace.io' },
-  { name: 'Eternl', logo: eternlLogo.url, line: 'A Cardano wallet.', href: 'https://eternl.io' },
-  { name: 'RealFi app', logo: logo.url, line: 'Get USDrf and choose what to do next.', href: APP },
-  { name: 'Liqwid', logo: liqwidLogo.url, line: 'A lending platform.', href: 'https://www.liqwid.finance' },
+  { name: 'Lace', logo: laceLogo.url, line: 'Connect Lace to the RealFi app to get USDrf and stake into sUSDrf.', href: 'https://www.lace.io' },
+  { name: 'Eternl', logo: eternlLogo.url, line: 'Connect Eternl to the RealFi app to get USDrf and stake into sUSDrf.', href: 'https://eternl.io' },
+  { name: 'RealFi app', logo: logo.url, line: 'Get USDrf, hold it, or opt in to sUSDrf for a target return.', href: APP },
+  { name: 'Liqwid', logo: liqwidLogo.url, line: 'Lend or borrow with USDrf on Liqwid.', href: 'https://www.liqwid.finance' },
 ];
 
 // TODO: [PARTNER LIST] — logo files come from each partner's own published assets (sundae.fi logo kit, Liqwid brand kit, gerowallet.io, cardano.org, strikefinance.org, midnight.city site mark, tokenterminal.xyz header mark, bitgo.com icon) and realfi.co for Lace; confirm usage rights and order with the partners.
@@ -93,6 +93,7 @@ function Partners() {
     <div className="rb-carousel" ref={track} role="region" aria-label="Partners" tabIndex={0} onScroll={sync}>
       {partners.map(p => <a className="rb-partner" href={p.href} target="_blank" rel="noopener noreferrer" key={p.name}><img src={p.logo} alt={p.name} height={32} loading="lazy" /><h3>{p.name}</h3><p>{p.line}</p></a>)}
     </div>
+    <EligibilityNote />
   </div></section>;
 }
 
