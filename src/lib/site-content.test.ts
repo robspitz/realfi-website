@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { comparisonBenchmarks, comparisonAxisMax, comparisonAxisTicks, currentSampleRate, currentRateMethod, heroRateCaption, comparisonWidth, formatAnnualDollars, returnSources, seniorityLine, seniorityPopoverText, allocationRows, allocationFootnote } from './site-content';
-import { canShowSection, gatedSections, lossOrder, yieldTarget, withdrawCooldownDays, illustrativeAnnualReturn, liveRateUrl, faqs, bannedCopyTerms, yieldSentence, riskLine } from './site-content';
+import { canShowSection, gatedSections, lossOrder, yieldTarget, withdrawCooldownDays, illustrativeAnnualReturn, liveRateUrl, faqs, bannedCopyTerms, yieldSentence, riskLine, newsPosts } from './site-content';
 
 describe('RealFi claim rules', () => {
   const benchmark = (label: string) => {
@@ -122,6 +122,25 @@ describe('returns and allocation content', () => {
   });
   it('keeps banned chain words out of the new returns and allocation copy', () => {
     const copy = [...returnSources.map(s => `${s.name} ${s.line}`), seniorityLine, seniorityPopoverText, allocationFootnote, ...allocationRows.map(r => r.name)].join(' ');
+    for (const term of bannedCopyTerms) expect(copy).not.toMatch(new RegExp(`\\b${term}\\b`, 'i'));
+  });
+});
+
+describe('news articles', () => {
+  it('lists the three articles with a title, a written date, a link and an image', () => {
+    expect(newsPosts.map(p => p.title)).toEqual([
+      'RealFi is Live on Cardano Mainnet',
+      'RealFi Pioneer Season Closes Today: What This Means for You and Your R-Points',
+      'RealFi Office Hours Recap: August 2026',
+    ]);
+    for (const post of newsPosts) {
+      expect(post.date).toMatch(/^[A-Z][a-z]+ \d{1,2}, \d{4}$/);
+      expect(post.href).toMatch(/^https:\/\/realfi\.co\/blog\//);
+      expect(post.image).toMatch(/^https:\/\/cdn\.sanity\.io\/images\//);
+    }
+  });
+  it('keeps banned chain words out of the news titles', () => {
+    const copy = newsPosts.map(p => `${p.title} ${p.date}`).join(' ');
     for (const term of bannedCopyTerms) expect(copy).not.toMatch(new RegExp(`\\b${term}\\b`, 'i'));
   });
 });

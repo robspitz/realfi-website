@@ -1,0 +1,76 @@
+import { useEffect, useState, type ReactNode } from 'react';
+import { Link, useLocation } from '@tanstack/react-router';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import logo from '@/assets/realfi-logo.asset.json';
+import { InfoPopover } from '@/components/realfi-interactions';
+
+export const APP = 'https://app.realfi.co';
+export const DOCS = 'https://docs.realfi.co';
+export const DISCORD = 'https://discord.gg/realfi';
+
+/** External link with the shared trailing arrow. */
+export function OutLink({ href, children }: { href: string; children: ReactNode }) {
+  return <a href={href} target="_blank" rel="noopener noreferrer" className="text-link">{children}<ArrowUpRight size={15} /></a>;
+}
+
+/** The one mint call-to-action: opens the RealFi app. */
+export function Launch({ className = '' }: { className?: string }) {
+  return <Button asChild variant="fintech" className={`main-button ${className}`}><a href={APP} target="_blank" rel="noopener noreferrer">Launch App <ArrowUpRight size={15} /></a></Button>;
+}
+
+/**
+ * A link to a homepage section. On the home page it stays an in-page anchor;
+ * from any other page it navigates home and lands on that section.
+ */
+function HomeAnchor({ hash, children }: { hash: string; children: ReactNode }) {
+  const isHome = useLocation({ select: location => location.pathname === '/' });
+  return isHome
+    ? <a href={`#${hash}`}>{children}</a>
+    : <Link to="/" hash={hash}>{children}</Link>;
+}
+
+export function SiteHeader() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
+    document.addEventListener('keydown', close);
+    return () => document.removeEventListener('keydown', close);
+  }, [menuOpen]);
+  return <>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <header className="site-header"><div className="site-width header-inner">
+      <Link to="/" aria-label="RealFi home"><img src={logo.url} alt="RealFi" className="brand-logo" width={111} height={38} /></Link>
+      <nav className="desktop-nav" aria-label="Main navigation">
+        <HomeAnchor hash="how-it-works">How it works</HomeAnchor>
+        <Link to="/news" activeProps={{ className: 'is-active' }}>News</Link>
+        <a href={DOCS} target="_blank" rel="noopener noreferrer">Read Docs</a>
+        <HomeAnchor hash="faq">FAQ</HomeAnchor>
+        <a href={DISCORD} target="_blank" rel="noopener noreferrer">Get Support</a>
+      </nav>
+      <div className="header-actions"><Launch className="header-launch" /><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
+    </div>{menuOpen && <nav className="mobile-menu" aria-label="Mobile navigation">
+      <HomeAnchor hash="how-it-works">How it works</HomeAnchor>
+      <Link to="/news" onClick={() => setMenuOpen(false)}>News</Link>
+      <HomeAnchor hash="faq">FAQ</HomeAnchor>
+      <a href={DOCS} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Docs</a>
+    </nav>}</header>
+  </>;
+}
+
+export function SiteFooter() {
+  return <footer className="site-footer"><div className="site-width">
+    {/* TODO: [CONFIRM WITH LEGAL] — final disclaimer and territory wording. */}
+    <div className="legal footer-links">
+      <InfoPopover label="Important information" title="Important information" trigger={<button type="button" className="text-link" id="important-information">Important information</button>}><p>USDrf and sUSDrf carry risk. Returns are variable and not guaranteed. Your capital is at risk. sUSDrf absorbs losses before USDrf. USDrf is not a bank deposit, is not covered by deposit insurance and may not maintain its target value. Nothing on this website is an offer, investment advice or a promise of future returns.</p></InfoPopover>
+      <InfoPopover label="Eligibility and restricted regions" title="Eligibility and restricted regions" trigger={<button type="button" className="text-link">Eligibility and restricted regions</button>}><p>Use of the RealFi app is subject to eligibility and territory restrictions, including the United States, European Union, United Kingdom and sanctioned jurisdictions.</p><p>Access in Hong Kong is limited to professional investors.</p>{/* TODO: [CONFIRM WITH LEGAL] — counsel must confirm the exact wording of the Hong Kong professional-investor line. */}</InfoPopover>
+    </div>
+    {/* Social links and their addresses are taken from realfi.co's own footer. */}
+    <div className="footer-bottom"><span>© {new Date().getFullYear()} RealFi</span><div className="footer-socials"><a href="https://x.com/realfi_co" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://discord.gg/realfi" target="_blank" rel="noopener noreferrer">Discord ↗</a><a href="https://t.me/RealFi_Official" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://youtube.com/@Real_Fi" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://linkedin.com/company/real-fi" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={DOCS} target="_blank" rel="noopener noreferrer">Docs ↗</a></div></div>
+  </div></footer>;
+}
+
+export function MobileAppBar() {
+  return <div className="mobile-app-bar"><span>RealFi</span><Launch /></div>;
+}

@@ -85,7 +85,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .header-inner { height:100%; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:40px; }
 .brand-logo { width:111px; height:38px; filter:brightness(0) invert(1); }
 .desktop-nav { display:flex; align-items:center; gap:36px; font-size:13px; color:var(--muted-foreground); }
-.desktop-nav a { transition:color .2s; }.desktop-nav a:hover { color:var(--foreground); }
+.desktop-nav a { transition:color .2s; }.desktop-nav a:hover { color:var(--foreground); }.desktop-nav a.is-active { color:var(--foreground); }
 .header-actions { display:flex; gap:12px; justify-content:flex-end; align-items:center; }
 /* The desktop menu carries its own Launch App button, so the right-hand copy is for narrower screens only. */
 @media(min-width:901px) and (max-width:1200px) { .desktop-nav { gap:22px; } }
@@ -169,6 +169,9 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .rb-layer.first { border-color:color-mix(in oklch,var(--primary) 55%,transparent); background:var(--surface-raised); }.rb-layer.first em { color:var(--primary); }
 .rb-head-row { display:flex; align-items:start; justify-content:space-between; gap:20px; }
 .rb-carousel-controls { display:flex; gap:10px; }.rb-carousel-controls button { border-radius:50%; background:var(--glass-shade); width:44px; height:44px; }
+/* An arrow that cannot be used reads as inactive: no border, much fainter. */
+.rb-carousel-controls button:not(:disabled) { color:var(--foreground); border-color:color-mix(in oklch,var(--foreground) 34%,transparent); }
+.rb-carousel-controls button:disabled { opacity:.26; border-color:transparent; }
 .rb-carousel { display:grid; grid-auto-flow:column; grid-auto-columns:calc((100% - 48px)/3); gap:24px; overflow-x:auto; scroll-behavior:smooth; scroll-snap-type:x mandatory; scrollbar-width:none; padding-bottom:5px; }.rb-carousel::-webkit-scrollbar { display:none; }
 .rb-partner { padding:34px; scroll-snap-align:start; display:block; text-decoration:none; color:inherit; }.rb-partner:hover { border-color:var(--muted-foreground); }.rb-partner img { height:32px; width:auto; max-width:100%; object-fit:contain; align-self:flex-start; filter:brightness(0) invert(1); opacity:.9; }.rb-partner h3 { font-size:20px; font-weight:500; margin:30px 0 10px; }.rb-partner p { font-size:15px; color:var(--muted-foreground); line-height:1.7; margin:0; }
 .rb-faq { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr); gap:80px; }
@@ -353,3 +356,6 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .rb-alloc-foot p { color:var(--muted-foreground); font-size:13px; line-height:1.5; margin:0; }
 @media(max-width:900px) { .rb-alloc { grid-template-columns:1fr; gap:32px; } }
 @media(max-width:600px) { .rb-returns-grid { grid-template-columns:1fr; } .rb-alloc-rows li { grid-template-columns:minmax(0,1fr) auto auto; } .rb-alloc-bar { grid-column:1/-1; grid-row:2; } .rb-alloc-foot { flex-direction:column; align-items:flex-start; gap:12px; } }
+
+/* The news page is one section long, so it carries less empty space above the footer. */
+.section.news-page { padding-block:88px 72px; }

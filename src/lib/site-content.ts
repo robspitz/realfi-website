@@ -88,3 +88,11 @@ export const faqs = [
   ['What could go wrong?', 'Borrower defaults, smart-contract risk, market and liquidity risk. There is also blockchain network risk. sUSDrf absorbs losses first, USDrf may not hold its target value, and capital is at risk.'],
   ['Where is it available?', 'Not available to persons in the US, EU, UK or sanctioned countries. USDrf and sUSDrf are available on Cardano.'],
 ];
+
+// ===== News: the three articles shown on the homepage and on /news =====
+// TODO: [NEWS FEED] — replace with the published blog feed before launch.
+export const newsPosts = [
+  { title: 'RealFi is Live on Cardano Mainnet', date: 'October 1, 2026', href: 'https://realfi.co/blog/realfi-is-live-on-cardano', image: 'https://cdn.sanity.io/images/yyy4usl2/production/15bd3dda0be8260047913c871b418cf049e7ee50-8192x5461.jpg?q=85&auto=format&w=1200' },
+  { title: 'RealFi Pioneer Season Closes Today: What This Means for You and Your R-Points', date: 'September 29, 2026', href: 'https://realfi.co/blog/realfi-pioneer-season-closes', image: 'https://cdn.sanity.io/images/yyy4usl2/production/30d3e071eac4f3e821b8f7a27843aae0dc399a95-1920x1280.jpg?q=85&auto=format&w=1200' },
+  { title: 'RealFi Office Hours Recap: August 2026', date: 'September 4, 2026', href: 'https://realfi.co/blog/realfi-office-hours-recap-august-2026', image: 'https://cdn.sanity.io/images/yyy4usl2/production/15bd3dda0be8260047913c871b418cf049e7ee50-8192x5461.jpg?q=85&auto=format&w=1200' },
+] as const;

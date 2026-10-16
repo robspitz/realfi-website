@@ -1,6 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowUpRight, Menu, X, ChevronLeft, ChevronRight, Wallet, Repeat, Clock, HandCoins, Landmark, TrendingUp } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
+import { useEffect, useRef, useState } from 'react';
+import { ChevronLeft, ChevronRight, Wallet, Repeat, Clock, HandCoins, Landmark, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import heroImage from '@/assets/realfi-new-hero.jpg.asset.json';
 import usdrfImage from '@/assets/realfi-new-usdrf.jpg.asset.json';
@@ -14,8 +15,9 @@ import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
-import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateCaption, seniorityLine, seniorityPopoverText, allocationRows, returnSources } from '@/lib/site-content';
+import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateCaption, seniorityLine, seniorityPopoverText, allocationRows, returnSources, newsPosts } from '@/lib/site-content';
 import { YieldDisclosure, ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
+import { APP, DOCS, Launch, MobileAppBar, OutLink, SiteFooter, SiteHeader } from '@/components/realfi-shell';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -31,24 +33,15 @@ export const Route = createFileRoute('/')({
   component: Index,
 });
 
-const APP = 'https://app.realfi.co';
-const DOCS = 'https://docs.realfi.co';
-const DISCORD = 'https://discord.gg/realfi';
 const RISK = 'Target yield is variable and not guaranteed. Capital at risk. sUSDrf absorbs losses first.';
 const range = `${yieldTarget.min}–${yieldTarget.max}%`;
-
-function OutLink({ href, children }: { href: string; children: ReactNode }) {
-  return <a href={href} target="_blank" rel="noopener noreferrer" className="text-link">{children}<ArrowUpRight size={15} /></a>;
-}
-function Launch({ className = '' }: { className?: string }) {
-  return <Button asChild variant="fintech" className={`main-button ${className}`}><a href={APP} target="_blank" rel="noopener noreferrer">Launch App <ArrowUpRight size={15} /></a></Button>;
-}
 
 // TODO: [PARTNER LIST] — confirm partners and links; brief text was cut off at section 7.
 const partners = [
   { name: 'Lace', logo: laceLogo.url, line: 'A Cardano wallet.', href: 'https://www.lace.io' },
   { name: 'Eternl', logo: eternlLogo.url, line: 'A Cardano wallet.', href: 'https://eternl.io' },
   { name: 'RealFi app', logo: logo.url, line: 'Get USDrf and choose what to do next.', href: APP },
+  { name: 'Liqwid', logo: liqwidLogo.url, line: 'A lending platform.', href: 'https://www.liqwid.finance' },
 ];
 
 // TODO: [PARTNER LIST] — logo files come from each partner's own published assets (sundae.fi logo kit, Liqwid brand kit, gerowallet.io, cardano.org, strikefinance.org, midnight.city site mark, tokenterminal.xyz header mark, bitgo.com icon) and realfi.co for Lace; confirm usage rights and order with the partners.
@@ -71,34 +64,43 @@ function PartnerStrip() {
 
 function Partners() {
   const track = useRef<HTMLDivElement>(null);
-  const scroll = (d: number) => track.current?.scrollBy({ left: d * track.current.clientWidth * 0.8, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  const [atStart, setAtStart] = useState(true);
+  const [atEnd, setAtEnd] = useState(false);
+  const sync = () => {
+    const el = track.current;
+    if (!el) return;
+    setAtStart(el.scrollLeft <= 1);
+    setAtEnd(el.scrollLeft + el.clientWidth >= el.scrollWidth - 1);
+  };
+  useEffect(() => {
+    sync();
+    const el = track.current;
+    if (!el) return;
+    const observer = new ResizeObserver(sync);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  /** One card plus the gap between cards, so the arrows move exactly one card at a time. */
+  const step = () => {
+    const el = track.current;
+    const card = el?.firstElementChild as HTMLElement | null;
+    return card ? card.getBoundingClientRect().width + 24 : (el?.clientWidth ?? 0) / 3;
+  };
+  const scroll = (d: number) => track.current?.scrollBy({ left: d * step(), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   return <section className="section" aria-labelledby="partners-title"><div className="site-width">
     <div className="rb-head-row"><h2 id="partners-title" className="rb-heading">Where to get started</h2>
-      <div className="rb-carousel-controls"><Button variant="outline" size="icon" aria-label="Previous partners" onClick={() => scroll(-1)}><ChevronLeft /></Button><Button variant="outline" size="icon" aria-label="Next partners" onClick={() => scroll(1)}><ChevronRight /></Button></div></div>
-    <div className="rb-carousel" ref={track} role="region" aria-label="Partners" tabIndex={0}>
+      <div className="rb-carousel-controls"><Button variant="outline" size="icon" aria-label="Previous partners" disabled={atStart} onClick={() => scroll(-1)}><ChevronLeft /></Button><Button variant="outline" size="icon" aria-label="Next partners" disabled={atEnd} onClick={() => scroll(1)}><ChevronRight /></Button></div></div>
+    <div className="rb-carousel" ref={track} role="region" aria-label="Partners" tabIndex={0} onScroll={sync}>
       {partners.map(p => <a className="rb-partner" href={p.href} target="_blank" rel="noopener noreferrer" key={p.name}><img src={p.logo} alt={p.name} height={32} loading="lazy" /><h3>{p.name}</h3><p>{p.line}</p></a>)}
     </div>
   </div></section>;
 }
 
 function Index() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [compareMode, setCompareMode] = useState<'rate' | 'dollar'>('rate');
-  useEffect(() => {
-    if (!menuOpen) return;
-    const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
-    document.addEventListener('keydown', close);
-    return () => document.removeEventListener('keydown', close);
-  }, [menuOpen]);
-  const nav = [['How it works', '#how-it-works'], ['FAQ', '#faq']];
   return <>
     <ScrollReveal />
-    <a className="skip-link" href="#main">Skip to content</a>
-    <header className="site-header"><div className="site-width header-inner">
-      <a href="#" aria-label="RealFi home"><img src={logo.url} alt="RealFi" className="brand-logo" width={111} height={38} /></a>
-      <nav className="desktop-nav" aria-label="Main navigation"><a href="#how-it-works">How it works</a><a href={DOCS} target="_blank" rel="noopener noreferrer">Read Docs</a><a href="#faq">FAQ</a><a href={DISCORD} target="_blank" rel="noopener noreferrer">Get Support</a></nav>
-      <div className="header-actions"><Launch className="header-launch" /><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
-    </div>{menuOpen && <nav className="mobile-menu" aria-label="Mobile navigation">{nav.map(([l, h]) => <a href={h} key={h} onClick={() => setMenuOpen(false)}>{l}</a>)}<a href={DOCS} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Docs</a></nav>}</header>
+    <SiteHeader />
 
     <main id="main">
       <section className="rb-hero" aria-labelledby="hero-title" style={{ backgroundImage: `url(${heroImage.url})` }}>
@@ -196,28 +198,16 @@ function Index() {
       <Partners />
 
       <section className="section" id="news" aria-labelledby="news-title"><div className="site-width">
-        <div className="rb-head-row"><h2 id="news-title" className="rb-heading">Latest from RealFi</h2><OutLink href="https://realfi.co/blog">View all news</OutLink></div>
+        <div className="rb-head-row"><h2 id="news-title" className="rb-heading">Latest from RealFi</h2><Link to="/news" className="text-link">View all news</Link></div>
         <div className="rb-news">
-          {[
-            { title: 'RealFi is Live on Cardano Mainnet', date: 'October 1, 2026', href: 'https://realfi.co/blog/realfi-is-live-on-cardano', image: 'https://cdn.sanity.io/images/yyy4usl2/production/15bd3dda0be8260047913c871b418cf049e7ee50-8192x5461.jpg?q=85&auto=format&w=1200' },
-            { title: 'RealFi Pioneer Season Closes Today: What This Means for You and Your R-Points', date: 'September 29, 2026', href: 'https://realfi.co/blog/realfi-pioneer-season-closes', image: 'https://cdn.sanity.io/images/yyy4usl2/production/30d3e071eac4f3e821b8f7a27843aae0dc399a95-1920x1280.jpg?q=85&auto=format&w=1200' },
-            { title: 'RealFi Office Hours Recap: August 2026', date: 'September 4, 2026', href: 'https://realfi.co/blog/realfi-office-hours-recap-august-2026', image: 'https://cdn.sanity.io/images/yyy4usl2/production/15bd3dda0be8260047913c871b418cf049e7ee50-8192x5461.jpg?q=85&auto=format&w=1200' },
-          ].map(post => <a className="rb-news-card" href={post.href} target="_blank" rel="noopener noreferrer" key={post.href}><img src={post.image} alt="" loading="lazy" /><div className="rb-news-copy"><time>{post.date}</time><h3>{post.title}</h3></div></a>)}
+          {newsPosts.map(post => <a className="rb-news-card" href={post.href} target="_blank" rel="noopener noreferrer" key={post.href}><img src={post.image} alt="" loading="lazy" /><div className="rb-news-copy"><time>{post.date}</time><h3>{post.title}</h3></div></a>)}
         </div>
       </div></section>
 
       <section className="section" id="faq" aria-labelledby="faq-title"><div className="site-width rb-faq"><h2 id="faq-title" className="rb-heading">Questions</h2><RealFiFAQ /></div></section>
     </main>
 
-    <footer className="site-footer"><div className="site-width">
-      {/* TODO: [CONFIRM WITH LEGAL] — final disclaimer and territory wording. */}
-      <div className="legal footer-links">
-        <InfoPopover label="Important information" title="Important information" trigger={<button type="button" className="text-link" id="important-information">Important information</button>}><p>USDrf and sUSDrf carry risk. Returns are variable and not guaranteed. Your capital is at risk. sUSDrf absorbs losses before USDrf. USDrf is not a bank deposit, is not covered by deposit insurance and may not maintain its target value. Nothing on this website is an offer, investment advice or a promise of future returns.</p></InfoPopover>
-        <InfoPopover label="Eligibility and restricted regions" title="Eligibility and restricted regions" trigger={<button type="button" className="text-link">Eligibility and restricted regions</button>}><p>Use of the RealFi app is subject to eligibility and territory restrictions, including the United States, European Union, United Kingdom and sanctioned jurisdictions.</p><p>Access in Hong Kong is limited to professional investors.</p>{/* TODO: [CONFIRM WITH LEGAL] — counsel must confirm the exact wording of the Hong Kong professional-investor line. */}</InfoPopover>
-      </div>
-      {/* Social links and their addresses are taken from realfi.co's own footer. */}
-      <div className="footer-bottom"><span>© {new Date().getFullYear()} RealFi</span><div className="footer-socials"><a href="https://x.com/realfi_co" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://discord.gg/realfi" target="_blank" rel="noopener noreferrer">Discord ↗</a><a href="https://t.me/RealFi_Official" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://youtube.com/@Real_Fi" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://linkedin.com/company/real-fi" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={DOCS} target="_blank" rel="noopener noreferrer">Docs ↗</a></div></div>
-    </div></footer>
-    <div className="mobile-app-bar"><span>RealFi</span><Launch /></div>
+    <SiteFooter />
+    <MobileAppBar />
   </>;
 }

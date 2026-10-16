@@ -1,4 +1,6 @@
 # RealFi website concept
+- [x] Add a "News" header link and a /news page reusing the shared header, footer and the three homepage article cards.
+- [x] Where to get started: fourth Liqwid card ("A lending platform.") added, carousel moves one card at a time with smooth scrolling and the arrows disabled at each end; verified desktop and phone.
 - [x] Comparison section only: named stablecoin rows replaced by one generic "Competitor yield / returns (average)" at 5.2%, "USDC / USDT (holding only)" renamed "Stablecoins, holding only" (0%), one Sample data pill at the heading, single merged legal line, updated (i) wording; verified both toggle modes, no competitor names, 27 tests.
 - [x] Remove duplicated return cards, move seniority disclosure into allocation card, add asset descriptions, and consolidate comparison/live sample labels and legal lines without changing the hero or figures; verified desktop/mobile, popovers, dollar toggle, no overflow, and all 27 tests.
 - [x] Apply supplied seniority copy, compact hero, shared 1440px container, exact rate-marker position, aligned live numbers with one timestamp, and remove only the three feature image cards; verified page and 26 tests.
