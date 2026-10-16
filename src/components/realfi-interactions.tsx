@@ -11,13 +11,11 @@ export function InfoPopover({ label, title, children, trigger }: { label: string
   const [open, setOpen] = useState(false);
   const timer = useRef<number | undefined>(undefined);
   const changeOpen = (next: boolean) => {
-    console.log('[dbg] changeOpen', label, next);
     window.clearTimeout(timer.current);
     setOpen(next);
   };
-  useEffect(() => { console.log('[dbg] mount', label); return () => { console.log('[dbg] unmount', label); window.clearTimeout(timer.current); }; }, []);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
   const hover = (next: boolean) => (e: React.PointerEvent) => {
-    console.log('[dbg] hover', label, next, e.pointerType);
     if (e.pointerType !== 'mouse') return;
     window.clearTimeout(timer.current);
     timer.current = window.setTimeout(() => setOpen(next), next ? 120 : 220);
