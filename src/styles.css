@@ -336,7 +336,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .rb-returns .rb-risk.left { margin-top:16px; }
 
 /* ===== See where it goes ===== */
-.rb-alloc { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:64px; align-items:center; }
+.rb-alloc { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:64px; align-items:center; margin-top:48px; }
 .rb-alloc-sub { color:var(--muted-foreground); font-size:16px; line-height:1.6; margin:0; max-width:420px; }
 .rb-alloc-card { border:1px solid var(--border); border-radius:8px; background:var(--card); padding:24px; box-shadow:var(--shadow-card); }
 .rb-alloc-head { display:flex; justify-content:flex-end; }
