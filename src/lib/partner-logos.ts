@@ -5,7 +5,7 @@ import sundae from '@/assets/sundaeswap-logo.png.asset.json';
 import strike from '@/assets/strike-finance-logo.svg.asset.json';
 import terminal from '@/assets/tokenterminal-logo.svg.asset.json';
 import midnight from '@/assets/midnight-city-logo.svg.asset.json';
-import bitgo from '@/assets/bitgo-logo.svg.asset.json';
+import bitgo from '@/assets/bitgo-logo-lockup.svg.asset.json';
 import cardano from '@/assets/cardano-logo.svg.asset.json';
 
 export const partnerGroups = [
