@@ -5,7 +5,7 @@ const logos = partnerGroups.flatMap(group => group.logos);
 
 describe('Ecosystem page partner links', () => {
   it('gives every partner logo a partner website to open', () => {
-    expect(logos).toHaveLength(7);
+    expect(logos).toHaveLength(9);
     for (const logo of logos) {
       expect(logo.href, `${logo.name} needs a link`).toMatch(/^https:\/\/[^\s]+$/);
     }

@@ -1,4 +1,5 @@
 # RealFi website concept
+- [x] Ecosystem page: BitGo and Cardano added to "Ecosystem and data" (BitGo shown as a shield-and-wordmark lockup because only its icon was supplied), both cards linking out to bitgo.com and cardano.org; verified desktop and phone, 43 tests.
 - [x] Risk, in the open: second row relabelled "Takes losses after sUSDrf" and each row given its own (i) disclosure just before its label; wording kept in shared claim config and tested; verified desktop click and phone tap, both popovers open with the exact wording and close on Escape, layout unchanged, 41 tests.
 - [x] Move partner actions 24px below the evenly spaced logo row; tighten returns disclosures to 16px/12px gaps and standardise non-hero risk text and icons without changing copy or hero; verified at 1280/623/375px, aligned icons, working disclosure, no overflow and 29 tests passing.
 - [x] Add Partners between How it works and News in the shared desktop/mobile navigation, with brighter current-page links; verified all three pages, one-line desktop navigation at 901/1024/1280/1440px, mobile navigation and all 36 tests; Launch App stays far right.
