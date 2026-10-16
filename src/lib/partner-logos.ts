@@ -7,7 +7,7 @@ import terminal from '@/assets/tokenterminal-logo.svg.asset.json';
 import midnight from '@/assets/midnight-city-logo.svg.asset.json';
 
 export const partnerGroups = [
-  { heading: 'Supported wallets', logos: [{ name: 'Lace', url: lace.url }, { name: 'Eternl', url: eternl.url }] },
-  { heading: 'Lending and trading', logos: [{ name: 'Liqwid', url: liqwid.url }, { name: 'Sundae Labs', url: sundae.url }, { name: 'Strike Finance', url: strike.url }] },
-  { heading: 'Ecosystem and data', logos: [{ name: 'Token Terminal', url: terminal.url }, { name: 'Midnight City', url: midnight.url }] },
+  { heading: 'Supported wallets', logos: [{ name: 'Lace', url: lace.url, href: 'https://www.lace.io' }, { name: 'Eternl', url: eternl.url, href: 'https://eternl.io' }] },
+  { heading: 'Lending and trading', logos: [{ name: 'Liqwid', url: liqwid.url, href: 'https://app.liqwid.finance/realfi' }, { name: 'Sundae Labs', url: sundae.url, href: 'https://sundae.fi' }, { name: 'Strike Finance', url: strike.url, href: 'https://www.strikefinance.org' }] },
+  { heading: 'Ecosystem and data', logos: [{ name: 'Token Terminal', url: terminal.url, href: 'https://tokenterminal.com/explorer/projects/realfi' }, { name: 'Midnight City', url: midnight.url, href: 'https://midnight.city' }] },
 ];
