@@ -64,6 +64,12 @@ export function canShowSection(section: { visible: boolean; evidenceUrl: string 
 
 export const lossOrder = ['Borrower protections & collateral', 'Stability fund', 'sUSDrf', 'USDrf'];
 
+// ===== Risk, in the open: one disclosure per loss row =====
+export const lossLayers = [
+  { token: 'sUSDrf', label: 'Takes losses first', disclosure: 'If the loans lose money, sUSDrf is reduced first. This is why sUSDrf has a target return, which is variable and not guaranteed.' },
+  { token: 'USDrf', label: 'Takes losses after sUSDrf', disclosure: 'USDrf is only affected if losses are larger than the funds in sUSDrf. It is designed to track $1 but is not guaranteed to hold that value, and it is not a bank deposit.' },
+] as const;
+
 /** Words that must not appear in visitor-facing copy. "Cardano" is the one permitted network name (added 14 Oct 2026); Ethereum/EVM/multichain stay banned. "unstake" was unbanned 16 Oct 2026 when the copy moved to unstaking wording. */
 export const bannedCopyTerms = ['ADA', 'USDCx', 'Ethereum', 'EVM', 'multichain', 'first-loss', 'protocol take'];
 

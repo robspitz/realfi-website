@@ -15,7 +15,7 @@ import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
-import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateCaption, seniorityLine, returnsDisclosureText, allocationRows, returnSources, newsPosts } from '@/lib/site-content';
+import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateCaption, seniorityLine, returnsDisclosureText, allocationRows, returnSources, newsPosts, lossLayers } from '@/lib/site-content';
 import { ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
 import { APP, DOCS, Launch, MobileAppBar, OutLink, SiteFooter, SiteHeader } from '@/components/realfi-shell';
 
@@ -192,8 +192,10 @@ function Index() {
       <section className="section" id="safety" aria-labelledby="safety-title"><div className="site-width rb-safety">
         <h2 id="safety-title" className="rb-heading">Risk, in the open. <InfoPopover label="What takes losses first means" title="What “takes losses first” means"><p>If loans are not repaid and the borrower protections and stability fund are used up, sUSDrf holders bear the loss before USDrf holders. That is why sUSDrf targets a higher return.</p><p>USDrf takes losses only after sUSDrf is used up.</p></InfoPopover></h2>
         <figure className="rb-layers" aria-label="Who takes losses first">
-          <div className="rb-layer first"><span>1</span><strong>sUSDrf</strong><em>Takes losses first</em></div>
-          <div className="rb-layer"><span>2</span><strong>USDrf</strong><em>Takes losses next</em></div>
+          {lossLayers.map((layer, index) => <div className={`rb-layer${index === 0 ? ' first' : ''}`} key={layer.token}>
+            <span>{index + 1}</span><strong>{layer.token}</strong>
+            <div className="rb-layer-tail"><InfoPopover label={`About ${layer.token}`} title={`About ${layer.token}`}><p>{layer.disclosure}</p></InfoPopover><em>{layer.label}</em></div>
+          </div>)}
         </figure>
         {/* TODO: [RISK DOCS URL] */}
         <OutLink href={DOCS}>Read the full risk documentation</OutLink>
