@@ -37,8 +37,9 @@ const RISK = 'Target yield is variable and not guaranteed. Capital at risk. sUSD
 const range = `${yieldTarget.min}–${yieldTarget.max}%`;
 
 // TODO: [PARTNER LIST] — confirm partners and links; brief text was cut off at section 7.
-const partners = [
-  { name: 'Lace', logo: laceLogo.url, line: 'Connect Lace to the RealFi app to get USDrf and stake into sUSDrf.', href: 'https://www.lace.io' },
+type PartnerCard = { name: string; logo: string; line: string; href: string; pill?: string };
+const partners: PartnerCard[] = [
+  { name: 'Lace', logo: laceLogo.url, line: 'Get USDrf and stake into sUSDrf, all inside your Lace wallet.', href: 'https://www.lace.io', pill: 'In-wallet' },
   { name: 'Eternl', logo: eternlLogo.url, line: 'Connect Eternl to the RealFi app to get USDrf and stake into sUSDrf.', href: 'https://eternl.io' },
   { name: 'RealFi app', logo: logo.url, line: 'Get USDrf, hold it, or opt in to sUSDrf for a target return.', href: APP },
   { name: 'Liqwid', logo: liqwidLogo.url, line: 'Lend or borrow with USDrf on Liqwid.', href: 'https://www.liqwid.finance' },
@@ -92,7 +93,7 @@ function Partners() {
     <div className="rb-head-row"><h2 id="partners-title" className="rb-heading">Where to get started</h2>
       <div className="rb-carousel-controls"><Button variant="outline" size="icon" aria-label="Previous partners" disabled={atStart} onClick={() => scroll(-1)}><ChevronLeft /></Button><Button variant="outline" size="icon" aria-label="Next partners" disabled={atEnd} onClick={() => scroll(1)}><ChevronRight /></Button></div></div>
     <div className="rb-carousel" ref={track} role="region" aria-label="Partners" tabIndex={0} onScroll={sync}>
-      {partners.map(p => <a className="rb-partner" href={p.href} target="_blank" rel="noopener noreferrer" key={p.name}><img src={p.logo} alt={p.name} height={32} loading="lazy" /><h3>{p.name}</h3><p>{p.line}</p></a>)}
+      {partners.map(p => <a className="rb-partner" href={p.href} target="_blank" rel="noopener noreferrer" key={p.name}>{p.pill && <span className="sample-tag rb-partner-pill">{p.pill}</span>}<img src={p.logo} alt={p.name} height={32} loading="lazy" /><h3>{p.name}</h3><p>{p.line}</p></a>)}
     </div>
   </div></section>;
 }
