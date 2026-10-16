@@ -38,9 +38,6 @@ export const allocationRows = [
 ] as const;
 export const allocationFootnote = 'More asset types can be added over time.';
 
-/** Id of the footer "Eligibility and restricted regions" disclosure, shared with the note under "Where to get started". */
-export const eligibilityAnchorId = 'eligibility-and-restricted-regions';
-
 export const withdrawCooldownDays = 7;
 export function illustrativeAnnualReturn(principal: number, rate: number) { return principal * rate / 100; }
 // TODO: [LIVE RATE URL] — only display the See live rate link when supplied.
