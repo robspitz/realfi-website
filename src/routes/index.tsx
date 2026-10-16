@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Link } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Wallet, Repeat, Clock, HandCoins, Landmark, TrendingUp } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Wallet, Repeat, Clock, HandCoins, Landmark, TrendingUp, Shield } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import heroImage from '@/assets/realfi-new-hero.jpg.asset.json';
 import usdrfImage from '@/assets/realfi-new-usdrf.jpg.asset.json';
@@ -159,9 +159,7 @@ function Index() {
           <div className="rb-returns-grid">
             {returnSources.map((source, index) => { const Icon = [HandCoins, Landmark, TrendingUp][index] ?? HandCoins; return <div className="rb-return-card" key={source.name}><Icon className="rb-return-icon" aria-hidden /><h4>{source.name}</h4><p>{source.line}</p></div>; })}
           </div>
-        </div>
-        <div className="rb-returns-disclosures">
-          <p className="rb-risk left"><span>{seniorityLine}</span><InfoPopover label="About equity buffers" title="About equity buffers"><p>{seniorityPopoverText}</p></InfoPopover></p>
+          <p className="rb-returns-seniority"><Shield className="rb-seniority-icon" aria-hidden /><span className="rb-seniority-text">{seniorityLine}<InfoPopover label="About equity buffers" title="About equity buffers"><p>{seniorityPopoverText}</p></InfoPopover></span></p>
           <p className="rb-risk left"><span>Target return is variable and not guaranteed. Capital at risk. sUSDrf absorbs losses first.</span><YieldDisclosure /></p>
         </div>
       </div></section>
