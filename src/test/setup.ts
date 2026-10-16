@@ -27,7 +27,7 @@ if (!("ResizeObserver" in globalThis)) {
     unobserve() {}
     disconnect() {}
   }
-  (globalThis as Record<string, unknown>).ResizeObserver = ResizeObserverStub;
+  (globalThis as Record<string, unknown>)["ResizeObserver"] = ResizeObserverStub;
 }
 
 if (!Element.prototype.scrollIntoView) {
