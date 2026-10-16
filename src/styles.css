@@ -294,7 +294,8 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .rb-safety .rb-heading { align-self:end; }.rb-safety>.text-link { align-self:start; margin-top:0; }
 .rb-layers { gap:12px; }.rb-layer { padding:20px 24px; }
 .logo-strip-inner { height:96px; padding:0; display:flex; align-items:center; }.logo-strip-row { width:100%; }
-.rb-partner { height:220px; padding:28px; display:flex; flex-direction:column; justify-content:flex-end; }.rb-partner img { margin-bottom:auto; }.rb-partner h3 { margin:0 0 8px; }
+.rb-partner { height:220px; padding:28px; display:flex; flex-direction:column; justify-content:flex-end; position:relative; }.rb-partner img { margin-bottom:auto; }.rb-partner h3 { margin:0 0 8px; }
+.rb-partner-pill { position:absolute; top:20px; right:20px; }
 .faq-trigger { min-height:64px; font-size:18px; line-height:1.4; }
 .rb-faq { gap:64px; }
 @media(max-width:900px) { .rb-features { grid-template-columns:1fr; }.rb-layers { margin-bottom:16px; } }
