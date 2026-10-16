@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { comparisonBenchmarks, comparisonAxisMax, comparisonAxisTicks, currentSampleRate, currentRateMethod, heroRateCaption, comparisonWidth, formatAnnualDollars, returnSources, seniorityLine, seniorityPopoverText, allocationRows, allocationFootnote } from './site-content';
+import { comparisonBenchmarks, comparisonAxisMax, comparisonAxisTicks, currentSampleRate, currentRateMethod, heroRateCaption, comparisonWidth, formatAnnualDollars, returnSources, seniorityLine, returnsDisclosureText, allocationRows, allocationFootnote } from './site-content';
 import { canShowSection, gatedSections, lossOrder, yieldTarget, withdrawCooldownDays, illustrativeAnnualReturn, liveRateUrl, faqs, bannedCopyTerms, yieldSentence, riskLine, newsPosts } from './site-content';
 
 describe('RealFi claim rules', () => {
@@ -109,7 +109,7 @@ describe('RealFi claim rules', () => {
 
 describe('returns and allocation content', () => {
   it('keeps every figure out of the "Where returns come from" copy', () => {
-    const copy = [...returnSources.map(s => `${s.name} ${s.line}`), seniorityLine, seniorityPopoverText].join(' ');
+    const copy = [...returnSources.map(s => `${s.name} ${s.line}`), seniorityLine, returnsDisclosureText].join(' ');
     expect(copy).not.toMatch(/\d/);
   });
   it('shows the three sample allocation rows in order, summing to 100', () => {
@@ -121,7 +121,7 @@ describe('returns and allocation content', () => {
     expect(allocationRows.reduce((sum, r) => sum + r.share, 0)).toBe(100);
   });
   it('keeps banned chain words out of the new returns and allocation copy', () => {
-    const copy = [...returnSources.map(s => `${s.name} ${s.line}`), seniorityLine, seniorityPopoverText, allocationFootnote, ...allocationRows.map(r => r.name)].join(' ');
+    const copy = [...returnSources.map(s => `${s.name} ${s.line}`), seniorityLine, returnsDisclosureText, allocationFootnote, ...allocationRows.map(r => r.name)].join(' ');
     for (const term of bannedCopyTerms) expect(copy).not.toMatch(new RegExp(`\\b${term}\\b`, 'i'));
   });
 });
