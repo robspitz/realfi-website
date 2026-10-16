@@ -44,7 +44,7 @@ export function SiteHeader() {
       <Link to="/" aria-label="RealFi home"><img src={logo.url} alt="RealFi" className="brand-logo" width={111} height={38} /></Link>
       <nav className="desktop-nav" aria-label="Main navigation">
         <HomeAnchor hash="how-it-works">How it works</HomeAnchor>
-        <Link to="/partners" activeProps={{ className: 'is-active' }}>Partners</Link>
+        <Link to="/partners" activeProps={{ className: 'is-active' }}>Ecosystem</Link>
         <Link to="/news" activeProps={{ className: 'is-active' }}>News</Link>
         <a href={DOCS} target="_blank" rel="noopener noreferrer">Read Docs</a>
         <HomeAnchor hash="faq">FAQ</HomeAnchor>
@@ -53,7 +53,7 @@ export function SiteHeader() {
       <div className="header-actions"><Launch className="header-launch" /><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
     </div>{menuOpen && <nav className="mobile-menu" aria-label="Mobile navigation">
       <HomeAnchor hash="how-it-works">How it works</HomeAnchor>
-      <Link to="/partners" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>Partners</Link>
+      <Link to="/partners" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>Ecosystem</Link>
       <Link to="/news" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>News</Link>
       <a href={DOCS} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Read Docs</a>
       <HomeAnchor hash="faq">FAQ</HomeAnchor>
