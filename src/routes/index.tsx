@@ -160,8 +160,10 @@ function Index() {
             {returnSources.map((source, index) => { const Icon = [HandCoins, Landmark, TrendingUp][index] ?? HandCoins; return <div className="rb-return-card" key={source.name}><Icon className="rb-return-icon" aria-hidden /><h4>{source.name}</h4><p>{source.line}</p></div>; })}
           </div>
         </div>
-        <p className="rb-risk left">{seniorityLine} <InfoPopover label="About equity buffers" title="About equity buffers"><p>{seniorityPopoverText}</p></InfoPopover></p>
-        <p className="rb-risk left">Target return is variable and not guaranteed. Capital at risk. sUSDrf absorbs losses first. <YieldDisclosure /></p>
+        <div className="rb-returns-disclosures">
+          <p className="rb-risk left"><span>{seniorityLine}</span><InfoPopover label="About equity buffers" title="About equity buffers"><p>{seniorityPopoverText}</p></InfoPopover></p>
+          <p className="rb-risk left"><span>Target return is variable and not guaranteed. Capital at risk. sUSDrf absorbs losses first.</span><YieldDisclosure /></p>
+        </div>
       </div></section>
 
       <PartnerStrip />
