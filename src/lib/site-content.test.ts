@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { comparisonBenchmarks, comparisonAxisMax, comparisonAxisTicks, currentSampleRate, currentRateMethod, heroRateCaption, comparisonWidth, formatAnnualDollars, returnSources, seniorityLine, returnsDisclosureText, allocationRows, allocationFootnote } from './site-content';
-import { canShowSection, gatedSections, lossOrder, yieldTarget, withdrawCooldownDays, illustrativeAnnualReturn, liveRateUrl, faqs, bannedCopyTerms, yieldSentence, riskLine, newsPosts } from './site-content';
+import { canShowSection, gatedSections, lossOrder, lossLayers, yieldTarget, withdrawCooldownDays, illustrativeAnnualReturn, liveRateUrl, faqs, bannedCopyTerms, yieldSentence, riskLine, newsPosts } from './site-content';
 
 describe('RealFi claim rules', () => {
   const benchmark = (label: string) => {
@@ -142,5 +142,20 @@ describe('news articles', () => {
   it('keeps banned chain words out of the news titles', () => {
     const copy = newsPosts.map(p => `${p.title} ${p.date}`).join(' ');
     for (const term of bannedCopyTerms) expect(copy).not.toMatch(new RegExp(`\\b${term}\\b`, 'i'));
+  });
+});
+
+describe('risk rows', () => {
+  it('labels the second row after sUSDrf, never "next"', () => {
+    expect(lossLayers.map(l => [l.token, l.label])).toEqual([
+      ['sUSDrf', 'Takes losses first'],
+      ['USDrf', 'Takes losses after sUSDrf'],
+    ]);
+    for (const layer of lossLayers) expect(`${layer.label} ${layer.disclosure}`).not.toMatch(/takes losses next/i);
+  });
+  it('gives each row its own disclosure wording', () => {
+    expect(lossLayers[0].disclosure).toBe('If the loans lose money, sUSDrf is reduced first. This is why sUSDrf has a target return, which is variable and not guaranteed.');
+    expect(lossLayers[1].disclosure).toBe('USDrf is only affected if losses are larger than the funds in sUSDrf. It is designed to track $1 but is not guaranteed to hold that value, and it is not a bank deposit.');
+    for (const layer of lossLayers) for (const term of bannedCopyTerms) expect(layer.disclosure).not.toMatch(new RegExp(`\\b${term}\\b`, 'i'));
   });
 });
