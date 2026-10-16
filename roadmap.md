@@ -1,4 +1,5 @@
 # RealFi website concept
+- [ ] Move partner actions below the evenly spaced logo row; tighten returns disclosures to 16px/12px gaps and standardise non-hero risk text and icons without changing copy or hero.
 - [x] Add Partners between How it works and News in the shared desktop/mobile navigation, with brighter current-page links; verified all three pages, one-line desktop navigation at 901/1024/1280/1440px, mobile navigation and all 36 tests; Launch App stays far right.
 - [x] Link only the homepage partner strip to /partners and its Become a partner block; show the seven supplied partners in three groups and store validated enquiries with a thank-you state; verified desktop/phone, all 36 tests, successful stored submission and removal of that test row. Owner email is not enabled: no verified sender domain configured.
 - [x] Where to get started: the four card descriptions rewritten (Lace and Eternl connect-and-stake wording, RealFi app hold-or-opt-in, Liqwid lend-or-borrow); the small eligibility line tried under the cards was removed again on request, so logos, card layout and every other section are untouched.
