@@ -84,7 +84,7 @@ export const faqs = [
   ['Is RealFi a bank?', 'No. It is not a bank, USDrf is not a deposit, and there is no deposit insurance.'],
   ['Where do returns come from?', `The ${yieldTarget.min}–${yieldTarget.max}% target for sUSDrf comes from real-world lending. It is a target after fees, variable, and not guaranteed.`],
   ['USDrf vs sUSDrf?', 'USDrf is the liquid stable token designed to track $1. sUSDrf is the staked token that targets returns and absorbs losses first.'],
-  ['How do I withdraw?', `Withdrawals from sUSDrf have a ${withdrawCooldownDays}-day cooldown.`],
+  ['How do I withdraw or unstake?', `Withdrawals from sUSDrf have a ${withdrawCooldownDays}-day cooldown.`],
   ['What could go wrong?', 'Borrower defaults, smart-contract risk, market and liquidity risk. There is also blockchain network risk. sUSDrf absorbs losses first, USDrf may not hold its target value, and capital is at risk.'],
   ['Where is it available?', 'Not available to persons in the US, EU, UK or sanctioned countries. USDrf and sUSDrf are available on Cardano.'],
 ];

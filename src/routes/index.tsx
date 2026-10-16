@@ -118,7 +118,7 @@ function Index() {
           <dl className="rb-stats">
             <div><dt>USDrf</dt><dd>Designed to track $1</dd></div>
 
-            <div><dt>Withdrawal</dt><dd>{withdrawCooldownDays}-day wait on sUSDrf</dd></div>
+            <div><dt>Unstaking</dt><dd>{withdrawCooldownDays}-day wait on sUSDrf</dd></div>
           </dl>
         </div>
       </section>
@@ -132,8 +132,8 @@ function Index() {
         <h2 id="how-title" className="rb-heading">How it works</h2>
         <ol className="rb-steps">
           <li className="rb-step"><Wallet className="rb-step-icon" aria-hidden /><span className="rb-step-num" aria-hidden>01</span><h3>Get USDrf</h3><p>Connect a supported wallet and get USDrf, designed to track $1.</p></li>
-          <li className="rb-step"><Repeat className="rb-step-icon" aria-hidden /><span className="rb-step-num" aria-hidden>02</span><h3>Choose</h3><p>Hold USDrf, or opt in to sUSDrf for a target return.</p></li>
-          <li className="rb-step"><Clock className="rb-step-icon" aria-hidden /><span className="rb-step-num" aria-hidden>03</span><h3>Withdraw</h3><p>sUSDrf has a 7-day wait to withdraw.</p></li>
+          <li className="rb-step"><Repeat className="rb-step-icon" aria-hidden /><span className="rb-step-num" aria-hidden>02</span><h3>Choose</h3><p>Hold USDrf, or opt in and stake into sUSDrf for a target return.</p></li>
+          <li className="rb-step"><Clock className="rb-step-icon" aria-hidden /><span className="rb-step-num" aria-hidden>03</span><h3>Unstake</h3><p>Unstaking sUSDrf has a 7-day wait.</p></li>
         </ol>
         <p className="rb-risk left">Target return is variable and not guaranteed. Capital at risk. sUSDrf absorbs losses first. <YieldDisclosure /></p>
       </div></section>

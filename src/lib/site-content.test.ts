@@ -99,7 +99,7 @@ describe('RealFi claim rules', () => {
       'Is RealFi a bank?',
       'Where do returns come from?',
       'USDrf vs sUSDrf?',
-      'How do I withdraw?',
+      'How do I withdraw or unstake?',
       'What could go wrong?',
       'Where is it available?',
     ]);
