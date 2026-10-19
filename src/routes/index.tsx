@@ -15,7 +15,7 @@ import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
-import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateDisclosure, seniorityLine, returnsDisclosureText, allocationRows, returnSources, newsPosts, lossLayers, susdrfTargetNote } from '@/lib/site-content';
+import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateDisclosure, seniorityLine, returnsDisclosureText, allocationRows, returnSources, newsPosts, lossLayers, susdrfTargetNote, susdrfLossPopover } from '@/lib/site-content';
 import { ScrollReveal, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
 import { APP, DOCS, Launch, MobileAppBar, OutLink, SiteFooter, SiteHeader } from '@/components/realfi-shell';
 
@@ -123,7 +123,7 @@ function Index() {
 
       <section className="section" aria-label="The two tokens"><div className="site-width rb-tokens">
         <Link to="/usdrf" className="rb-token rb-token-link" aria-label="USDrf — stable money to hold"><ArrowUpRight className="rb-card-arrow" aria-hidden /><img src={usdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>USDrf</h2><p>Stable money to hold. Designed to track $1.</p></div></Link>
-        <Link to="/susdrf" className="rb-token rb-token-link" aria-label="sUSDrf — opt in for a target return"><ArrowUpRight className="rb-card-arrow" aria-hidden /><img src={susdrfImage.url} alt="" loading="lazy" width={2270} height={1288} /><div><h2>sUSDrf</h2><p>Opt in for a target return. Takes losses first. {withdrawCooldownDays}-day wait to unstake.</p></div></Link>
+        <Link to="/susdrf" className="rb-token rb-token-link" aria-label="sUSDrf — opt in for a target return"><ArrowUpRight className="rb-card-arrow" aria-hidden /><img src={susdrfImage.url} alt="" loading="lazy" width={2270} height={1288} /><div><h2>sUSDrf</h2><p>Opt in for a target return of {yieldTarget.min}–{yieldTarget.max}% after fees. Takes losses first. {withdrawCooldownDays}-day wait to unstake.<span onClickCapture={e => { e.preventDefault(); e.stopPropagation(); }}><InfoPopover label={susdrfLossPopover.label} title={susdrfLossPopover.title}>{susdrfLossPopover.paragraphs.map(p => <p key={p}>{p}</p>)}</InfoPopover></span></p></div></Link>
       </div></section>
 
       <section className="section" id="how-it-works" aria-labelledby="how-title"><div className="site-width">
