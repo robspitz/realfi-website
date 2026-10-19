@@ -5,7 +5,7 @@ import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Wallet, Repeat, Cl
 import { Button } from '@/components/ui/button';
 import heroImage from '@/assets/realfi-new-hero.jpg.asset.json';
 import usdrfImage from '@/assets/realfi-new-usdrf.jpg.asset.json';
-import susdrfImage from '@/assets/realfi-new-susdrf.jpg.asset.json';
+import susdrfImage from '@/assets/realfi-new-susdrf-wide.jpg.asset.json';
 import laceLogo from '@/assets/lace-logo.svg.asset.json';
 import eternlLogo from '@/assets/eternl-logo.png.asset.json';
 import sundaeLogo from '@/assets/sundaeswap-logo.png.asset.json';
@@ -124,7 +124,7 @@ function Index() {
 
       <section className="section" aria-label="The two tokens"><div className="site-width rb-tokens">
         <Link to="/usdrf" className="rb-token rb-token-link" aria-label="USDrf — stable money to hold"><ArrowUpRight className="rb-card-arrow" aria-hidden /><img src={usdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>USDrf</h2><p>Stable money to hold. Designed to track $1.</p></div></Link>
-        <Link to="/susdrf" className="rb-token rb-token-link" aria-label="sUSDrf — opt in for a target return"><ArrowUpRight className="rb-card-arrow" aria-hidden /><img src={susdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>sUSDrf</h2><p>Opt in for a target return. Takes losses first. {withdrawCooldownDays}-day wait to unstake.</p></div></Link>
+        <Link to="/susdrf" className="rb-token rb-token-link" aria-label="sUSDrf — opt in for a target return"><ArrowUpRight className="rb-card-arrow" aria-hidden /><img src={susdrfImage.url} alt="" loading="lazy" width={2270} height={1288} /><div><h2>sUSDrf</h2><p>Opt in for a target return. Takes losses first. {withdrawCooldownDays}-day wait to unstake.</p></div></Link>
       </div></section>
 
       <section className="section" id="how-it-works" aria-labelledby="how-title"><div className="site-width">

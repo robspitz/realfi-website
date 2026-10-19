@@ -77,6 +77,10 @@ body { margin:0; background:var(--background); color:var(--foreground); font-fam
 a { color:inherit; text-decoration:none; } button { font-family:inherit; }
 a,button { -webkit-tap-highlight-color:transparent; }
 a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-offset:5px; }
+/* Header focus: a ring only for keyboard focus — 1px mint, 2px offset, rounded to each element. */
+.desktop-nav a,.desktop-nav .nav-trigger,.mobile-menu a,.mobile-menu .mobile-group-trigger { border-radius:6px; }
+.skip-link:focus-visible,.site-header :is(a,button):focus-visible,.resources-menu a:focus-visible,.main-button:focus-visible { outline:1px solid var(--primary); outline-offset:2px; }
+html[data-pointer] .site-header :is(a,button):focus-visible,html[data-pointer] .resources-menu a:focus-visible,html[data-pointer] .main-button:focus-visible { outline:none; }
 ::selection { background:var(--primary); color:var(--primary-foreground); }
 .site-width { width:100%; max-width:1440px; margin:0 auto; padding-inline:20px; }
 @media(min-width:768px) { .site-width { padding-inline:48px; } }
@@ -139,8 +143,8 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .rb-token,.rb-feature,.rb-partner { border:1px solid var(--border); border-radius:8px; background:var(--card); overflow:hidden; box-shadow:var(--shadow-card); transition:transform .3s,border-color .3s; }
 .rb-token:hover,.rb-feature:hover { transform:translateY(-4px); border-color:color-mix(in oklch,var(--foreground) 40%,transparent); }
 .rb-feature>img { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; object-position:center; }
-.rb-token img { display:block; width:100%; height:220px; object-fit:cover; object-position:center 48%; }
-.rb-tokens a[href="/susdrf"] img { object-position:center 44%; }
+.rb-token img { display:block; width:100%; height:280px; object-fit:cover; object-position:center 53%; }
+.rb-tokens a[href="/susdrf"] img { object-position:center 34%; }
 .rb-token>div { padding:20px; border-top:1px solid var(--border); }
 .rb-token h2 { font-size:28px; line-height:1.25; margin:0 0 12px; }
 .rb-token p { color:var(--muted-foreground); font-size:16px; line-height:1.75; margin:0; }
