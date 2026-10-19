@@ -5,8 +5,8 @@ export const comparisonAxisTicks = [0, 4, 8, 12, 16, 20] as const;
 export const currentSampleRate = 12.1;
 /** Definition shared by the hero's current-rate popover and the live-data box. */
 export const currentRateMethod = 'How this is calculated: method to be confirmed. This is a historical figure and future results may differ. RealFi does not guarantee any specific level of returns.';
-/** Caption under the hero's current-rate figure; derives from the shared target range. */
-export const heroRateCaption = `Target ${yieldTarget.min}–${yieldTarget.max}% after fees. Variable, not guaranteed. Capital at risk. sUSDrf absorbs losses first.`;
+/** Popover text for the hero's current-rate (i); the hero shows no other disclosure line. */
+export const heroRateDisclosure = 'This is a historical figure and future results may differ. RealFi does not guarantee any specific level of returns. Variable, not guaranteed. Capital at risk. sUSDrf takes losses first.';
 
 // TODO: [COMPETITOR AVERAGE] — the competitor row must become an average of published rates
 //   for a defined set of yield-bearing stablecoins, with the date and method shown. No named
@@ -18,6 +18,15 @@ export const comparisonBenchmarks = [
   { label: 'Bank savings (USD, average)', rate: 0.38, sourceDate: '2026-08-17', sample: true, note: 'FDIC national average rate for savings deposits as of 17 Aug 2026.' },
 ] as const;
 export const susdrfTargetNote = 'Target return, not a promise. The current rate is a historical figure and future results may differ. RealFi does not guarantee any specific level of returns.';
+/** Popover on the sUSDrf card in the two-token section: what "takes losses first" means there. */
+export const susdrfLossPopover = {
+  label: 'What takes losses first means for sUSDrf',
+  title: 'What “takes losses first” means',
+  paragraphs: [
+    'If loans are not repaid and the borrower protections and stability fund are used up, sUSDrf holders bear the loss before USDrf holders. sUSDrf holders opt in to this extra risk for a target return, which is variable and not guaranteed.',
+    'USDrf takes losses only after sUSDrf is used up.',
+  ],
+} as const;
 export function comparisonWidth(rate: number) { return rate / comparisonAxisMax * 100; }
 /** Dollar view for the comparison toggle: $10,000 at the annual rate, no compounding. */
 export function formatAnnualDollars(rate: number) { return `$${Math.round(illustrativeAnnualReturn(10000, rate)).toLocaleString('en-US')}`; }
