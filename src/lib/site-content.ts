@@ -46,7 +46,8 @@ export const returnSources = [
   { name: 'Government bills', line: 'Short-term government debt.' },
   { name: 'Floating-rate bonds', line: 'Bonds whose interest moves with market rates.' },
 ] as const;
-export const seniorityLine = "Our loans are senior. The borrower's own equity sits beneath them as a buffer.";
+/** The one small line under the "See where it goes" table. Its (i) opens returnsDisclosureText. */
+export const returnsFootnote = "Our loans are senior, with the borrower's own equity beneath them as a buffer. Target return is variable and not guaranteed. Capital at risk. sUSDrf absorbs losses first.";
 export const returnsDisclosureText = "Our loans are senior; the borrower's own equity sits beneath them as a buffer. Equity buffers reduce the risk of loss on a loan but do not remove it. Returns are variable and not guaranteed. Capital is at risk.";
 
 // ===== See where it goes: sample allocation (concept data, not connected) =====

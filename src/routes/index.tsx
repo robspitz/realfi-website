@@ -15,7 +15,7 @@ import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
-import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateDisclosure, seniorityLine, returnsDisclosureText, allocationRows, newsPosts, susdrfTargetNote, susdrfLossPopover, comparisonFootnote, comparisonFootnoteDisclosure } from '@/lib/site-content';
+import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateDisclosure, returnsFootnote, returnsDisclosureText, allocationRows, newsPosts, susdrfTargetNote, susdrfLossPopover, comparisonFootnote, comparisonFootnoteDisclosure } from '@/lib/site-content';
 import { ScrollReveal, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
 import { APP, DOCS, Launch, MobileAppBar, SiteFooter, SiteHeader } from '@/components/realfi-shell';
 
@@ -151,10 +151,7 @@ function Index() {
           </div>
         </div>
         </div>
-        <div className="rb-returns-notes">
-          <p className="rb-returns-note">{seniorityLine}</p>
-          <p className="rb-returns-note">Target return is variable and not guaranteed. Capital at risk. sUSDrf absorbs losses first.<InfoPopover label="About these returns" title="About these returns"><p>{returnsDisclosureText}</p></InfoPopover></p>
-        </div>
+        <p className="rb-risk left">{returnsFootnote}<InfoPopover label="About these returns" title="About these returns"><p>{returnsDisclosureText}</p></InfoPopover></p>
       </div></section>
 
       <PartnerStrip />
