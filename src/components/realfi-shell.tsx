@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
-import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
+import { ArrowUpRight, BookOpen, ChevronDown, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import logo from '@/assets/realfi-logo.asset.json';
 import { InfoPopover } from '@/components/realfi-interactions';
+import { SocialIcon, socialLinks } from '@/components/realfi-socials';
 
 export const APP = 'https://app.realfi.co';
 export const DOCS = 'https://docs.realfi.co';
