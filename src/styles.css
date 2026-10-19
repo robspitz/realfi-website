@@ -350,7 +350,7 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 .rb-returns-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; }
 .rb-return-card { position:relative; border:1px solid var(--border); border-radius:8px; background:var(--card); padding:18px 20px; box-shadow:var(--shadow-card); }
 .rb-return-icon { position:absolute; top:18px; right:18px; width:18px; height:18px; color:var(--muted-foreground); }
-.rb-return-card h4 { font-family:var(--font-display); font-size:18px; font-weight:400; line-height:1.3; margin:0 0 4px; padding-right:28px; }
+.rb-return-card h4,.rb-return-card h3 { font-family:var(--font-display); font-size:18px; font-weight:400; line-height:1.3; margin:0 0 4px; padding-right:28px; }
 .rb-return-card p { color:var(--muted-foreground); font-size:14px; line-height:1.55; margin:0; }
 .rb-returns-notes { margin-top:12px; }
 .rb-returns-note { font-size:13px; font-weight:400; line-height:1.5; color:var(--muted-foreground); text-align:left; margin:0; }
@@ -433,3 +433,32 @@ main > .section .rb-risk .info-trigger svg { width:14px; height:14px; }
 
 .footer-disclaimer { width:100%; max-width:none; margin:16px 0; font-size:12px; line-height:1.5; font-weight:400; color:var(--muted-foreground); }
 .rb-current-marker .info-trigger { pointer-events:auto; }
+
+/* Token pages (/usdrf, /susdrf) and token links */
+.token-page { padding-block:88px; }
+.token-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:48px; align-items:center; }
+.token-hero .rb-heading { margin-bottom:12px; }
+.token-sub { color:var(--muted-foreground); font-size:18px; line-height:1.6; margin:0 0 24px; }
+.token-facts { display:flex; flex-wrap:wrap; gap:10px; list-style:none; margin:0 0 28px; padding:0; }
+.token-facts li { display:inline-flex; align-items:center; gap:6px; border:1px solid var(--border); border-radius:99px; background:var(--glass-shade); padding:8px 14px; font-size:13px; color:var(--foreground); }
+.token-facts .info-trigger { width:14px; height:14px; min-width:14px; padding:0; color:var(--muted-foreground); }
+.token-facts .info-trigger svg { width:14px; height:14px; }
+.token-facts .sample-tag { margin-left:2px; }
+.token-actions { margin-bottom:24px; }
+.token-actions>.text-link { border:1px solid var(--border); background:var(--glass-shade); backdrop-filter:blur(16px); border-radius:99px; padding:16px 24px; font-size:13px; transition:background .25s; }
+.token-actions>.text-link:hover { background:var(--secondary); text-decoration:none; }
+.token-note-link { font:inherit; color:inherit; padding:0; text-decoration:underline; text-underline-offset:3px; }
+.token-hero-image { display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; object-position:center; border:1px solid var(--border); border-radius:8px; box-shadow:var(--shadow-card); }
+.token-returns { margin-top:56px; }
+@media(max-width:900px) { .token-hero { grid-template-columns:1fr; gap:32px; } .token-page { padding-block:64px; } }
+
+.rb-token-link { position:relative; display:block; color:inherit; text-decoration:none; }
+.rb-card-arrow { position:absolute; top:16px; right:16px; width:18px; height:18px; color:var(--muted-foreground); transition:color .3s; pointer-events:none; }
+.rb-token-link:hover .rb-card-arrow,.rb-layer-link:hover .rb-card-arrow { color:var(--primary); }
+.rb-token-link:hover { transform:translateY(-4px); border-color:color-mix(in oklch,var(--primary) 55%,transparent); }
+.rb-layer-link { position:relative; transition:border-color .3s; }
+.rb-layer-link:hover { border-color:color-mix(in oklch,var(--primary) 55%,transparent); }
+.rb-layer-hit { position:absolute; inset:0; border-radius:inherit; }
+.rb-layer-hit:focus-visible { outline:2px solid var(--primary); outline-offset:2px; }
+.rb-layer-tail { position:relative; }
+.rb-layer-tail .rb-card-arrow { position:static; width:16px; height:16px; }

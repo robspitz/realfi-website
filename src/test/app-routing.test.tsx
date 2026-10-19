@@ -34,4 +34,11 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/faq");
   });
+
+  it("matches the token pages at /usdrf and /susdrf", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/usdrf").at(-1)?.routeId).toBe("/usdrf");
+    expect(router.matchRoutes("/susdrf").at(-1)?.routeId).toBe("/susdrf");
+  });
 });

@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as FaqRouteImport } from './routes/faq'
 import { Route as NewsRouteImport } from './routes/news'
 import { Route as PartnersRouteImport } from './routes/partners'
+import { Route as SusdrfRouteImport } from './routes/susdrf'
+import { Route as UsdrfRouteImport } from './routes/usdrf'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -34,18 +36,32 @@ const PartnersRoute = PartnersRouteImport.update({
   path: '/partners',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SusdrfRoute = SusdrfRouteImport.update({
+  id: '/susdrf',
+  path: '/susdrf',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const UsdrfRoute = UsdrfRouteImport.update({
+  id: '/usdrf',
+  path: '/usdrf',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/faq': typeof FaqRoute
   '/news': typeof NewsRoute
   '/partners': typeof PartnersRoute
+  '/susdrf': typeof SusdrfRoute
+  '/usdrf': typeof UsdrfRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/faq': typeof FaqRoute
   '/news': typeof NewsRoute
   '/partners': typeof PartnersRoute
+  '/susdrf': typeof SusdrfRoute
+  '/usdrf': typeof UsdrfRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -53,13 +69,15 @@ export interface FileRoutesById {
   '/faq': typeof FaqRoute
   '/news': typeof NewsRoute
   '/partners': typeof PartnersRoute
+  '/susdrf': typeof SusdrfRoute
+  '/usdrf': typeof UsdrfRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/faq' | '/news' | '/partners'
+  fullPaths: '/' | '/faq' | '/news' | '/partners' | '/susdrf' | '/usdrf'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/faq' | '/news' | '/partners'
-  id: '__root__' | '/' | '/faq' | '/news' | '/partners'
+  to: '/' | '/faq' | '/news' | '/partners' | '/susdrf' | '/usdrf'
+  id: '__root__' | '/' | '/faq' | '/news' | '/partners' | '/susdrf' | '/usdrf'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -67,6 +85,8 @@ export interface RootRouteChildren {
   FaqRoute: typeof FaqRoute
   NewsRoute: typeof NewsRoute
   PartnersRoute: typeof PartnersRoute
+  SusdrfRoute: typeof SusdrfRoute
+  UsdrfRoute: typeof UsdrfRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -99,6 +119,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PartnersRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/susdrf': {
+      id: '/susdrf'
+      path: '/susdrf'
+      fullPath: '/susdrf'
+      preLoaderRoute: typeof SusdrfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/usdrf': {
+      id: '/usdrf'
+      path: '/usdrf'
+      fullPath: '/usdrf'
+      preLoaderRoute: typeof UsdrfRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -107,6 +141,8 @@ const rootRouteChildren: RootRouteChildren = {
   FaqRoute: FaqRoute,
   NewsRoute: NewsRoute,
   PartnersRoute: PartnersRoute,
+  SusdrfRoute: SusdrfRoute,
+  UsdrfRoute: UsdrfRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
