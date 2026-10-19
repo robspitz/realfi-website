@@ -99,6 +99,7 @@ export function SiteHeader() {
     let tries = 0;
     const sync = () => {
       const hero = document.querySelector<HTMLElement>('.rb-hero');
+      console.log("[nav] sync", !!hero, hero && Math.round(hero.getBoundingClientRect().bottom));
       if (!hero) return false;
       setOverHero(hero.getBoundingClientRect().bottom > 68);
       return true;
