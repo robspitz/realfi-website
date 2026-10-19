@@ -115,11 +115,42 @@ function RootShell({ children }: { children: ReactNode }) {
   );
 }
 
+/**
+ * Page-to-page navigation behaviour: land at the top of the new page (or at the
+ * target section for homepage anchors) with no visible scrolling, then fade the
+ * page content in. Same-page anchor links keep the CSS smooth scrolling.
+ */
+function PageNavigationEffects() {
+  const router = useRouter();
+  useEffect(() => {
+    const unsubscribe = router.subscribe("onResolved", ({ toLocation, pathChanged, hashChanged }) => {
+      if (!pathChanged && !hashChanged) return;
+      const html = document.documentElement;
+      const previousBehavior = html.style.scrollBehavior;
+      html.style.scrollBehavior = "auto";
+      const target = toLocation.hash ? document.getElementById(toLocation.hash) : null;
+      if (target) {
+        target.scrollIntoView();
+      } else {
+        window.scrollTo(0, 0);
+      }
+      html.style.scrollBehavior = previousBehavior;
+      const main = document.querySelector("main");
+      if (main && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        main.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: "ease-out" });
+      }
+    });
+    return unsubscribe;
+  }, [router]);
+  return null;
+}
+
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
   return (
     <QueryClientProvider client={queryClient}>
+      <PageNavigationEffects />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
     </QueryClientProvider>
