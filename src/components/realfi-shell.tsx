@@ -52,7 +52,7 @@ function ResourcesMenu() {
       <DropdownMenuTrigger asChild>
         <button type="button" className={`nav-trigger${onFaq ? ' is-active' : ''}`}>Resources <ChevronDown size={14} /></button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent className="resources-menu" align="center" sideOffset={12} collisionPadding={16} onPointerEnter={hover(true)} onPointerLeave={hover(false)} onOpenAutoFocus={keepFocus} onCloseAutoFocus={keepFocus}>
+      <DropdownMenuContent className="resources-menu" align="center" sideOffset={12} collisionPadding={16} onPointerEnter={hover(true)} onPointerLeave={hover(false)} onCloseAutoFocus={keepFocus}>
         <DropdownMenuItem asChild><Link to="/faq">FAQ</Link></DropdownMenuItem>
         <DropdownMenuItem asChild><a href={DOCS} target="_blank" rel="noopener noreferrer">Docs <ArrowUpRight size={14} /></a></DropdownMenuItem>
         <DropdownMenuItem asChild><a href={DISCORD} target="_blank" rel="noopener noreferrer">Support <ArrowUpRight size={14} /></a></DropdownMenuItem>
