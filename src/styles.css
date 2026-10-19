@@ -77,6 +77,10 @@ body { margin:0; background:var(--background); color:var(--foreground); font-fam
 a { color:inherit; text-decoration:none; } button { font-family:inherit; }
 a,button { -webkit-tap-highlight-color:transparent; }
 a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-offset:5px; }
+/* Header focus: a ring only for keyboard focus — 1px mint, 2px offset, rounded to each element. */
+.desktop-nav a,.desktop-nav .nav-trigger,.mobile-menu a,.mobile-menu .mobile-group-trigger { border-radius:6px; }
+.skip-link:focus-visible,.site-header :is(a,button):focus-visible,.resources-menu a:focus-visible,.main-button:focus-visible { outline:1px solid var(--primary); outline-offset:2px; }
+html[data-pointer] .site-header :is(a,button):focus-visible,html[data-pointer] .resources-menu a:focus-visible,html[data-pointer] .main-button:focus-visible { outline:none; }
 ::selection { background:var(--primary); color:var(--primary-foreground); }
 .site-width { width:100%; max-width:1440px; margin:0 auto; padding-inline:20px; }
 @media(min-width:768px) { .site-width { padding-inline:48px; } }
