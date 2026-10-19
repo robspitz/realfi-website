@@ -93,13 +93,22 @@ export function SiteHeader() {
      under it and takes its shade and divider back as soon as the hero has scrolled away. */
   useEffect(() => {
     if (!isHome) { setOverHero(false); return; }
-    const hero = document.querySelector<HTMLElement>('.rb-hero');
-    if (!hero) return;
-    const sync = () => setOverHero(hero.getBoundingClientRect().bottom > 68);
-    sync();
+    /* The hero can land in the document a frame after this header does, so look for it
+       on every check and keep looking until it is there. */
+    let frame = 0;
+    let tries = 0;
+    const sync = () => {
+      const hero = document.querySelector<HTMLElement>('.rb-hero');
+      if (!hero) return false;
+      setOverHero(hero.getBoundingClientRect().bottom > 68);
+      return true;
+    };
+    const seek = () => { if (!sync() && tries++ < 120) frame = requestAnimationFrame(seek); };
+    seek();
     window.addEventListener('scroll', sync, { passive: true });
     window.addEventListener('resize', sync);
     return () => {
+      cancelAnimationFrame(frame);
       window.removeEventListener('scroll', sync);
       window.removeEventListener('resize', sync);
     };
