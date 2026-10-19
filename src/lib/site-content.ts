@@ -27,6 +27,16 @@ export const susdrfLossPopover = {
     'USDrf takes losses only after sUSDrf is used up.',
   ],
 } as const;
+/** The one legal line under the comparison chart, 16px below the axis labels. */
+export const comparisonFootnote = 'Returns are illustrative, based on current APYs and the sUSDrf target range. Variable, not guaranteed. Capital at risk. sUSDrf absorbs losses first.';
+/** The (i) after that line. "Risks page" opens the same documentation as the footer's "Risks" link. */
+export const comparisonFootnoteDisclosure = {
+  label: 'About this comparison',
+  title: 'About this comparison',
+  before: 'Rates are variable and products carry different risks. Yield on investments is in part a reflection of the risk such investments bear. See our ',
+  linkLabel: 'Risks page',
+  after: ' for a description of the risks of holding USDrf.',
+} as const;
 export function comparisonWidth(rate: number) { return rate / comparisonAxisMax * 100; }
 /** Dollar view for the comparison toggle: $10,000 at the annual rate, no compounding. */
 export function formatAnnualDollars(rate: number) { return `$${Math.round(illustrativeAnnualReturn(10000, rate)).toLocaleString('en-US')}`; }
