@@ -15,7 +15,7 @@ import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
-import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateCaption, seniorityLine, returnsDisclosureText, allocationRows, returnSources, newsPosts, lossLayers, susdrfTargetNote } from '@/lib/site-content';
+import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateDisclosure, seniorityLine, returnsDisclosureText, allocationRows, returnSources, newsPosts, lossLayers, susdrfTargetNote } from '@/lib/site-content';
 import { ScrollReveal, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
 import { APP, DOCS, Launch, MobileAppBar, OutLink, SiteFooter, SiteHeader } from '@/components/realfi-shell';
 
@@ -112,10 +112,9 @@ function Index() {
           <p className="rb-sub">USDrf to hold. sUSDrf to opt in for a target return.</p>
           <div className="rb-hero-rate">
             <dl>
-              <dt><span>sUSDrf current rate</span><span className="sample-tag">Sample</span><InfoPopover label="How the sUSDrf current rate is measured" title="How the sUSDrf current rate is measured"><p>{currentRateMethod}</p></InfoPopover></dt>
+              <dt><span>sUSDrf current rate</span><InfoPopover label="How the sUSDrf current rate is measured" title="How the sUSDrf current rate is measured"><p>{heroRateDisclosure}</p></InfoPopover></dt>
               <dd>{currentSampleRate}%</dd>
             </dl>
-            <p className="rb-hero-rate-caption">{heroRateCaption}</p>
           </div>
           <div className="rb-hero-actions"><Launch className="large" /><a className="text-link" href="#how-it-works">How it works</a></div>
           </div>

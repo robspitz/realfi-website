@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { comparisonBenchmarks, comparisonAxisMax, comparisonAxisTicks, currentSampleRate, currentRateMethod, heroRateCaption, comparisonWidth, formatAnnualDollars, returnSources, seniorityLine, returnsDisclosureText, allocationRows, allocationFootnote } from './site-content';
+import { comparisonBenchmarks, comparisonAxisMax, comparisonAxisTicks, currentSampleRate, currentRateMethod, heroRateDisclosure, comparisonWidth, formatAnnualDollars, returnSources, seniorityLine, returnsDisclosureText, allocationRows, allocationFootnote } from './site-content';
 import { canShowSection, gatedSections, lossOrder, lossLayers, yieldTarget, withdrawCooldownDays, illustrativeAnnualReturn, liveRateUrl, faqs, bannedCopyTerms, yieldSentence, riskLine, newsPosts } from './site-content';
 
 describe('RealFi claim rules', () => {
@@ -49,9 +49,8 @@ describe('RealFi claim rules', () => {
     expect(formatAnnualDollars(benchmark('Competitor yield / returns (average)').rate)).toBe('$520');
     expect(formatAnnualDollars(benchmark('Stablecoins, holding only').rate)).toBe('$0');
   });
-  it('derives the hero rate caption from the shared target range', () => {
-    expect(heroRateCaption).toBe(`Target ${yieldTarget.min}–${yieldTarget.max}% after fees. Variable, not guaranteed. Capital at risk. sUSDrf absorbs losses first.`);
-    expect(heroRateCaption).not.toMatch(/8–10%/);
+  it('states the hero current-rate disclosure in full', () => {
+    expect(heroRateDisclosure).toBe('This is a historical figure and future results may differ. RealFi does not guarantee any specific level of returns. Variable, not guaranteed. Capital at risk. sUSDrf takes losses first.');
     expect(currentRateMethod).toMatch(/does not guarantee/i);
   });
   it('keeps the banned comparison phrases out of the comparison copy', () => {

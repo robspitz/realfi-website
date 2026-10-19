@@ -5,8 +5,8 @@ export const comparisonAxisTicks = [0, 4, 8, 12, 16, 20] as const;
 export const currentSampleRate = 12.1;
 /** Definition shared by the hero's current-rate popover and the live-data box. */
 export const currentRateMethod = 'How this is calculated: method to be confirmed. This is a historical figure and future results may differ. RealFi does not guarantee any specific level of returns.';
-/** Caption under the hero's current-rate figure; derives from the shared target range. */
-export const heroRateCaption = `Target ${yieldTarget.min}–${yieldTarget.max}% after fees. Variable, not guaranteed. Capital at risk. sUSDrf absorbs losses first.`;
+/** Popover text for the hero's current-rate (i); the hero shows no other disclosure line. */
+export const heroRateDisclosure = 'This is a historical figure and future results may differ. RealFi does not guarantee any specific level of returns. Variable, not guaranteed. Capital at risk. sUSDrf takes losses first.';
 
 // TODO: [COMPETITOR AVERAGE] — the competitor row must become an average of published rates
 //   for a defined set of yield-bearing stablecoins, with the date and method shown. No named
