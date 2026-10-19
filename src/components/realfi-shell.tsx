@@ -1,7 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import logo from '@/assets/realfi-logo.asset.json';
 import { InfoPopover } from '@/components/realfi-interactions';
 
@@ -30,8 +31,39 @@ function HomeAnchor({ hash, children }: { hash: string; children: ReactNode }) {
     : <Link to="/" hash={hash}>{children}</Link>;
 }
 
+/**
+ * Docs, FAQ and Support, grouped under one "Resources" control.
+ * Opens on hover with a mouse, and on tap or keyboard for everyone else.
+ */
+function ResourcesMenu() {
+  const [open, setOpen] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  const openedByMouse = useRef(false);
+  const onFaq = useLocation({ select: location => location.pathname === '/faq' });
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const hover = (next: boolean) => (e: ReactPointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => { openedByMouse.current = next; setOpen(next); }, next ? 120 : 220);
+  };
+  const keepFocus = (e: Event) => { if (openedByMouse.current) e.preventDefault(); };
+  return <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
+    <div className="nav-group" onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
+      <DropdownMenuTrigger asChild>
+        <button type="button" className={`nav-trigger${onFaq ? ' is-active' : ''}`}>Resources <ChevronDown size={14} /></button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="resources-menu" align="center" sideOffset={12} collisionPadding={16} onPointerEnter={hover(true)} onPointerLeave={hover(false)} onCloseAutoFocus={keepFocus}>
+        <DropdownMenuItem asChild><Link to="/faq">FAQ</Link></DropdownMenuItem>
+        <DropdownMenuItem asChild><a href={DOCS} target="_blank" rel="noopener noreferrer">Docs <ArrowUpRight size={14} /></a></DropdownMenuItem>
+        <DropdownMenuItem asChild><a href={DISCORD} target="_blank" rel="noopener noreferrer">Support <ArrowUpRight size={14} /></a></DropdownMenuItem>
+      </DropdownMenuContent>
+    </div>
+  </DropdownMenu>;
+}
+
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
   useEffect(() => {
     if (!menuOpen) return;
     const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
@@ -46,18 +78,21 @@ export function SiteHeader() {
         <HomeAnchor hash="how-it-works">How it works</HomeAnchor>
         <Link to="/partners" activeProps={{ className: 'is-active' }}>Ecosystem</Link>
         <Link to="/news" activeProps={{ className: 'is-active' }}>News</Link>
-        <a href={DOCS} target="_blank" rel="noopener noreferrer">Read Docs</a>
-        <Link to="/faq" activeProps={{ className: 'is-active' }}>FAQ</Link>
-        <a href={DISCORD} target="_blank" rel="noopener noreferrer">Get Support</a>
+        <ResourcesMenu />
       </nav>
       <div className="header-actions"><Launch className="header-launch" /><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
     </div>{menuOpen && <nav className="mobile-menu" aria-label="Mobile navigation">
       <HomeAnchor hash="how-it-works">How it works</HomeAnchor>
       <Link to="/partners" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>Ecosystem</Link>
       <Link to="/news" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>News</Link>
-      <a href={DOCS} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Read Docs</a>
-      <Link to="/faq" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>FAQ</Link>
-      <a href={DISCORD} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Get Support</a>
+      <div className="mobile-group">
+        <button type="button" className="mobile-group-trigger" aria-expanded={resourcesOpen} onClick={() => setResourcesOpen(!resourcesOpen)}>Resources <ChevronDown size={15} /></button>
+        {resourcesOpen && <div className="mobile-sub">
+          <Link to="/faq" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>FAQ</Link>
+          <a href={DOCS} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Docs <ArrowUpRight size={14} /></a>
+          <a href={DISCORD} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Support <ArrowUpRight size={14} /></a>
+        </div>}
+      </div>
     </nav>}</header>
   </>;
 }
