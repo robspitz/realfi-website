@@ -123,8 +123,8 @@ function Index() {
       </section>
 
       <section className="section" aria-label="The two tokens"><div className="site-width rb-tokens">
-        <article className="rb-token"><img src={usdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>USDrf</h2><p>Stable money to hold. Designed to track $1.</p></div></article>
-        <article className="rb-token"><img src={susdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>sUSDrf</h2><p>Opt in for a target return. Takes losses first. {withdrawCooldownDays}-day wait to unstake.</p></div></article>
+        <Link to="/usdrf" className="rb-token rb-token-link" aria-label="USDrf — stable money to hold"><ArrowUpRight className="rb-card-arrow" aria-hidden /><img src={usdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>USDrf</h2><p>Stable money to hold. Designed to track $1.</p></div></Link>
+        <Link to="/susdrf" className="rb-token rb-token-link" aria-label="sUSDrf — opt in for a target return"><ArrowUpRight className="rb-card-arrow" aria-hidden /><img src={susdrfImage.url} alt="" loading="lazy" width={1145} height={768} /><div><h2>sUSDrf</h2><p>Opt in for a target return. Takes losses first. {withdrawCooldownDays}-day wait to unstake.</p></div></Link>
       </div></section>
 
       <section className="section" id="how-it-works" aria-labelledby="how-title"><div className="site-width">
