@@ -17,7 +17,7 @@ export function OutLink({ href, children }: { href: string; children: ReactNode 
 
 /** The one mint call-to-action: opens the RealFi app. */
 export function Launch({ className = '' }: { className?: string }) {
-  return <Button asChild variant="fintech" className={`main-button ${className}`}><a href={APP} target="_blank" rel="noopener noreferrer">Launch App <ArrowUpRight size={15} /></a></Button>;
+  return <Button asChild variant="fintech" className={`main-button focus-visible:ring-0 ${className}`}><a href={APP} target="_blank" rel="noopener noreferrer">Launch App <ArrowUpRight size={15} /></a></Button>;
 }
 
 /**
@@ -61,9 +61,32 @@ function ResourcesMenu() {
   </DropdownMenu>;
 }
 
+/**
+ * Mouse-driven focus — hovering a menu item, clicking a control — must never paint a
+ * focus ring, while keyboard focus still does. Records the last input device on <html>
+ * so the header's focus rules can tell the two apart.
+ */
+function usePointerFocusMode() {
+  useEffect(() => {
+    const html = document.documentElement;
+    const markPointer = () => { if (!html.hasAttribute('data-pointer')) html.setAttribute('data-pointer', ''); };
+    const markKeyboard = () => html.removeAttribute('data-pointer');
+    window.addEventListener('pointerdown', markPointer, true);
+    window.addEventListener('pointermove', markPointer, true);
+    window.addEventListener('keydown', markKeyboard, true);
+    return () => {
+      window.removeEventListener('pointerdown', markPointer, true);
+      window.removeEventListener('pointermove', markPointer, true);
+      window.removeEventListener('keydown', markKeyboard, true);
+      html.removeAttribute('data-pointer');
+    };
+  }, []);
+}
+
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
+  usePointerFocusMode();
   useEffect(() => {
     if (!menuOpen) return;
     const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
@@ -80,7 +103,7 @@ export function SiteHeader() {
         <Link to="/news" activeProps={{ className: 'is-active' }}>News</Link>
         <ResourcesMenu />
       </nav>
-      <div className="header-actions"><Launch className="header-launch" /><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
+      <div className="header-actions"><Launch className="header-launch" /><Button variant="ghost" size="icon" className="mobile-toggle focus-visible:ring-0" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
     </div>{menuOpen && <nav className="mobile-menu" aria-label="Mobile navigation">
       <HomeAnchor hash="how-it-works">How it works</HomeAnchor>
       <Link to="/partners" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>Ecosystem</Link>
