@@ -187,9 +187,10 @@ function Index() {
       <section className="section" id="safety" aria-labelledby="safety-title"><div className="site-width rb-safety">
         <h2 id="safety-title" className="rb-heading">Risk, in the open. <InfoPopover label="What takes losses first means" title="What “takes losses first” means"><p>If loans are not repaid and the borrower protections and stability fund are used up, sUSDrf holders bear the loss before USDrf holders. That is why sUSDrf targets a higher return.</p><p>USDrf takes losses only after sUSDrf is used up.</p></InfoPopover></h2>
         <figure className="rb-layers" aria-label="Who takes losses first">
-          {lossLayers.map((layer, index) => <div className={`rb-layer${index === 0 ? ' first' : ''}`} key={layer.token}>
+          {lossLayers.map((layer, index) => <div className={`rb-layer rb-layer-link${index === 0 ? ' first' : ''}`} key={layer.token}>
+            <Link to={layer.token === 'sUSDrf' ? '/susdrf' : '/usdrf'} className="rb-layer-hit" aria-label={`${layer.token} — ${layer.label}`} />
             <span>{index + 1}</span><strong>{layer.token}</strong>
-            <div className="rb-layer-tail"><InfoPopover label={`About ${layer.token}`} title={`About ${layer.token}`}><p>{layer.disclosure}</p></InfoPopover><em>{layer.label}</em></div>
+            <div className="rb-layer-tail"><ArrowUpRight className="rb-card-arrow" aria-hidden /><InfoPopover label={`About ${layer.token}`} title={`About ${layer.token}`}><p>{layer.disclosure}</p></InfoPopover><em>{layer.label}</em></div>
           </div>)}
         </figure>
         {/* TODO: [RISK DOCS URL] */}
