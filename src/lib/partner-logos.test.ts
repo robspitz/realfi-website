@@ -16,4 +16,10 @@ describe('Ecosystem page partner links', () => {
     expect(byName['Liqwid']).toBe('https://app.liqwid.finance/realfi');
     expect(byName['Token Terminal']).toBe('https://tokenterminal.com/explorer/projects/realfi');
   });
+
+  it('lists Gero with the wallets and leaves BitGo out', () => {
+    const byHeading = Object.fromEntries(partnerGroups.map(group => [group.heading, group.logos.map(logo => logo.name)]));
+    expect(byHeading['Supported wallets']).toEqual(['Lace', 'Eternl', 'Gero']);
+    expect(byHeading['Ecosystem and data']).not.toContain('BitGo');
+  });
 });
