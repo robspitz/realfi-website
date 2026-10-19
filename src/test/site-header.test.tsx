@@ -47,7 +47,7 @@ describe("Header navigation", () => {
     const trigger = within(nav).getByRole("button", { name: "Resources" });
     expect(trigger).toHaveAttribute("aria-expanded", "false");
 
-    fireEvent.mouseDown(trigger);
+    fireEvent.keyDown(trigger, { key: "Enter" });
 
     const menu = screen.getByRole("menu");
     expect(within(menu).getAllByRole("menuitem").map((item) => item.textContent?.trim())).toEqual([
