@@ -15,7 +15,7 @@ import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
-import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateDisclosure, seniorityLine, returnsDisclosureText, allocationRows, newsPosts, susdrfTargetNote, susdrfLossPopover } from '@/lib/site-content';
+import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateDisclosure, seniorityLine, returnsDisclosureText, allocationRows, newsPosts, susdrfTargetNote, susdrfLossPopover, comparisonFootnote, comparisonFootnoteDisclosure } from '@/lib/site-content';
 import { ScrollReveal, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
 import { APP, DOCS, Launch, MobileAppBar, SiteFooter, SiteHeader } from '@/components/realfi-shell';
 
@@ -33,7 +33,6 @@ export const Route = createFileRoute('/')({
   component: Index,
 });
 
-const RISK = 'Target yield is variable and not guaranteed. Capital at risk. sUSDrf absorbs losses first.';
 const range = `${yieldTarget.min}–${yieldTarget.max}%`;
 
 // TODO: [PARTNER LIST] — confirm partners and links; brief text was cut off at section 7.
@@ -177,8 +176,7 @@ function Index() {
           {comparisonBenchmarks.map(benchmark => <div className="rb-bar-row" key={benchmark.label}><span className="rb-bar-label">{benchmark.label}</span><div className="rb-bar-track"><div className="rb-bar benchmark" style={{ width: `${comparisonWidth(benchmark.rate)}%` }} /></div><span className="rb-bar-value">{compareMode === 'rate' ? `${benchmark.rate}%` : formatAnnualDollars(benchmark.rate)}<InfoPopover label={`About ${benchmark.label}`} title={benchmark.label}><p>{benchmark.note}</p></InfoPopover></span></div>)}
           <div className="rb-bar-row rb-axis" aria-label={`Shared axis from ${compareMode === 'rate' ? `0% to ${comparisonAxisMax}%` : `$0 to ${formatAnnualDollars(comparisonAxisMax)}`}`}><div className="rb-axis-ticks">{comparisonAxisTicks.map(tick => <span key={tick}>{compareMode === 'rate' ? `${tick}%` : formatAnnualDollars(tick)}</span>)}</div></div>
         </div>
-        <p className="rb-risk left">Returns are illustrative, based on current APYs and the sUSDrf target range. Not guaranteed.</p>
-        <p className="rb-risk left">Rates are variable and products carry different risks. {RISK} <InfoPopover label="About this comparison"><p>Sample figures. The competitor figure will be an average of published rates for a defined set of yield-bearing stablecoins, with the date and method shown.</p><p>Yield on investments is in part a reflection of the risk such investments bear. See RealFi's <a className="text-link" href={DOCS} target="_blank" rel="noopener noreferrer">risk factors page</a> for a description of the risks associated with holding USDrf.</p>{compareMode === 'dollar' && <p>Illustrative only: $10,000 x annual rate, no compounding, before fees and tax. sUSDrf's target is variable, not guaranteed, and capital is at risk.</p>}</InfoPopover></p>
+        <p className="rb-risk left">{comparisonFootnote}<InfoPopover label="About this comparison" title="About this comparison"><p>{comparisonFootnoteDisclosure.before}<a className="text-link" href={DOCS} target="_blank" rel="noopener noreferrer">{comparisonFootnoteDisclosure.linkLabel}</a>{comparisonFootnoteDisclosure.after}</p></InfoPopover></p>
       </div></section>
 
       <Partners />
