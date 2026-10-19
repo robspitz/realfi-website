@@ -44,3 +44,4 @@
 - [x] Token pages /usdrf and /susdrf; home token cards and risk rows link to them with arrow + hover border
 - [x] Page navigation: instant top-of-page + 250ms content fade; home section links fade in at the section; same-page anchors keep smooth scroll
 - [x] Step cards made static (no hover lift, no brighter border, default cursor); token names in the card text link to /usdrf and /susdrf with a thin underline that turns mint on hover
+- [x] Two-token cards made shorter: each image cropped to a 220px cover banner centred on the glass (object-position tuned from the photos' measured extents), card padding 20px at every screen size, cards still side by side on desktop
