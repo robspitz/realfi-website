@@ -18,6 +18,15 @@ export const comparisonBenchmarks = [
   { label: 'Bank savings (USD, average)', rate: 0.38, sourceDate: '2026-08-17', sample: true, note: 'FDIC national average rate for savings deposits as of 17 Aug 2026.' },
 ] as const;
 export const susdrfTargetNote = 'Target return, not a promise. The current rate is a historical figure and future results may differ. RealFi does not guarantee any specific level of returns.';
+/** Popover on the sUSDrf card in the two-token section: what "takes losses first" means there. */
+export const susdrfLossPopover = {
+  label: 'What takes losses first means for sUSDrf',
+  title: 'What “takes losses first” means',
+  paragraphs: [
+    'If loans are not repaid and the borrower protections and stability fund are used up, sUSDrf holders bear the loss before USDrf holders. sUSDrf holders opt in to this extra risk for a target return, which is variable and not guaranteed.',
+    'USDrf takes losses only after sUSDrf is used up.',
+  ],
+} as const;
 export function comparisonWidth(rate: number) { return rate / comparisonAxisMax * 100; }
 /** Dollar view for the comparison toggle: $10,000 at the annual rate, no compounding. */
 export function formatAnnualDollars(rate: number) { return `$${Math.round(illustrativeAnnualReturn(10000, rate)).toLocaleString('en-US')}`; }
