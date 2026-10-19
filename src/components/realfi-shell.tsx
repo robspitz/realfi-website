@@ -1,7 +1,8 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from 'react';
 import { Link, useLocation } from '@tanstack/react-router';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
 import logo from '@/assets/realfi-logo.asset.json';
 import { InfoPopover } from '@/components/realfi-interactions';
 
@@ -28,6 +29,36 @@ function HomeAnchor({ hash, children }: { hash: string; children: ReactNode }) {
   return isHome
     ? <a href={`#${hash}`}>{children}</a>
     : <Link to="/" hash={hash}>{children}</Link>;
+}
+
+/**
+ * Docs, FAQ and Support, grouped under one "Resources" control.
+ * Opens on hover with a mouse, and on tap or keyboard for everyone else.
+ */
+function ResourcesMenu() {
+  const [open, setOpen] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  const openedByMouse = useRef(false);
+  const onFaq = useLocation({ select: location => location.pathname === '/faq' });
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  const hover = (next: boolean) => (e: ReactPointerEvent) => {
+    if (e.pointerType !== 'mouse') return;
+    window.clearTimeout(timer.current);
+    timer.current = window.setTimeout(() => { openedByMouse.current = next; setOpen(next); }, next ? 120 : 220);
+  };
+  const keepFocus = (e: Event) => { if (openedByMouse.current) e.preventDefault(); };
+  return <DropdownMenu modal={false} open={open} onOpenChange={setOpen}>
+    <div className="nav-group" onPointerEnter={hover(true)} onPointerLeave={hover(false)}>
+      <DropdownMenuTrigger asChild>
+        <button type="button" className={`nav-trigger${onFaq ? ' is-active' : ''}`}>Resources <ChevronDown size={14} /></button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent className="resources-menu" align="center" sideOffset={12} collisionPadding={16} onPointerEnter={hover(true)} onPointerLeave={hover(false)} onOpenAutoFocus={keepFocus} onCloseAutoFocus={keepFocus}>
+        <DropdownMenuItem asChild><Link to="/faq">FAQ</Link></DropdownMenuItem>
+        <DropdownMenuItem asChild><a href={DOCS} target="_blank" rel="noopener noreferrer">Docs <ArrowUpRight size={14} /></a></DropdownMenuItem>
+        <DropdownMenuItem asChild><a href={DISCORD} target="_blank" rel="noopener noreferrer">Support <ArrowUpRight size={14} /></a></DropdownMenuItem>
+      </DropdownMenuContent>
+    </div>
+  </DropdownMenu>;
 }
 
 export function SiteHeader() {
