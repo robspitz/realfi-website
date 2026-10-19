@@ -15,7 +15,7 @@ import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
-import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateDisclosure, seniorityLine, returnsDisclosureText, allocationRows, newsPosts, susdrfTargetNote, susdrfLossPopover, comparisonFootnote, comparisonFootnoteDisclosure } from '@/lib/site-content';
+import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateDisclosure, returnsFootnote, returnsDisclosureText, allocationRows, newsPosts, susdrfTargetNote, susdrfLossPopover, comparisonFootnote, comparisonFootnoteDisclosure } from '@/lib/site-content';
 import { ScrollReveal, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
 import { APP, DOCS, Launch, MobileAppBar, SiteFooter, SiteHeader } from '@/components/realfi-shell';
 
