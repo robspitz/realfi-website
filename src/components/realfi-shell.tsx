@@ -63,6 +63,7 @@ function ResourcesMenu() {
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [resourcesOpen, setResourcesOpen] = useState(false);
   useEffect(() => {
     if (!menuOpen) return;
     const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
@@ -77,18 +78,21 @@ export function SiteHeader() {
         <HomeAnchor hash="how-it-works">How it works</HomeAnchor>
         <Link to="/partners" activeProps={{ className: 'is-active' }}>Ecosystem</Link>
         <Link to="/news" activeProps={{ className: 'is-active' }}>News</Link>
-        <a href={DOCS} target="_blank" rel="noopener noreferrer">Read Docs</a>
-        <Link to="/faq" activeProps={{ className: 'is-active' }}>FAQ</Link>
-        <a href={DISCORD} target="_blank" rel="noopener noreferrer">Get Support</a>
+        <ResourcesMenu />
       </nav>
       <div className="header-actions"><Launch className="header-launch" /><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
     </div>{menuOpen && <nav className="mobile-menu" aria-label="Mobile navigation">
       <HomeAnchor hash="how-it-works">How it works</HomeAnchor>
       <Link to="/partners" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>Ecosystem</Link>
       <Link to="/news" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>News</Link>
-      <a href={DOCS} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Read Docs</a>
-      <Link to="/faq" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>FAQ</Link>
-      <a href={DISCORD} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Get Support</a>
+      <div className="mobile-group">
+        <button type="button" className="mobile-group-trigger" aria-expanded={resourcesOpen} onClick={() => setResourcesOpen(!resourcesOpen)}>Resources <ChevronDown size={15} /></button>
+        {resourcesOpen && <div className="mobile-sub">
+          <Link to="/faq" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>FAQ</Link>
+          <a href={DOCS} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Docs <ArrowUpRight size={14} /></a>
+          <a href={DISCORD} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Support <ArrowUpRight size={14} /></a>
+        </div>}
+      </div>
     </nav>}</header>
   </>;
 }
