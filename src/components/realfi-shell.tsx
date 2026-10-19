@@ -106,7 +106,7 @@ export function SiteHeader() {
         return;
       }
       observer = new IntersectionObserver(
-        ([entry]) => setOverHero(entry.isIntersecting),
+        ([entry]) => setOverHero(Boolean(entry?.isIntersecting)),
         { rootMargin: "-68px 0px 0px 0px", threshold: 0 },
       );
       observer.observe(hero);
