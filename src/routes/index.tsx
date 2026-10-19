@@ -176,7 +176,7 @@ function Index() {
           {comparisonBenchmarks.map(benchmark => <div className="rb-bar-row" key={benchmark.label}><span className="rb-bar-label">{benchmark.label}</span><div className="rb-bar-track"><div className="rb-bar benchmark" style={{ width: `${comparisonWidth(benchmark.rate)}%` }} /></div><span className="rb-bar-value">{compareMode === 'rate' ? `${benchmark.rate}%` : formatAnnualDollars(benchmark.rate)}<InfoPopover label={`About ${benchmark.label}`} title={benchmark.label}><p>{benchmark.note}</p></InfoPopover></span></div>)}
           <div className="rb-bar-row rb-axis" aria-label={`Shared axis from ${compareMode === 'rate' ? `0% to ${comparisonAxisMax}%` : `$0 to ${formatAnnualDollars(comparisonAxisMax)}`}`}><div className="rb-axis-ticks">{comparisonAxisTicks.map(tick => <span key={tick}>{compareMode === 'rate' ? `${tick}%` : formatAnnualDollars(tick)}</span>)}</div></div>
         </div>
-        <p className="rb-risk left">{comparisonFootnote}<InfoPopover label="About this comparison" title="About this comparison"><p>{comparisonFootnoteDisclosure.before}<a className="text-link" href={DOCS} target="_blank" rel="noopener noreferrer">{comparisonFootnoteDisclosure.linkLabel}</a>{comparisonFootnoteDisclosure.after}</p></InfoPopover></p>
+        <p className="rb-risk left">{comparisonFootnote}<InfoPopover label={comparisonFootnoteDisclosure.label} title={comparisonFootnoteDisclosure.title}><p>{comparisonFootnoteDisclosure.before}<a className="text-link" href={DOCS} target="_blank" rel="noopener noreferrer">{comparisonFootnoteDisclosure.linkLabel}</a>{comparisonFootnoteDisclosure.after}</p></InfoPopover></p>
       </div></section>
 
       <Partners />
