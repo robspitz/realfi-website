@@ -187,7 +187,7 @@ html[data-pointer] .site-header :is(a,button):focus-visible,html[data-pointer] .
 .rb-layers { grid-column:2; grid-row:1/3; margin:0; display:flex; flex-direction:column; gap:14px; }
 .rb-layer { display:grid; grid-template-columns:24px minmax(0,1fr) auto; align-items:center; gap:16px; padding:30px 26px; border:1px solid var(--border); border-radius:8px; background:var(--glass-shade); }
 .rb-layer span { font-size:13px; color:var(--muted-foreground); }.rb-layer strong { font-family:var(--font-display); font-size:28px; font-weight:300; }.rb-layer em { font-style:normal; font-size:14px; color:var(--muted-foreground); }
-.rb-layer.first { border-color:color-mix(in oklch,var(--primary) 55%,transparent); background:var(--surface-raised); }.rb-layer.first em { color:var(--primary); }
+.rb-layer.first em { color:var(--primary); }
 .rb-head-row { display:flex; align-items:start; justify-content:space-between; gap:20px; }
 .rb-carousel-controls { display:flex; gap:10px; }.rb-carousel-controls button { border-radius:50%; background:var(--glass-shade); width:44px; height:44px; }
 /* An arrow that cannot be used reads as inactive: no border, much fainter. */
@@ -460,8 +460,9 @@ main > .section .rb-risk .info-trigger svg { width:14px; height:14px; }
 @media(max-width:900px) { .token-hero { grid-template-columns:1fr; gap:32px; } .token-page { padding-block:64px; } }
 
 .rb-token-link { position:relative; display:block; color:inherit; text-decoration:none; }
-.rb-card-arrow { position:absolute; top:16px; right:16px; width:18px; height:18px; color:var(--muted-foreground); transition:color .3s; pointer-events:none; }
+.rb-card-arrow { position:absolute; top:16px; right:16px; width:18px; height:18px; color:var(--muted-foreground); transition:color .3s, transform .3s; pointer-events:none; }
 .rb-token-link:hover .rb-card-arrow,.rb-layer-link:hover .rb-card-arrow { color:var(--primary); }
+.rb-layer-link:hover .rb-card-arrow { transform:translate(3px,-3px); }
 .rb-token-link:hover { transform:translateY(-4px); border-color:color-mix(in oklch,var(--primary) 55%,transparent); }
 .rb-layer-link { position:relative; transition:border-color .3s; }
 .rb-layer-link:hover { border-color:color-mix(in oklch,var(--primary) 55%,transparent); }
