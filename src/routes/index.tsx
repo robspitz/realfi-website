@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Link } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Wallet, Repeat, Clock, HandCoins, Landmark, TrendingUp } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Wallet, Repeat, Clock } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import heroImage from '@/assets/realfi-new-hero.jpg.asset.json';
 import usdrfImage from '@/assets/realfi-new-usdrf.jpg.asset.json';
@@ -15,7 +15,7 @@ import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
-import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateDisclosure, seniorityLine, returnsDisclosureText, allocationRows, returnSources, newsPosts, susdrfTargetNote, susdrfLossPopover } from '@/lib/site-content';
+import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateDisclosure, seniorityLine, returnsDisclosureText, allocationRows, newsPosts, susdrfTargetNote, susdrfLossPopover } from '@/lib/site-content';
 import { ScrollReveal, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
 import { APP, DOCS, Launch, MobileAppBar, SiteFooter, SiteHeader } from '@/components/realfi-shell';
 
@@ -149,15 +149,9 @@ function Index() {
           </div>
         </div>
         </div>
-        <div className="rb-returns">
-          <h3 className="rb-returns-title">Where returns come from</h3>
-          <div className="rb-returns-grid">
-            {returnSources.map((source, index) => { const Icon = [HandCoins, Landmark, TrendingUp][index] ?? HandCoins; return <div className="rb-return-card" key={source.name}><Icon className="rb-return-icon" aria-hidden /><h4>{source.name}</h4><p>{source.line}</p></div>; })}
-          </div>
-          <div className="rb-returns-notes">
-            <p className="rb-returns-note">{seniorityLine}</p>
-            <p className="rb-returns-note">Target return is variable and not guaranteed. Capital at risk. sUSDrf absorbs losses first.<InfoPopover label="About these returns" title="About these returns"><p>{returnsDisclosureText}</p></InfoPopover></p>
-          </div>
+        <div className="rb-returns-notes">
+          <p className="rb-returns-note">{seniorityLine}</p>
+          <p className="rb-returns-note">Target return is variable and not guaranteed. Capital at risk. sUSDrf absorbs losses first.<InfoPopover label="About these returns" title="About these returns"><p>{returnsDisclosureText}</p></InfoPopover></p>
         </div>
       </div></section>
 
