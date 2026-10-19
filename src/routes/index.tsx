@@ -1,7 +1,7 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Link } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
-import { ArrowRight, ChevronLeft, ChevronRight, Wallet, Repeat, Clock, HandCoins, Landmark, TrendingUp } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, ChevronLeft, ChevronRight, Wallet, Repeat, Clock, HandCoins, Landmark, TrendingUp } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import heroImage from '@/assets/realfi-new-hero.jpg.asset.json';
 import usdrfImage from '@/assets/realfi-new-usdrf.jpg.asset.json';
