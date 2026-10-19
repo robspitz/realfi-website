@@ -52,7 +52,7 @@ describe('RealFi claim rules', () => {
   it('derives the hero rate caption from the shared target range', () => {
     expect(heroRateCaption).toBe(`Target ${yieldTarget.min}–${yieldTarget.max}% after fees. Variable, not guaranteed. Capital at risk. sUSDrf absorbs losses first.`);
     expect(heroRateCaption).not.toMatch(/8–10%/);
-    expect(currentRateMethod).toMatch(/after fees/i);
+    expect(currentRateMethod).toMatch(/does not guarantee/i);
   });
   it('keeps the banned comparison phrases out of the comparison copy', () => {
     const copy = ['Idle money earns little. Know what yours is worth.', ...comparisonBenchmarks.map(b => b.label)].join(' ');

@@ -4,7 +4,7 @@ export const comparisonAxisTicks = [0, 4, 8, 12, 16, 20] as const;
 /** Concept sample, not a connected live rate. Shared with the live-data box. */
 export const currentSampleRate = 12.1;
 /** Definition shared by the hero's current-rate popover and the live-data box. */
-export const currentRateMethod = 'Annualised sUSDrf return over the last 7 days, after fees. Past rates do not predict future returns.';
+export const currentRateMethod = 'How this is calculated: method to be confirmed. This is a historical figure and future results may differ. RealFi does not guarantee any specific level of returns.';
 /** Caption under the hero's current-rate figure; derives from the shared target range. */
 export const heroRateCaption = `Target ${yieldTarget.min}–${yieldTarget.max}% after fees. Variable, not guaranteed. Capital at risk. sUSDrf absorbs losses first.`;
 
@@ -12,11 +12,12 @@ export const heroRateCaption = `Target ${yieldTarget.min}–${yieldTarget.max}% 
 //   for a defined set of yield-bearing stablecoins, with the date and method shown. No named
 //   product or company may appear in this section.
 export const comparisonBenchmarks = [
-  { label: 'Competitor yield / returns (average)', rate: 5.2, sourceDate: '2026-10-13', sample: true },
-  { label: 'Stablecoins, holding only', rate: 0, sourceDate: '2026-10-13', sample: true },
-  { label: 'Government bills (USD, 3-month)', rate: 4.26, sourceDate: '2026-10-13', sample: true },
-  { label: 'Bank savings (USD, average)', rate: 0.38, sourceDate: '2026-08-17', sample: true },
+  { label: 'Competitor yield / returns (average)', rate: 5.2, sourceDate: '2026-10-13', sample: true, note: 'Average of published rates for a defined set of yield-bearing stablecoins as of [date]. Sample figure.' },
+  { label: 'Stablecoins, holding only', rate: 0, sourceDate: '2026-10-13', sample: true, note: 'Stablecoins that do not pay yield to holders, as of [date]. Sample figure.' },
+  { label: 'Government bills (USD, 3-month)', rate: 4.26, sourceDate: '2026-10-13', sample: true, note: 'US Treasuries 3-month yield as of 13 Oct 2026.' },
+  { label: 'Bank savings (USD, average)', rate: 0.38, sourceDate: '2026-08-17', sample: true, note: 'FDIC national average rate for savings deposits as of 17 Aug 2026.' },
 ] as const;
+export const susdrfTargetNote = 'Target return, not a promise. The current rate is a historical figure and future results may differ. RealFi does not guarantee any specific level of returns.';
 export function comparisonWidth(rate: number) { return rate / comparisonAxisMax * 100; }
 /** Dollar view for the comparison toggle: $10,000 at the annual rate, no compounding. */
 export function formatAnnualDollars(rate: number) { return `$${Math.round(illustrativeAnnualReturn(10000, rate)).toLocaleString('en-US')}`; }
