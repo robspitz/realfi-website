@@ -47,7 +47,7 @@ export function SiteHeader() {
         <Link to="/partners" activeProps={{ className: 'is-active' }}>Ecosystem</Link>
         <Link to="/news" activeProps={{ className: 'is-active' }}>News</Link>
         <a href={DOCS} target="_blank" rel="noopener noreferrer">Read Docs</a>
-        <HomeAnchor hash="faq">FAQ</HomeAnchor>
+        <Link to="/faq" activeProps={{ className: 'is-active' }}>FAQ</Link>
         <a href={DISCORD} target="_blank" rel="noopener noreferrer">Get Support</a>
       </nav>
       <div className="header-actions"><Launch className="header-launch" /><Button variant="ghost" size="icon" className="mobile-toggle" aria-label={menuOpen ? 'Close navigation' : 'Open navigation'} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X /> : <Menu />}</Button></div>
@@ -56,7 +56,7 @@ export function SiteHeader() {
       <Link to="/partners" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>Ecosystem</Link>
       <Link to="/news" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>News</Link>
       <a href={DOCS} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Read Docs</a>
-      <HomeAnchor hash="faq">FAQ</HomeAnchor>
+      <Link to="/faq" activeProps={{ className: 'is-active' }} onClick={() => setMenuOpen(false)}>FAQ</Link>
       <a href={DISCORD} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Get Support</a>
     </nav>}</header>
   </>;

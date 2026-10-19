@@ -365,6 +365,8 @@ a:focus-visible,button:focus-visible { outline:2px solid var(--ring); outline-of
 
 /* The news page is one section long, so it carries less empty space above the footer. */
 .section.news-page { padding-block:88px 72px; }
+.section.faq-page { padding-block:88px 72px; }
+.section.faq-link-section { padding-block:0 56px; }
 
 /* Partners: scoped additions keep every other homepage section unchanged. */
 .logo-strip-inner { height:auto; display:block; padding-block:24px; }
