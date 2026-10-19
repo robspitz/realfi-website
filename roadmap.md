@@ -42,3 +42,4 @@
 - [x] Spacing and logo polish: every section at 48px vertical padding with every content-to-content gap measured at 96px or less (Live data to comparison, comparison to features, features to risk, partners to Questions); partner strip down to seven logos at one muted white tone, Sundae Labs at 24px and Token Terminal at 18px, antler glyph removed.
 
 - [x] Token pages /usdrf and /susdrf; home token cards and risk rows link to them with arrow + hover border
+- [x] Page navigation: instant top-of-page + 250ms content fade; home section links fade in at the section; same-page anchors keep smooth scroll
