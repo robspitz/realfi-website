@@ -1,4 +1,5 @@
 # RealFi website concept
+- [x] Move the FAQ to its own /faq page ("Questions", same six accordions, shared header/footer); the homepage section is replaced by one small "Questions? Read the FAQ" line and the nav FAQ link now opens the page; verified desktop and phone.
 - [x] Ecosystem page: BitGo removed and Gero added to "Supported wallets" (its own file is the antler mark only, so the card shows that mark beside typeset "Gero" lettering weighted to match the Lace and Eternl logos), linking to gerowallet.io; verified desktop and phone, 44 tests.
 - [x] Ecosystem page: BitGo and Cardano added to "Ecosystem and data" (BitGo shown as a shield-and-wordmark lockup because only its icon was supplied), both cards linking out to bitgo.com and cardano.org; verified desktop and phone, 43 tests.
 - [x] Risk, in the open: second row relabelled "Takes losses after sUSDrf" and each row given its own (i) disclosure just before its label; wording kept in shared claim config and tested; verified desktop click and phone tap, both popovers open with the exact wording and close on Escape, layout unchanged, 41 tests.

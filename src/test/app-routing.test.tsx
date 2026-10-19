@@ -26,4 +26,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).toBe("/news");
   });
+
+  it("matches the FAQ page at /faq", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    const matches = router.matchRoutes("/faq");
+
+    expect(matches.at(-1)?.routeId).toBe("/faq");
+  });
 });

@@ -16,7 +16,7 @@ import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
 import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateCaption, seniorityLine, returnsDisclosureText, allocationRows, returnSources, newsPosts, lossLayers, susdrfTargetNote } from '@/lib/site-content';
-import { ScrollReveal, RealFiFAQ, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
+import { ScrollReveal, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
 import { APP, DOCS, Launch, MobileAppBar, OutLink, SiteFooter, SiteHeader } from '@/components/realfi-shell';
 
 export const Route = createFileRoute('/')({
@@ -205,7 +205,9 @@ function Index() {
         </div>
       </div></section>
 
-      <section className="section" id="faq" aria-labelledby="faq-title"><div className="site-width rb-faq"><h2 id="faq-title" className="rb-heading">Questions</h2><RealFiFAQ /></div></section>
+      <section className="section faq-link-section" aria-label="Questions"><div className="site-width">
+        <Link to="/faq" className="text-link">Questions? Read the FAQ<ArrowRight size={15} aria-hidden /></Link>
+      </div></section>
     </main>
 
     <SiteFooter />
