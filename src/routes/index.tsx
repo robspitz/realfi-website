@@ -151,10 +151,7 @@ function Index() {
           </div>
         </div>
         </div>
-        <div className="rb-returns-notes">
-          <p className="rb-returns-note">{seniorityLine}</p>
-          <p className="rb-returns-note">Target return is variable and not guaranteed. Capital at risk. sUSDrf absorbs losses first.<InfoPopover label="About these returns" title="About these returns"><p>{returnsDisclosureText}</p></InfoPopover></p>
-        </div>
+        <p className="rb-risk left">{returnsFootnote}<InfoPopover label="About these returns" title="About these returns"><p>{returnsDisclosureText}</p></InfoPopover></p>
       </div></section>
 
       <PartnerStrip />
