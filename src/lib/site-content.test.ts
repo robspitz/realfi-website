@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { comparisonBenchmarks, comparisonAxisMax, comparisonAxisTicks, currentSampleRate, currentRateMethod, heroRateDisclosure, comparisonWidth, formatAnnualDollars, returnSources, seniorityLine, returnsDisclosureText, allocationRows, allocationFootnote } from './site-content';
+import { comparisonBenchmarks, comparisonAxisMax, comparisonAxisTicks, currentSampleRate, currentRateMethod, heroRateDisclosure, comparisonWidth, formatAnnualDollars, returnSources, seniorityLine, returnsDisclosureText, allocationRows, allocationFootnote, comparisonFootnote, comparisonFootnoteDisclosure } from './site-content';
 import { canShowSection, gatedSections, lossOrder, lossLayers, yieldTarget, withdrawCooldownDays, illustrativeAnnualReturn, liveRateUrl, faqs, bannedCopyTerms, yieldSentence, riskLine, newsPosts } from './site-content';
 
 describe('RealFi claim rules', () => {
@@ -57,6 +57,13 @@ describe('RealFi claim rules', () => {
     const copy = ['Idle money earns little. Know what yours is worth.', ...comparisonBenchmarks.map(b => b.label)].join(' ');
 
     for (const phrase of ['earn more', 'better than', 'safer']) expect(copy.toLowerCase()).not.toContain(phrase);
+  });
+  it('states the one comparison footnote and its Risks page disclosure', () => {
+    expect(comparisonFootnote).toBe('Returns are illustrative, based on current APYs and the sUSDrf target range. Variable, not guaranteed. Capital at risk. sUSDrf absorbs losses first.');
+    const disclosure = `${comparisonFootnoteDisclosure.before}${comparisonFootnoteDisclosure.linkLabel}${comparisonFootnoteDisclosure.after}`;
+    expect(disclosure).toBe('Rates are variable and products carry different risks. Yield on investments is in part a reflection of the risk such investments bear. See our Risks page for a description of the risks of holding USDrf.');
+    expect(comparisonFootnoteDisclosure.linkLabel).toBe('Risks page');
+    for (const phrase of ['earn more', 'better than', 'safer']) expect(`${comparisonFootnote} ${disclosure}`.toLowerCase()).not.toContain(phrase);
   });
   it('uses the supplied 7-day withdrawal cooldown', () => { expect(withdrawCooldownDays).toBe(7); });
   it('calculates the illustrative $10,000 at 9% as $900 annually', () => { expect(illustrativeAnnualReturn(10000, 9)).toBe(900); });
