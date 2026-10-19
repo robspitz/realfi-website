@@ -367,9 +367,9 @@ html[data-pointer] .site-header :is(a,button):focus-visible,html[data-pointer] .
 .rb-returns-note .info-trigger svg { width:13px; height:13px; }
 
 /* ===== See where it goes ===== */
-.rb-alloc { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:64px; align-items:center; margin-top:48px; }
+.rb-alloc { margin-top:48px; }
 .rb-alloc-sub { color:var(--muted-foreground); font-size:16px; line-height:1.6; margin:0; max-width:420px; }
-.rb-alloc-card { border:1px solid var(--border); border-radius:8px; background:var(--card); padding:24px; box-shadow:var(--shadow-card); }
+.rb-alloc-card { border:1px solid var(--border); border-radius:8px; background:var(--card); padding:24px; box-shadow:var(--shadow-card); margin-top:28px; }
 .rb-alloc-head { display:flex; justify-content:flex-end; }
 .rb-alloc-rows { list-style:none; margin:16px 0 0; padding:0; display:flex; flex-direction:column; gap:14px; }
 .rb-alloc-rows li { display:grid; grid-template-columns:minmax(0,160px) minmax(0,1fr) 44px auto; align-items:center; gap:12px; font-size:14px; }
@@ -382,7 +382,6 @@ html[data-pointer] .site-header :is(a,button):focus-visible,html[data-pointer] .
 .rb-alloc-status { font-size:12px; padding:2px 10px; border:1px solid var(--border); border-radius:999px; color:var(--muted-foreground); white-space:nowrap; }
 .rb-alloc-foot { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-top:20px; padding-top:16px; border-top:1px solid var(--border); }
 .rb-alloc-foot p { color:var(--muted-foreground); font-size:13px; line-height:1.5; margin:0; }
-@media(max-width:900px) { .rb-alloc { grid-template-columns:1fr; gap:32px; } }
 @media(max-width:600px) { .rb-returns-grid { grid-template-columns:1fr; } .rb-alloc-rows li { grid-template-columns:minmax(0,1fr) auto auto; } .rb-alloc-bar { grid-column:1/-1; grid-row:2; } .rb-alloc-foot { flex-direction:column; align-items:flex-start; gap:12px; } }
 
 /* The news page is one section long, so it carries less empty space above the footer. */
