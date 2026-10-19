@@ -162,7 +162,7 @@ export function SiteFooter() {
       <OutLink href={DOCS}>Risks</OutLink>
     </div>
     {/* Social links and their addresses are taken from realfi.co's own footer. */}
-    <div className="footer-bottom"><span>© {new Date().getFullYear()} RealFi</span><div className="footer-socials"><a href="https://x.com/realfi_co" target="_blank" rel="noopener noreferrer">X ↗</a><a href="https://discord.gg/realfi" target="_blank" rel="noopener noreferrer">Discord ↗</a><a href="https://t.me/RealFi_Official" target="_blank" rel="noopener noreferrer">Telegram ↗</a><a href="https://youtube.com/@Real_Fi" target="_blank" rel="noopener noreferrer">YouTube ↗</a><a href="https://linkedin.com/company/real-fi" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href={DOCS} target="_blank" rel="noopener noreferrer">Docs ↗</a></div></div>
+    <div className="footer-bottom"><span>© {new Date().getFullYear()} RealFi</span><div className="footer-socials">{socialLinks.map((social) => <SocialIcon key={social.label} {...social} />)}<a className="footer-social" href={DOCS} target="_blank" rel="noopener noreferrer" aria-label="RealFi docs"><BookOpen size={20} /></a></div></div>
   </div></footer>;
 }
 
