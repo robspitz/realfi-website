@@ -86,7 +86,24 @@ function usePointerFocusMode() {
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [resourcesOpen, setResourcesOpen] = useState(false);
+  const isHome = useLocation({ select: location => location.pathname === '/' });
+  const [overHero, setOverHero] = useState(isHome);
   usePointerFocusMode();
+  /* The home hero runs behind the navigation, so the bar stays clear while the hero is
+     under it and takes its shade and divider back as soon as the hero has scrolled away. */
+  useEffect(() => {
+    if (!isHome) { setOverHero(false); return; }
+    const hero = document.querySelector<HTMLElement>('.rb-hero');
+    if (!hero) return;
+    const sync = () => setOverHero(hero.getBoundingClientRect().bottom > 68);
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+    window.addEventListener('resize', sync);
+    return () => {
+      window.removeEventListener('scroll', sync);
+      window.removeEventListener('resize', sync);
+    };
+  }, [isHome]);
   useEffect(() => {
     if (!menuOpen) return;
     const close = (e: KeyboardEvent) => { if (e.key === 'Escape') setMenuOpen(false); };
@@ -95,7 +112,7 @@ export function SiteHeader() {
   }, [menuOpen]);
   return <>
     <a className="skip-link" href="#main">Skip to content</a>
-    <header className="site-header"><div className="site-width header-inner">
+    <header className={`site-header${overHero ? '' : ' is-solid'}`}><div className="site-width header-inner">
       <Link to="/" aria-label="RealFi home"><img src={logo.url} alt="RealFi" className="brand-logo" width={111} height={38} /></Link>
       <nav className="desktop-nav" aria-label="Main navigation">
         <HomeAnchor hash="how-it-works">How it works</HomeAnchor>
