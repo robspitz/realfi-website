@@ -15,9 +15,9 @@ import strikeLogo from '@/assets/strike-finance-logo.svg.asset.json';
 import midnightCityLogo from '@/assets/midnight-city-logo.svg.asset.json';
 import tokenTerminalLogo from '@/assets/tokenterminal-logo.svg.asset.json';
 import logo from '@/assets/realfi-logo.asset.json';
-import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateDisclosure, seniorityLine, returnsDisclosureText, allocationRows, returnSources, newsPosts, lossLayers, susdrfTargetNote, susdrfLossPopover } from '@/lib/site-content';
+import { withdrawCooldownDays, yieldTarget, comparisonBenchmarks, comparisonWidth, formatAnnualDollars, comparisonAxisTicks, comparisonAxisMax, currentSampleRate, currentRateMethod, heroRateDisclosure, seniorityLine, returnsDisclosureText, allocationRows, returnSources, newsPosts, susdrfTargetNote, susdrfLossPopover } from '@/lib/site-content';
 import { ScrollReveal, InfoPopover, LiveDataStrip } from '@/components/realfi-interactions';
-import { APP, DOCS, Launch, MobileAppBar, OutLink, SiteFooter, SiteHeader } from '@/components/realfi-shell';
+import { APP, DOCS, Launch, MobileAppBar, SiteFooter, SiteHeader } from '@/components/realfi-shell';
 
 export const Route = createFileRoute('/')({
   head: () => ({ meta: [
@@ -181,19 +181,6 @@ function Index() {
           <div className="rb-bar-row rb-axis" aria-label={`Shared axis from ${compareMode === 'rate' ? `0% to ${comparisonAxisMax}%` : `$0 to ${formatAnnualDollars(comparisonAxisMax)}`}`}><div className="rb-axis-ticks">{comparisonAxisTicks.map(tick => <span key={tick}>{compareMode === 'rate' ? `${tick}%` : formatAnnualDollars(tick)}</span>)}</div></div>
         </div>
         <p className="rb-risk left">Rates are variable and products carry different risks. {RISK} <InfoPopover label="About this comparison"><p>Sample figures. The competitor figure will be an average of published rates for a defined set of yield-bearing stablecoins, with the date and method shown.</p><p>Yield on investments is in part a reflection of the risk such investments bear. See RealFi's <a className="text-link" href={DOCS} target="_blank" rel="noopener noreferrer">risk factors page</a> for a description of the risks associated with holding USDrf.</p>{compareMode === 'dollar' && <p>Illustrative only: $10,000 x annual rate, no compounding, before fees and tax. sUSDrf's target is variable, not guaranteed, and capital is at risk.</p>}</InfoPopover></p>
-      </div></section>
-
-      <section className="section" id="safety" aria-labelledby="safety-title"><div className="site-width rb-safety">
-        <h2 id="safety-title" className="rb-heading">Risk, in the open. <InfoPopover label="What takes losses first means" title="What “takes losses first” means"><p>If loans are not repaid and the borrower protections and stability fund are used up, sUSDrf holders bear the loss before USDrf holders. That is why sUSDrf targets a higher return.</p><p>USDrf takes losses only after sUSDrf is used up.</p></InfoPopover></h2>
-        <figure className="rb-layers" aria-label="Who takes losses first">
-          {lossLayers.map((layer, index) => <div className={`rb-layer rb-layer-link${index === 0 ? ' first' : ''}`} key={layer.token}>
-            <Link to={layer.token === 'sUSDrf' ? '/susdrf' : '/usdrf'} className="rb-layer-hit" aria-label={`${layer.token} — ${layer.label}`} />
-            <span>{index + 1}</span><strong>{layer.token}</strong>
-            <div className="rb-layer-tail"><ArrowUpRight className="rb-card-arrow" aria-hidden /><InfoPopover label={`About ${layer.token}`} title={`About ${layer.token}`}><p>{layer.disclosure}</p></InfoPopover><em>{layer.label}</em></div>
-          </div>)}
-        </figure>
-        {/* TODO: [RISK DOCS URL] */}
-        <OutLink href={DOCS}>Read the full risk documentation</OutLink>
       </div></section>
 
       <Partners />
