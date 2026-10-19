@@ -392,11 +392,11 @@ html[data-pointer] .site-header :is(a,button):focus-visible,html[data-pointer] .
 /* Partners: scoped additions keep every other homepage section unchanged. */
 .logo-strip-inner { height:auto; display:block; padding-block:24px; }
 .logo-strip-row { min-width:0; width:100%; display:flex; flex-wrap:nowrap; justify-content:space-between; gap:20px; }
-.logo-strip-head { display:flex; align-items:center; justify-content:flex-end; margin-bottom:24px; }
+.logo-strip-cta { display:flex; align-items:center; justify-content:flex-end; margin-bottom:24px; }
 .logo-strip-actions { display:flex; align-items:center; justify-content:flex-end; gap:16px; margin-top:24px; }
 .logo-strip-actions .text-link { font-size:12px; gap:8px; }
 .logo-strip-actions>a { white-space:nowrap; }
-.logo-strip-actions [data-slot],.logo-strip-actions a:not(.text-link),.logo-strip-head [data-slot],.logo-strip-head a { border-radius:99px; }
+.logo-strip-actions [data-slot],.logo-strip-actions a:not(.text-link),.logo-strip-cta [data-slot],.logo-strip-cta a { border-radius:99px; }
 .section.partners-page { padding-block:72px 48px; }
 .partners-subline { color:var(--muted-foreground); font-size:16px; line-height:1.6; margin:0; }
 .partner-group { margin-top:36px; }
