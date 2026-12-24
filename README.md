@@ -2,9 +2,9 @@
 
 I am Head of Marketing at RealFi, and I own and built this website.
 
-RealFi is taking a yield product from testnet to mainnet. The site had to explain the product clearly, build trust with partners, and turn interest into activated wallets. The launch I led marketing for brought in $5.6m deposited in month one, with 3,195 activated wallets against a 2,000 target.
+RealFi is taking a yield product from testnet to mainnet. The site had to explain the product clearly, build trust with partners, and turn interest into activated wallets. The launch I led marketing for brought in $5.6M deposited in month one (December 2026), with 3,195 activated wallets against a 2,000 target.
 
-RealFi is winding down, so I am keeping this repo public as portfolio proof of the work - the site I owned, briefed, iterated on, and shipped changes to myself.
+I am keeping this repo public as portfolio proof of the work - the site I owned, briefed, iterated on, and shipped changes to myself.
 
 To be clear about scope: this is the marketing website, not the RealFi app. The app itself was rebuilt by developers, who owned the sensitive code. I owned the site and the growth around the launch - this repo is the evidence of that work, commit history included.
 
@@ -21,8 +21,8 @@ To be clear about scope: this is the marketing website, not the RealFi app. The 
 
 - 336 commits in this repo (7 October to 23 December 2026), preserved in the history - the iteration is all there to read
 - 137 files, including 7 test files
-- Launch outcome: $5.6m deposited in month one, 3,195 activated wallets against a 2,000 target
-- Testnet to mainnet, with the site as the front door for the launch
+- Launch outcome: $5.6M deposited in month one (December 2026), 3,195 activated wallets against a 2,000 target ([RealFi on Token Terminal](https://tokenterminal.com/explorer/projects/realfi))
+- Testnet to mainnet launch, with marketing led by me and this site owned and built by me
 
 ## My role
 
