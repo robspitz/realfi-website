@@ -1,10 +1,10 @@
 # RealFi Website
 
-I was Head of Marketing at RealFi, and I owned and built this website.
+I am Head of Marketing at RealFi, and I own and built this website.
 
-RealFi was taking a yield product from testnet to mainnet. The site had to explain the product clearly, build trust with partners, and turn interest into activated wallets. The launch I led marketing for brought in $5.6m deposited in month one, with 3,195 activated wallets against a 2,000 target.
+RealFi is taking a yield product from testnet to mainnet. The site had to explain the product clearly, build trust with partners, and turn interest into activated wallets. The launch I led marketing for brought in $5.6m deposited in month one, with 3,195 activated wallets against a 2,000 target.
 
-RealFi is now winding down, so I have kept this repo public as portfolio proof of the work - the site I owned, briefed, iterated on, and shipped changes to myself.
+RealFi is winding down, so I am keeping this repo public as portfolio proof of the work - the site I owned, briefed, iterated on, and shipped changes to myself.
 
 To be clear about scope: this is the marketing website, not the RealFi app. The app itself was rebuilt by developers, who owned the sensitive code. I owned the site and the growth around the launch - this repo is the evidence of that work, commit history included.
 
